@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luxe Renovation – Клиентская база</title>
+<title>Luxe Renovation – Клиентская база & B2B</title>
 <style>
 :root{color-scheme:light;--bg:#f8f5ef;--card:#fff;--line:#e7e0d3;--tx:#1c2622;--mu:#757468;--gold:#a8844a;--g:#12302a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1512;--card:#17201c;--line:#2a3630;--tx:#ece7dc;--mu:#9aa39c;--gold:#d4b06a;--g:#d4b06a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.w{max-width:900px;margin:auto;padding:18px}
+.w{max-width:960px;margin:auto;padding:18px}
 h1{font:600 28px Georgia,serif;margin:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .sub{color:var(--mu);font-size:13px}
 button,select,input,textarea{font:inherit;color:var(--tx)}
-.b{background:var(--gold);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer}.b.o{background:none;border:1px solid var(--gold);color:var(--gold)}.b.s{padding:5px 12px;font-size:13px}
+.b{background:var(--gold);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;font-weight:500}.b.o{background:none;border:1px solid var(--gold);color:var(--gold)}.b.s{padding:6px 13px;font-size:13px}.b.g{background:var(--g);color:#f4ecd9}
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.st div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.st b{display:block;font:600 22px Georgia,serif;color:var(--gold)}.st span{font-size:12px;color:var(--mu)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}.bar input{flex:1;min-width:180px;width:auto}.bar select{width:auto}
@@ -22,12 +22,17 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 .c select{width:auto;padding:5px 8px;font-size:13px}.c p{margin:8px 0 0;white-space:pre-wrap}
 .bk{margin:8px 0 0;padding:8px 12px;background:var(--bg);border-left:3px solid var(--gold);border-radius:6px;font-size:13px;color:var(--tx)}
 .late{color:#c0392b;font-weight:600}.amt{font:600 17px Georgia,serif;color:var(--gold)}
-.ov{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:20}.ov.on{display:flex}
-.md{background:var(--bg);border-radius:18px;padding:20px;width:100%;max-width:520px;display:grid;gap:10px}.md h2{margin:0;font:600 22px Georgia,serif}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:20}.ov.on{display:flex}
+.md{background:var(--bg);border-radius:18px;padding:22px;width:100%;max-width:560px;display:grid;gap:11px;box-shadow:0 24px 60px #0006}.md.wide{max-width:740px}.md h2{margin:0;font:600 23px Georgia,serif}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text-align:center;color:var(--mu);padding:40px 10px}
+.sec-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:9px}
+.sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gold)}
+.cvr-row{display:flex;gap:8px}.cvr-row input{flex:1}
+.sum-strip{background:var(--g);color:#f4ecd9;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
+.sum-strip b{color:#e3c585;font-size:17px}
 #auth-block{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;text-align:center}
 #auth-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:400px;width:100%;box-shadow:0 10px 30px #0002}
-@media(max-width:520px){.two{grid-template-columns:1fr}h1{font-size:24px}}
+@media(max-width:600px){.two,.three{grid-template-columns:1fr}h1{font-size:24px}}
 </style>
 </head>
 <body>
@@ -42,21 +47,23 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 </div>
 
 <div class="w">
-<div class="top"><div><h1>Клиентская база</h1><div class="sub">Luxe Renovation · видна только вам</div></div>
-<div>
+<div class="top"><div><h1>Клиентская база & B2B</h1><div class="sub">Luxe Renovation · CVR 46769074 · видна только вам</div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
   <a class="b o s" style="text-decoration:none;display:inline-block" href="index.html">← Сайт</a> 
-  <a class="b s" style="text-decoration:none;display:inline-block;background:var(--g);color:#f4ecd9;" href="finance.html">💰 Финансы</a> 
-  <button class="b o s" id="imp">Импорт из письма</button> 
+  <a class="b g s" style="text-decoration:none;display:inline-block" href="finance.html">💰 Бухгалтерия & Договоры</a> 
+  <button class="b g s" id="new-b2b">📄 + B2B Договор</button>
+  <button class="b o s" id="imp">Импорт</button> 
   <button class="b o s" id="exp">CSV</button> 
-  <button class="b" id="add">+ Клиент</button>
-  <button class="b o s" id="btn-logout" style="margin-left:8px">Выйти</button>
+  <button class="b s" id="add">+ Клиент</button>
+  <button class="b o s" id="btn-logout">Выйти</button>
 </div></div>
 <div class="st"><div><b id="s1">0</b><span>Всего клиентов</span></div><div><b id="s2">0</b><span>В работе</span></div><div><b id="s3">0</b><span>Сумма открытых, kr</span></div></div>
 <div class="bar"><input id="q" placeholder="Поиск: имя, телефон, адрес, смета…"><select id="fs"></select></div>
 <div id="list"><div class="empty">Авторизация...</div></div></div>
 
+<!-- Модалка клиента -->
 <div class="ov" id="ov"><form class="md" id="fm"><h2 id="mt">Новый клиент</h2>
-<div><label>Имя *</label><input id="fn" required></div>
+<div><label>Имя / Компания *</label><input id="fn" required></div>
 <div class="two"><div><label>Телефон</label><input id="fp" type="tel"></div><div><label>E-mail</label><input id="fe" type="email"></div></div>
 <div><label>Адрес объекта</label><input id="fa"></div>
 <div class="two"><div><label>Услуга</label><select id="fv"></select></div><div><label>Сумма предложения, kr (с moms)</label><input id="fc" type="number" min="0"></div></div>
@@ -66,7 +73,109 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 <div><label>Заметки</label><textarea id="fx" rows="3"></textarea></div>
 <div class="r"><button type="button" class="b o" id="cx">Отмена</button><button class="b">Сохранить</button></div></form></div>
 
+<!-- Модалка импорта -->
 <div class="ov" id="ov2"><div class="md"><h2>Импорт заявки с сайта</h2><div class="sub">Вставьте текст письма, которое пришло с формы сайта. Данные заполнятся сами.</div><textarea id="it" rows="9" placeholder="Navn/Name: ..."></textarea><div class="r"><button type="button" class="b o" id="ic">Отмена</button><button type="button" class="b" id="ig">Разобрать</button></div></div></div>
+
+<!-- Модалка B2B Договора (Underentreprisekontrakt) -->
+<div class="ov" id="ov-b2b"><form class="md wide" id="fm-b2b">
+  <div class="r">
+    <h2>🇩🇰 B2B Договор подряда (Underentreprise)</h2>
+    <span class="sub" id="b2b-num-badge">№ LR-2026-001</span>
+  </div>
+  <div class="sub">Профессиональный контракт по стандарту AB Forenklet / AB 18 с автосохранением в бухгалтерию SKAT.</div>
+
+  <div class="sec-box">
+    <div class="sec-title">1. Заказчик (Hovedentreprenør / Bygherre)</div>
+    <div class="two">
+      <div>
+        <label>CVR-номер заказчика (8 цифр) *</label>
+        <div class="cvr-row">
+          <input id="b-cvr" placeholder="Напр. 12345678" maxlength="8" required>
+          <button type="button" class="b g s" id="btn-cvr-lookup">Найти по CVR</button>
+        </div>
+      </div>
+      <div>
+        <label>Название компании заказчика *</label>
+        <input id="b-company" placeholder="Firmanavn ApS / A/S" required>
+      </div>
+    </div>
+    <div class="two">
+      <div><label>Юридический адрес компании *</label><input id="b-caddr" placeholder="Gade, Postnr. By" required></div>
+      <div><label>Контактное лицо / Телефон / E-mail *</label><input id="b-contact" placeholder="Navn, +45..., mail@firma.dk" required></div>
+    </div>
+  </div>
+
+  <div class="sec-box">
+    <div class="sec-title">2. Объект, объём работ и сроки (Tidsplan)</div>
+    <div class="two">
+      <div><label>Адрес объекта выполнения работ *</label><input id="b-site" placeholder="Byggepladsens adresse" required></div>
+      <div><label>Язык официального договора</label>
+        <select id="b-lang">
+          <option value="da">Dansk (Официальный датский — для SKAT и судов)</option>
+          <option value="en">English (Международный B2B контракт)</option>
+        </select>
+      </div>
+    </div>
+    <div><label>Описание работ и спецификация (Arbejdsbeskrivelse) *</label>
+      <textarea id="b-scope" rows="3" placeholder="Fuldspartling, maling af vægge/lofter, gipsarbejde..." required></textarea>
+    </div>
+    <div class="three">
+      <div><label>Дата начала работ *</label><input id="b-start" type="date" required></div>
+      <div><label>Дата сдачи (Aflevering) *</label><input id="b-end" type="date" required></div>
+      <div><label>Тип расчёта</label>
+        <select id="b-pricing-type">
+          <option value="fixed">Fast pris (Фиксированная смета)</option>
+          <option value="hourly">Regningsarbejde (Почасовая / за м²)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-box">
+    <div class="sec-title">3. Финансы, Moms (SKAT) и Оплата</div>
+    <div class="three">
+      <div><label>Сумма договора БЕЗ Moms (DKK) *</label><input id="b-net" type="number" min="0" step="any" required placeholder="50000"></div>
+      <div><label>Режим Moms (Momsloven § 46) *</label>
+        <select id="b-moms-mode">
+          <option value="omvendt">Omvendt betalingspligt (0% moms — стройсубподряд B2B)</option>
+          <option value="standard">Standard B2B (+25% moms)</option>
+        </select>
+      </div>
+      <div><label>Срок оплаты фактуры</label>
+        <select id="b-pay-terms">
+          <option value="8">Netto 8 dage</option>
+          <option value="14" selected>Netto 14 dage</option>
+          <option value="30">Netto 30 dage</option>
+        </select>
+      </div>
+    </div>
+    <div class="two">
+      <div><label>График платежей (Betalingsplan)</label>
+        <select id="b-pay-plan">
+          <option value="aflevering">100% ved aflevering (По завершении работ)</option>
+          <option value="aconto50">50% aconto ved opstart / 50% ved aflevering</option>
+          <option value="biweekly">Løbende aconto hver 14. dag (Каждые 2 недели)</option>
+        </select>
+      </div>
+      <div><label>Банковские реквизиты (Reg.nr. & Kontonr. — опционально)</label>
+        <input id="b-bank" placeholder="Напр. Lunar Bank: Reg. 6695 · Konto 100XXXXXXX">
+      </div>
+    </div>
+    <div class="sum-strip" id="b-sum-preview">
+      <span>Без moms: <b>0 DKK</b></span>
+      <span>Moms: <b>0 DKK (Omvendt betalingspligt)</b></span>
+      <span>Итого к оплате: <b>0 DKK</b></span>
+    </div>
+  </div>
+
+  <div class="r" style="margin-top:4px">
+    <button type="button" class="b o" id="b2b-cancel">Отмена</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="submit" class="b g" id="b2b-save-only">💾 Сохранить в бухгалтерию</button>
+      <button type="button" class="b" id="b2b-save-print">🖨️ Сохранить и открыть PDF</button>
+    </div>
+  </div>
+</form></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -90,7 +199,7 @@ const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
 $("#fv").innerHTML=opt(SV);$("#ft").innerHTML=opt(ST);$("#fo").innerHTML=opt(SO);
 $("#fs").innerHTML=`<option value="">Все статусы</option>`+opt(ST);
 
-let clientsData={}, leadsData={}, rows=[], editId=null, unsubs = [];
+let clientsData={}, leadsData={}, contractsList=[], rows=[], editId=null, unsubs = [];
 const fmt=n=>Math.round(n).toLocaleString("da-DK");
 
 function normalizeService(raw) {
@@ -149,13 +258,16 @@ function draw(){
   $("#list").innerHTML=v.length?v.map(r=>`<div class="c"><div class="r"><div><h3>${esc(r.name)}</h3><div class="m">${r.phone?`<a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>`:""}${r.email?` · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:""}</div>${r.address?`<div class="m">📍 ${esc(r.address)}</div>`:""}<div class="m">${esc(r.service)} · ${esc(r.source)}</div></div><div class="amt">${r.amount?fmt(r.amount)+" kr":""}</div></div>
   ${r.breakdown?`<div class="bk">📋 <b>Смета:</b> ${esc(r.breakdown)}</div>`:""}
   ${r.next?`<div class="m ${r.next<today&&open.includes(r)?"late":""}">📅 Связаться: ${esc(r.next)}${r.next<today&&open.includes(r)?" · просрочено":""}</div>`:""}${r.notes?`<p>${esc(r.notes)}</p>`:""}
-  <div class="r" style="margin-top:12px"><select data-id="${r.id}" data-col="${r.col}" class="st-change">${ST.map(s=>`<option ${s==r.status?"selected":""}>${s}</option>`).join("")}</select><div><button class="b o s btn-edit" data-id="${r.id}">Изменить</button> <button class="b o s btn-del" data-id="${r.id}" data-col="${r.col}">Удалить</button></div></div></div>`).join(""):`<div class="empty">${rows.length?"Ничего не найдено":"Пока нет клиентов. Нажмите «+ Новый клиент»."}</div>`;
+  <div class="r" style="margin-top:12px"><select data-id="${r.id}" data-col="${r.col}" class="st-change">${ST.map(s=>`<option ${s==r.status?"selected":""}>${s}</option>`).join("")}</select><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="b g s btn-b2b-client" data-id="${r.id}">📄 B2B Договор</button> <button class="b o s btn-edit" data-id="${r.id}">Изменить</button> <button class="b o s btn-del" data-id="${r.id}" data-col="${r.col}">Удалить</button></div></div></div>`).join(""):`<div class="empty">${rows.length?"Ничего не найдено":"Пока нет клиентов. Нажмите «+ Новый клиент»."}</div>`;
 
   document.querySelectorAll(".st-change").forEach(el=>{
     el.onchange = e => setSt(e.target.dataset.id, e.target.dataset.col, e.target.value);
   });
   document.querySelectorAll(".btn-edit").forEach(el=>{
     el.onclick = e => edit(e.target.dataset.id);
+  });
+  document.querySelectorAll(".btn-b2b-client").forEach(el=>{
+    el.onclick = e => openB2BModal(rows.find(r=>r.id===e.target.dataset.id));
   });
   document.querySelectorAll(".btn-del").forEach(el=>{
     el.onclick = e => del(e.target, e.target.dataset.id, e.target.dataset.col);
@@ -219,6 +331,283 @@ $("#fm").onsubmit=async e=>{
   }
 };
 
+// ================= B2B ДОГОВОРЫ (UNDERENTREPRISEKONTRAKT) =================
+function nextContractNumber() {
+  const yr = new Date().getFullYear();
+  const count = contractsList.filter(c => String(c.contractNumber || "").includes(`LR-${yr}`)).length + 1;
+  return `LR-${yr}-${String(count).padStart(3, "0")}`;
+}
+
+function updateB2BPreview() {
+  const net = Math.max(0, Number($("#b-net").value) || 0);
+  const mode = $("#b-moms-mode").value;
+  const moms = mode === "standard" ? Math.round(net * 0.25 * 100) / 100 : 0;
+  const gross = Math.round((net + moms) * 100) / 100;
+  const momsLabel = mode === "standard" ? `${fmt(moms)} DKK (+25%)` : `0 DKK (Omvendt betalingspligt)`;
+  $("#b-sum-preview").innerHTML = `
+    <span>Без moms: <b>${fmt(net)} DKK</b></span>
+    <span>Moms: <b>${momsLabel}</b></span>
+    <span>Итого к оплате: <b>${fmt(gross)} DKK</b></span>
+  `;
+}
+
+function openB2BModal(client = null) {
+  $("#fm-b2b").reset();
+  const num = nextContractNumber();
+  $("#b2b-num-badge").textContent = `№ ${num}`;
+  $("#b2b-num-badge").dataset.num = num;
+  const savedBank = localStorage.getItem("luxe_b2b_bank") || "";
+  $("#b-bank").value = savedBank;
+
+  const today = new Date().toISOString().slice(0, 10);
+  const in14 = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+  $("#b-start").value = today;
+  $("#b-end").value = in14;
+
+  if (client) {
+    const cvrMatch = String(client.name + " " + client.notes).match(/\b(\d{8})\b/);
+    if (cvrMatch) $("#b-cvr").value = cvrMatch[1];
+    $("#b-company").value = client.name || "";
+    $("#b-site").value = client.address || "";
+    $("#b-contact").value = [client.phone, client.email].filter(Boolean).join(" · ");
+    $("#b-scope").value = client.breakdown ? `${client.service}: ${client.breakdown}` : (client.notes || client.service || "");
+    if (client.amount > 0) {
+      // На сайте сумма хранится с moms, для B2B переводим в netto
+      $("#b-net").value = Math.round(client.amount / 1.25);
+    }
+  }
+  updateB2BPreview();
+  $("#ov-b2b").classList.add("on");
+}
+
+$("#new-b2b").onclick = () => openB2BModal(null);
+$("#b2b-cancel").onclick = () => $("#ov-b2b").classList.remove("on");
+$("#b-net").oninput = updateB2BPreview;
+$("#b-moms-mode").onchange = updateB2BPreview;
+
+$("#btn-cvr-lookup").onclick = async () => {
+  const cvr = $("#b-cvr").value.replace(/\D/g, "");
+  if (cvr.length !== 8) {
+    alert("Введите ровно 8 цифр датского CVR-номера.");
+    return;
+  }
+  const btn = $("#btn-cvr-lookup");
+  btn.disabled = true;
+  btn.textContent = "Поиск...";
+  try {
+    const res = await fetch(`https://cvrapi.dk/api?search=${cvr}&country=dk`, {
+      headers: { "User-Agent": "LuxeRenovation-CVR46769074" }
+    });
+    if (!res.ok) throw new Error("CVR не найден");
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    if (data.name) $("#b-company").value = data.name;
+    const addr = [data.address, [data.zipcode, data.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+    if (addr) $("#b-caddr").value = addr;
+    if (!$("#b-contact").value && (data.phone || data.email)) {
+      $("#b-contact").value = [data.phone, data.email].filter(Boolean).join(" · ");
+    }
+  } catch (err) {
+    alert("Не удалось автоматически загрузить данные по CVR (" + err.message + "). Введите название и адрес компании вручную.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Найти по CVR";
+  }
+};
+
+function buildContractPayload() {
+  const net = Math.max(0, Number($("#b-net").value) || 0);
+  const momsMode = $("#b-moms-mode").value;
+  const momsAmount = momsMode === "standard" ? Math.round(net * 0.25 * 100) / 100 : 0;
+  const grossAmount = Math.round((net + momsAmount) * 100) / 100;
+  const bank = $("#b-bank").value.trim();
+  if (bank) localStorage.setItem("luxe_b2b_bank", bank);
+
+  return {
+    contractNumber: $("#b2b-num-badge").dataset.num || nextContractNumber(),
+    clientCvr: $("#b-cvr").value.replace(/\D/g, ""),
+    clientCompany: $("#b-company").value.trim(),
+    clientAddress: $("#b-caddr").value.trim(),
+    clientContact: $("#b-contact").value.trim(),
+    siteAddress: $("#b-site").value.trim(),
+    lang: $("#b-lang").value,
+    scope: $("#b-scope").value.trim(),
+    startDate: $("#b-start").value,
+    endDate: $("#b-end").value,
+    pricingType: $("#b-pricing-type").value,
+    netAmount: net,
+    momsMode: momsMode, // 'omvendt' | 'standard'
+    momsAmount: momsAmount,
+    grossAmount: grossAmount,
+    paymentTermsDays: Number($("#b-pay-terms").value) || 14,
+    paymentPlan: $("#b-pay-plan").value,
+    bankDetails: bank,
+    status: "Создан",
+    invoiceNumber: "",
+    created: Date.now(),
+    date: new Date().toISOString().slice(0, 10)
+  };
+}
+
+function openContractPrintWindow(c) {
+  const isDa = c.lang !== "en";
+  const payPlanText = {
+    aflevering: isDa ? "100% faktureres ved godkendt aflevering af arbejdet." : "100% invoiced upon approved handover of the work.",
+    aconto50: isDa ? "50% aconto ved opstart og 50% ved godkendt aflevering." : "50% advance upon start and 50% upon approved handover.",
+    biweekly: isDa ? "Løbende acontofakturering hver 14. dag efter udført stade." : "Bi-weekly progress invoicing every 14 days."
+  }[c.paymentPlan] || "";
+
+  const momsClause = c.momsMode === "omvendt"
+    ? (isDa
+        ? `<strong>Omvendt betalingspligt (0% moms):</strong> Kontraktsummen er ekskl. moms. Da der er tale om byggeydelser mellem to momsregistrerede virksomheder i Danmark, finder reglerne om omvendt betalingspligt anvendelse jf. <em>Momsloven § 46, stk. 1, nr. 3</em>. Hovedentreprenøren (Køber, CVR ${esc(c.clientCvr)}) afregner selv salgsmomsen over for Skattestyrelsen.`
+        : `<strong>Reverse Charge (0% VAT):</strong> The contract sum is excl. VAT. As this concerns construction services between two VAT-registered businesses in Denmark, reverse charge applies pursuant to the <em>Danish VAT Act (Momsloven) § 46(1)(3)</em>. The Main Contractor (Buyer, CVR ${esc(c.clientCvr)}) accounts for VAT directly to SKAT.`)
+    : (isDa
+        ? `<strong>Standard moms (+25%):</strong> Til kontraktsummen tillægges 25% dansk moms (${fmt(c.momsAmount)} DKK), svarende til en samlet bruttosum på <strong>${fmt(c.grossAmount)} DKK inkl. moms</strong>.`
+        : `<strong>Standard VAT (+25%):</strong> 25% Danish VAT (${fmt(c.momsAmount)} DKK) is added to the contract sum, resulting in a total gross sum of <strong>${fmt(c.grossAmount)} DKK incl. VAT</strong>.`);
+
+  const html = `<!DOCTYPE html><html lang="${isDa ? "da" : "en"}"><head><meta charset="utf-8">
+<title>${isDa ? "Underentreprisekontrakt" : "Subcontract Agreement"} ${esc(c.contractNumber)}</title>
+<style>
+  body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:34px 44px;font-size:13.5px;line-height:1.55}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:14px;margin-bottom:18px}
+  .brand{font-size:22px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .meta{text-align:right;font-family:Arial,sans-serif;font-size:12px;color:#444}
+  h1{font-size:20px;text-transform:uppercase;letter-spacing:1px;margin:0 0 14px;color:#12302a}
+  .parties{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .pbox{border:1px solid #ccc;padding:12px 14px;border-radius:6px;background:#faf9f6}
+  .pbox h3{margin:0 0 6px;font-size:12px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a;letter-spacing:.5px}
+  h2{font-size:14px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a;border-bottom:1px solid #ddd;padding-bottom:3px;margin:16px 0 7px}
+  .scope{background:#f7f7f7;border-left:3px solid #12302a;padding:10px 14px;white-space:pre-wrap;font-family:Arial,sans-serif;font-size:13px}
+  table.fin{width:100%;border-collapse:collapse;margin:10px 0;font-family:Arial,sans-serif;font-size:13px}
+  table.fin td{padding:7px 10px;border:1px solid #ccc}
+  table.fin tr.tot td{font-weight:700;background:#f0ede4}
+  .signs{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px;page-break-inside:avoid}
+  .sline{border-top:1px solid #222;margin-top:46px;padding-top:6px;font-family:Arial,sans-serif;font-size:12px}
+  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-34px -44px 24px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
+  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
+  @media print{.print-bar{display:none}body{padding:16px 24px}}
+</style></head><body>
+<div class="print-bar">
+  <span>📄 ${isDa ? "Klar til udskrift eller PDF (Vælg 'Gem som PDF')" : "Ready to print or save as PDF"}</span>
+  <button onclick="window.print()">🖨️ ${isDa ? "Udskriv / Gem som PDF" : "Print / Save PDF"}</button>
+</div>
+<div class="hdr">
+  <div>
+    <div class="brand">LUXE RENOVATION</div>
+    <div style="font-family:Arial,sans-serif;font-size:12px;color:#444;margin-top:4px">
+      Lyngbyvej 83A, 2100 København Ø · Danmark<br>
+      CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70 · luxerenovationrealestate@gmail.com
+    </div>
+  </div>
+  <div class="meta">
+    <strong>${isDa ? "Kontrakt nr.:" : "Contract No.:"}</strong> ${esc(c.contractNumber)}<br>
+    <strong>${isDa ? "Dato:" : "Date:"}</strong> ${esc(c.date)}<br>
+    <strong>${isDa ? "Retsgrundlag:" : "Standard:"}</strong> AB Forenklet / Dansk ret
+  </div>
+</div>
+
+<h1>${isDa ? "Underentreprisekontrakt (B2B)" : "Subcontract Agreement (B2B)"}</h1>
+
+<div class="parties">
+  <div class="pbox">
+    <h3>${isDa ? "1. Hovedentreprenør / Ordregiver (Køber)" : "1. Main Contractor / Client (Buyer)"}</h3>
+    <strong>${esc(c.clientCompany)}</strong><br>
+    CVR-nr.: <strong>${esc(c.clientCvr)}</strong><br>
+    ${esc(c.clientAddress)}<br>
+    ${isDa ? "Kontakt:" : "Contact:"} ${esc(c.clientContact)}
+  </div>
+  <div class="pbox">
+    <h3>${isDa ? "2. Underentreprenør (Leverandør)" : "2. Subcontractor (Supplier)"}</h3>
+    <strong>Luxe Renovation</strong><br>
+    CVR-nr.: <strong>46769074</strong><br>
+    Lyngbyvej 83A, 2100 København Ø<br>
+    ${isDa ? "Kontakt:" : "Contact:"} Stanislav Kupriienko · +45 31 80 97 70
+  </div>
+</div>
+
+<h2>${isDa ? "§ 1. Arbejdssted og Entreprisens Omfang" : "§ 1. Work Site and Scope of Works"}</h2>
+<p><strong>${isDa ? "Byggepladsens adresse:" : "Site address:"}</strong> ${esc(c.siteAddress)}</p>
+<div class="scope">${esc(c.scope)}</div>
+
+<h2>${isDa ? "§ 2. Tidsplan og Udførelse" : "§ 2. Schedule and Execution"}</h2>
+<p>${isDa
+  ? `Arbejdet påbegyndes den <strong>${esc(c.startDate)}</strong> og afleveres færdiggjort senest den <strong>${esc(c.endDate)}</strong>. Underentreprenøren udfører arbejdet fagmæssigt korrekt i overensstemmelse med gældende dansk byggeskik og AB Forenklet.`
+  : `Work commences on <strong>${esc(c.startDate)}</strong> and shall be completed for handover no later than <strong>${esc(c.endDate)}</strong>. The Subcontractor shall execute the work in a professional manner in accordance with Danish building standards and AB Forenklet.`}</p>
+
+<h2>${isDa ? "§ 3. Entreprisesum, Moms (SKAT) og Betalingsbetingelser" : "§ 3. Contract Sum, VAT (SKAT) and Payment Terms"}</h2>
+<table class="fin">
+  <tr><td>${isDa ? "Entreprisesum ekskl. moms" : "Contract sum excl. VAT"} (${c.pricingType === "fixed" ? (isDa ? "Fast pris" : "Fixed price") : (isDa ? "Regningsarbejde" : "Time & materials")})</td><td style="text-align:right"><strong>${fmt(c.netAmount)} DKK</strong></td></tr>
+  <tr><td>${c.momsMode === "omvendt" ? (isDa ? "Moms (Omvendt betalingspligt jf. Momsloven § 46)" : "VAT (Reverse charge pursuant to Danish VAT Act § 46)") : (isDa ? "Dansk moms (+25%)" : "Danish VAT (+25%)")}</td><td style="text-align:right">${fmt(c.momsAmount)} DKK</td></tr>
+  <tr class="tot"><td>${isDa ? "Samlet beløb til fakturering" : "Total amount to be invoiced"}</td><td style="text-align:right">${fmt(c.grossAmount)} DKK</td></tr>
+</table>
+<p>${momsClause}</p>
+<p><strong>${isDa ? "Betalingsplan og frist:" : "Payment schedule and due date:"}</strong> ${payPlanText} ${isDa
+  ? `Betalingsbetingelser er <strong>Netto ${c.paymentTermsDays} dage</strong> fra fakturadato. Ved forsinket betaling beregnes morarente i henhold til den danske <em>Rentelov</em> (Nationalbankens udlånsrente + 8% p.a.) samt rykkergebyr på 100 DKK pr. rykker.${c.bankDetails ? " Betaling sker til: <strong>" + esc(c.bankDetails) + "</strong>." : ""}`
+  : `Payment terms are <strong>Net ${c.paymentTermsDays} days</strong> from invoice date. Late payments accrue statutory interest under the <em>Danish Interest Act (Renteloven)</em> plus a reminder fee of DKK 100 per reminder.${c.bankDetails ? " Payment to: <strong>" + esc(c.bankDetails) + "</strong>." : ""}`}</p>
+
+<h2>${isDa ? "§ 4. Ekstraarbejde (Ændringer)" : "§ 4. Extra Work (Variations)"}</h2>
+<p>${isDa
+  ? "Arbejder ud over det i § 1 beskrevne omfang udføres kun efter forudgående skriftlig aftale (e-mail eller tillægsaftale) mellem parterne med angivelse af fast pris eller timepris (472 DKK/time ekskl. moms)."
+  : "Work beyond the scope specified in § 1 shall only be carried out following prior written agreement (email or addendum) stating a fixed price or hourly rate (DKK 472/hour excl. VAT)."}</p>
+
+<h2>${isDa ? "§ 5. Aflevering, Mangelansvar og Forsikring" : "§ 5. Handover, Liability for Defects and Insurance"}</h2>
+<p>${isDa
+  ? "Ved arbejdets færdiggørelse afholdes afleveringsforretning, hvor parterne underskriver afleveringsprotokol. Underentreprenøren yder 5 års mangelansvar i henhold til AB Forenklet § 36 og opretholder erhvervs- og produktansvarsforsikring under hele byggeperioden. Underentreprenøren er en selvstændig erhvervsdrivende virksomhed (CVR 46769074) med egen ledelse, eget værktøj og eget økonomisk ansvar."
+  : "Upon completion, a formal handover inspection is conducted and signed by both parties. The Subcontractor provides a 5-year defect liability period pursuant to AB Forenklet § 36 and maintains commercial liability insurance throughout the construction period. The Subcontractor operates as an independent business entity (CVR 46769074) with its own management, tools and financial responsibility."}</p>
+
+<h2>${isDa ? "§ 6. Lovvalg og Værneting" : "§ 6. Governing Law and Jurisdiction"}</h2>
+<p>${isDa
+  ? "Denne kontrakt er underlagt dansk ret. Enhver tvist, som ikke kan løses i mindelighed, afgøres ved Byretten i København."
+  : "This agreement is governed by Danish law. Any dispute that cannot be resolved amicably shall be settled by the District Court of Copenhagen (Byretten i København)."}</p>
+
+<div class="signs">
+  <div>
+    <strong>${isDa ? "For Hovedentreprenør (Køber):" : "For Main Contractor (Buyer):"}</strong><br>
+    ${esc(c.clientCompany)} (CVR ${esc(c.clientCvr)})
+    <div class="sline">${isDa ? "Dato, underskrift og stempel" : "Date, signature and stamp"}</div>
+  </div>
+  <div>
+    <strong>${isDa ? "For Underentreprenør (Leverandør):" : "For Subcontractor (Supplier):"}</strong><br>
+    Luxe Renovation (CVR 46769074)
+    <div class="sline">${isDa ? "Dato og underskrift — Stanislav Kupriienko" : "Date and signature — Stanislav Kupriienko"}</div>
+  </div>
+</div>
+</body></html>`;
+
+  const w = window.open("", "_blank");
+  if (w) {
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+  } else {
+    alert("Разрешите всплывающие окна в браузере, чтобы открыть PDF-версию договора.");
+  }
+}
+
+async function saveB2BContract(openPdfAfter = false) {
+  const form = $("#fm-b2b");
+  if (!form.reportValidity()) return;
+  const payload = buildContractPayload();
+  const docId = "b2b_" + payload.contractNumber.replace(/[^a-zA-Z0-9]/g, "_") + "_" + Date.now().toString(36);
+  try {
+    await setDoc(doc(db, "b2b_contracts", docId), payload);
+    $("#ov-b2b").classList.remove("on");
+    if (openPdfAfter) {
+      openContractPrintWindow(payload);
+    } else {
+      alert(`Договор ${payload.contractNumber} успешно сохранён в бухгалтерии (finance.html)!`);
+    }
+  } catch (err) {
+    alert("Ошибка сохранения договора в Firestore: " + (err.message || err.code));
+  }
+}
+
+$("#fm-b2b").onsubmit = e => {
+  e.preventDefault();
+  saveB2BContract(false);
+};
+$("#b2b-save-print").onclick = () => saveB2BContract(true);
+
 $("#imp").onclick=()=>{$("#it").value="";$("#ov2").classList.add("on")};
 $("#ic").onclick=()=>$("#ov2").classList.remove("on");
 
@@ -268,6 +657,7 @@ function clearSubscriptions() {
   unsubs = [];
   clientsData = {};
   leadsData = {};
+  contractsList = [];
 }
 
 onAuthStateChanged(auth, user => {
@@ -293,7 +683,11 @@ onAuthStateChanged(auth, user => {
           updateRows();
         }, e => console.log("Leads info:", e));
 
-        unsubs = [u1, u2];
+        const u3 = onSnapshot(collection(db, "b2b_contracts"), s => {
+          contractsList = s.docs.map(d => ({ id: d.id, ...d.data() }));
+        }, e => console.log("B2B info:", e));
+
+        unsubs = [u1, u2, u3];
       }
     } else {
       signOut(auth);
