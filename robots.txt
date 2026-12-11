@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /Luxe-Renovation-/admin.html
+Disallow: /Luxe-Renovation-/finance.html
+Disallow: /Luxe-Renovation-/stafftime.html
+
+Sitemap: https://luxerenovationrealestate-blip.github.io/Luxe-Renovation-/sitemap.xml
