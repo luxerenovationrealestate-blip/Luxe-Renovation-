@@ -20,6 +20,7 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 .c h3{margin:0 0 2px;font:600 19px Georgia,serif}.c a{color:var(--gold);text-decoration:none}.c .m{color:var(--mu);font-size:13px;margin:2px 0}
 .r{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .c select{width:auto;padding:5px 8px;font-size:13px}.c p{margin:8px 0 0;white-space:pre-wrap}
+.bk{margin:8px 0 0;padding:8px 12px;background:var(--bg);border-left:3px solid var(--gold);border-radius:6px;font-size:13px;color:var(--tx)}
 .late{color:#c0392b;font-weight:600}.amt{font:600 17px Georgia,serif;color:var(--gold)}
 .ov{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:20}.ov.on{display:flex}
 .md{background:var(--bg);border-radius:18px;padding:20px;width:100%;max-width:520px;display:grid;gap:10px}.md h2{margin:0;font:600 22px Georgia,serif}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -31,7 +32,6 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 </head>
 <body>
 
-<!-- Экран авторизации -->
 <div id="auth-block">
   <div id="auth-card">
     <h1 style="margin-bottom:8px">Luxe Renovation</h1>
@@ -52,7 +52,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
   <button class="b o s" id="btn-logout" style="margin-left:8px">Выйти</button>
 </div></div>
 <div class="st"><div><b id="s1">0</b><span>Всего клиентов</span></div><div><b id="s2">0</b><span>В работе</span></div><div><b id="s3">0</b><span>Сумма открытых, kr</span></div></div>
-<div class="bar"><input id="q" placeholder="Поиск: имя, телефон, адрес…"><select id="fs"></select></div>
+<div class="bar"><input id="q" placeholder="Поиск: имя, телефон, адрес, смета…"><select id="fs"></select></div>
 <div id="list"><div class="empty">Авторизация...</div></div></div>
 
 <div class="ov" id="ov"><form class="md" id="fm"><h2 id="mt">Новый клиент</h2>
@@ -62,15 +62,16 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 <div class="two"><div><label>Услуга</label><select id="fv"></select></div><div><label>Сумма предложения, kr (с moms)</label><input id="fc" type="number" min="0"></div></div>
 <div class="two"><div><label>Статус</label><select id="ft"></select></div><div><label>Источник</label><select id="fo"></select></div></div>
 <div><label>Следующий контакт</label><input id="fd" type="date"></div>
+<div><label>Детали сметы (из калькулятора)</label><textarea id="fb" rows="2" placeholder="Позиции работ из калькулятора..."></textarea></div>
 <div><label>Заметки</label><textarea id="fx" rows="3"></textarea></div>
 <div class="r"><button type="button" class="b o" id="cx">Отмена</button><button class="b">Сохранить</button></div></form></div>
 
 <div class="ov" id="ov2"><div class="md"><h2>Импорт заявки с сайта</h2><div class="sub">Вставьте текст письма, которое пришло с формы сайта. Данные заполнятся сами.</div><textarea id="it" rows="9" placeholder="Navn/Name: ..."></textarea><div class="r"><button type="button" class="b o" id="ic">Отмена</button><button type="button" class="b" id="ig">Разобрать</button></div></div></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG } from "./firebase-config.js";
 
 const ADMIN_EMAIL = "luxerenovationrealestate@gmail.com";
@@ -92,7 +93,24 @@ $("#fs").innerHTML=`<option value="">Все статусы</option>`+opt(ST);
 let clientsData={}, leadsData={}, rows=[], editId=null, unsubs = [];
 const fmt=n=>Math.round(n).toLocaleString("da-DK");
 
+function normalizeService(raw) {
+  if (!raw) return "Другое";
+  if (SV.includes(raw)) return raw;
+  const s = String(raw).toLowerCase();
+  if (/sub/.test(s)) return "Субподряд";
+  if (/total|full/.test(s)) return "Комплексный ремонт";
+  if (/facade/.test(s)) return "Фасад";
+  if (/gas|aerated/.test(s)) return "Газоблок";
+  if (/mester|handyman/.test(s)) return "Мастер на час";
+  if (/indvendig|interior/.test(s)) return "Внутренняя отделка";
+  return "Другое";
+}
+
 function parseItem(d, id, defaultCol) {
+  let breakdown = d.breakdown || "";
+  if (!breakdown && Array.isArray(d.items) && d.items.length) {
+    breakdown = d.items.map(it => `${it.service}: ${it.qty} ${it.unit} (${it.subtotal} DKK)`).join("; ");
+  }
   return {
     id: id,
     col: d._col || defaultCol,
@@ -100,10 +118,11 @@ function parseItem(d, id, defaultCol) {
     phone: d.phone || d.telefon || "",
     email: d.email || "",
     address: d.address || d.adresse || "",
-    service: d.service || d.type || "Другое",
+    service: normalizeService(d.service || d.type),
     amount: +d.amount || +d.price || 0,
-    status: d.status || "Новая заявка",
-    source: d.source || "Сайт",
+    breakdown: breakdown,
+    status: ST.includes(d.status) ? d.status : "Новая заявка",
+    source: SO.includes(d.source) ? d.source : (d.source || "Сайт"),
     next: d.next || "",
     notes: d.notes || d.message || d.comment || "",
     created: d.created || Date.now()
@@ -125,9 +144,10 @@ function draw(){
   $("#s2").textContent=rows.filter(r=>r.status=="В работе").length;
   $("#s3").textContent=fmt(open.reduce((a,r)=>a+(+r.amount||0),0));
   
-  const v=rows.filter(r=>(!fs||r.status==fs)&&(!q||[r.name,r.phone,r.email,r.address,r.notes].join(" ").toLowerCase().includes(q)));
+  const v=rows.filter(r=>(!fs||r.status==fs)&&(!q||[r.name,r.phone,r.email,r.address,r.service,r.breakdown,r.notes].join(" ").toLowerCase().includes(q)));
   
   $("#list").innerHTML=v.length?v.map(r=>`<div class="c"><div class="r"><div><h3>${esc(r.name)}</h3><div class="m">${r.phone?`<a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>`:""}${r.email?` · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:""}</div>${r.address?`<div class="m">📍 ${esc(r.address)}</div>`:""}<div class="m">${esc(r.service)} · ${esc(r.source)}</div></div><div class="amt">${r.amount?fmt(r.amount)+" kr":""}</div></div>
+  ${r.breakdown?`<div class="bk">📋 <b>Смета:</b> ${esc(r.breakdown)}</div>`:""}
   ${r.next?`<div class="m ${r.next<today&&open.includes(r)?"late":""}">📅 Связаться: ${esc(r.next)}${r.next<today&&open.includes(r)?" · просрочено":""}</div>`:""}${r.notes?`<p>${esc(r.notes)}</p>`:""}
   <div class="r" style="margin-top:12px"><select data-id="${r.id}" data-col="${r.col}" class="st-change">${ST.map(s=>`<option ${s==r.status?"selected":""}>${s}</option>`).join("")}</select><div><button class="b o s btn-edit" data-id="${r.id}">Изменить</button> <button class="b o s btn-del" data-id="${r.id}" data-col="${r.col}">Удалить</button></div></div></div>`).join(""):`<div class="empty">${rows.length?"Ничего не найдено":"Пока нет клиентов. Нажмите «+ Новый клиент»."}</div>`;
 
@@ -159,7 +179,7 @@ function del(b, id, colName){
 function open_(r){
   editId=r?r.id:null;
   $("#mt").textContent=r?"Изменить клиента":"Новый клиент";
-  const m={fn:"name",fp:"phone",fe:"email",fa:"address",fv:"service",fc:"amount",ft:"status",fo:"source",fd:"next",fx:"notes"};
+  const m={fn:"name",fp:"phone",fe:"email",fa:"address",fv:"service",fc:"amount",ft:"status",fo:"source",fd:"next",fb:"breakdown",fx:"notes"};
   for(const k in m)$("#"+k).value=r?(r[m[k]]??""):(k=="ft"?ST[0]:k=="fv"?SV[0]:k=="fo"?SO[0]:"");
   $("#ov").classList.add("on");
 }
@@ -182,6 +202,7 @@ $("#fm").onsubmit=async e=>{
     status:$("#ft").value,
     source:$("#fo").value,
     next:$("#fd").value,
+    breakdown:$("#fb").value.trim(),
     notes:$("#fx").value.trim()
   };
   try{
@@ -203,25 +224,28 @@ $("#ic").onclick=()=>$("#ov2").classList.remove("on");
 
 $("#ig").onclick=()=>{
   const t=$("#it").value,g=k=>((t.match(new RegExp("^"+k+"[^:\\n]*:[ \\t]*(.*)$","mi"))||[])[1]||"").trim();
-  const ty=g("Type").toLowerCase(),sv=/sub/.test(ty)?"Субподряд":/total|full/.test(ty)?"Комплексный ремонт":/facade/.test(ty)?"Фасад":/gas|aerated/.test(ty)?"Газоблок":/mester|handyman/.test(ty)?"Мастер на час":/indvendig|interior/.test(ty)?"Внутренняя отделка":"Другое";
-  const am=((t.match(/(?:Samlet pris inkl\. moms|Total incl\. VAT):[ \t]*([^\n]*)/i)||[])[1]||"").replace(/[^\d]/g,"");
+  const sv=normalizeService(g("Type"));
+  const am=((t.match(/(?:Samlet pris inkl\. (?:\+25% )?moms|Total incl\. (?:\+25% )?VAT|Estimat):[ \t]*([^\n]*)/i)||[])[1]||"").replace(/[^\d]/g,"");
+  const det=g("Detaljer");
   const body=t.split(/\n\s*\n/).slice(1).join("\n\n").trim();
   $("#ov2").classList.remove("on");open_();
-  $("#fn").value=g("Navn");$("#fp").value=g("Telefon");$("#fe").value=g("E-mail");$("#fa").value=g("Adresse");$("#fv").value=sv;$("#fc").value=am;$("#fo").value="Сайт";$("#fx").value=body;
+  $("#fn").value=g("Navn");$("#fp").value=g("Telefon");$("#fe").value=g("E-mail");$("#fa").value=g("Adresse");$("#fv").value=sv;$("#fc").value=am;$("#fo").value="Сайт";$("#fb").value=det;$("#fx").value=body;
 };
 
 $("#q").oninput=draw;
 $("#fs").onchange=draw;
 
 $("#exp").onclick=()=>{
-  const H=["Имя","Телефон","E-mail","Адрес","Услуга","Сумма kr","Статус","Источник","Следующий контакт","Заметки"],
+  const H=["Имя","Телефон","E-mail","Адрес","Услуга","Сумма kr","Детали сметы","Статус","Источник","Следующий контакт","Заметки"],
   c=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
-  const t="\ufeff"+[H.map(c).join(";"),...rows.map(r=>[r.name,r.phone,r.email,r.address,r.service,r.amount,r.status,r.source,r.next,r.notes].map(c).join(";"))].join("\n");
+  const t="\ufeff"+[H.map(c).join(";"),...rows.map(r=>[r.name,r.phone,r.email,r.address,r.service,r.amount,r.breakdown,r.status,r.source,r.next,r.notes].map(c).join(";"))].join("\n");
   const blob = new Blob([t], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
+  link.href = url;
   link.download = "luxe-clients.csv";
   link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
 $("#btn-login").onclick = async () => {
