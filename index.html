@@ -115,6 +115,32 @@ nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);
 .sim-content b{display:block;font:600 24px 'Cormorant Garamond',Georgia,serif;margin-bottom:6px}
 .sim-content p{margin:0;font-size:14.5px;opacity:.92}
 
+/* Компас выбора и живой чек-лист */
+.compass-wrap{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 34px #12302a0d}
+.compass-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.cmp-pill{background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:9px 16px;border-radius:99px;font:400 13.5px Inter,sans-serif;cursor:pointer;transition:.2s}
+.cmp-pill:hover{border-color:var(--gold)}
+.cmp-pill.on{background:var(--g);border-color:var(--g);color:#f4ecd9;font-weight:500}
+.compass-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.cmp-panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.cmp-tag{display:inline-block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:6px}
+.cmp-panel h3{font-size:28px;color:var(--g);margin-bottom:8px}
+.cmp-panel p{margin:0 0 14px;color:var(--mu);font-size:14.5px}
+.cmp-meta{display:grid;gap:8px;margin-bottom:16px}
+.cmp-row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:13.5px}
+.cmp-row b{color:var(--tx);font-weight:500}
+.cmp-row span{color:var(--mu)}
+.chk-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.chk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.chk-top b{font-size:15px;font-weight:500;color:var(--tx)}
+.chk-badge{background:var(--g);color:#e3c585;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:500}
+.chk-bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.chk-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--g));transition:width .25s ease}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13.5px;color:var(--tx)}
+.chk-item:first-of-type{border-top:0}
+.chk-item input{width:auto;margin:3px 0 0;accent-color:var(--gold);cursor:pointer}
+.chk-item.done span{text-decoration:line-through;color:var(--mu)}
+
 /* Конструктор задачи и шпаргалка по правилам */
 .builder-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px #12302a0d}
 .builder-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -153,7 +179,7 @@ input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);bo
 .cw{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}.ci p{margin:6px 0;color:var(--mu)}.ci a{color:var(--g);text-decoration:none;font-weight:500}
 form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}form .btn{width:100%;margin:0}
 .hp-field{position:absolute;left:-9999px;opacity:0;pointer-events:none}
-@media(max-width:800px){nav{display:none}.call{margin-left:auto}.cw,.xray-grid,.builder-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:68px 20px}.logo span{display:none}}
+@media(max-width:800px){nav{display:none}.call{margin-left:auto}.cw,.xray-grid,.builder-grid,.compass-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:68px 20px}.logo span{display:none}}
 footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font-size:14px}footer a{color:#e3c585;text-decoration:none}
 .le{display:block;width:46px;height:40px;background:url(LOGO.jpg) -85.4px -27.7px/216.6px auto no-repeat;mix-blend-mode:multiply}.lf{display:block;width:220px;height:122px;background:url(LOGO.jpg) -103.9px -52px/430.2px auto no-repeat;mix-blend-mode:multiply}
 </style></head><body>
@@ -271,7 +297,19 @@ footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font
   <div class="rules-box" id="rules-box"></div>
 </div></section>
 
-<section><div class="in"><h2 data-t="wt"></h2><p class="sub"></p><div class="sg" id="why"></div></div></section>
+<section id="compass"><div class="in" style="max-width:900px">
+  <h2 data-t="cpt"></h2>
+  <p class="sub" data-t="cps"></p>
+  <div class="compass-wrap">
+    <div class="compass-pills" id="compass-pills"></div>
+    <div class="compass-grid">
+      <div class="cmp-panel" id="cmp-panel"></div>
+      <div class="chk-box" id="chk-box"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="in"><h2 data-t="wt"></h2><p class="sub"></p><div class="sg" id="why"></div></div></section>
 <div class="band"><section id="sub"><div class="in"><h2 data-t="st"></h2><p class="sub" data-t="ss"></p><div class="grid"><div class="card"><h3 data-t="s1h"></h3><p data-t="s1p"></p></div><div class="card"><h3 data-t="s2h"></h3><p data-t="s2p"></p></div><div class="card"><h3 data-t="s3h"></h3><p data-t="s3p"></p></div></div><p style="text-align:center;margin-top:30px"><a class="btn" href="#kontakt" data-t="sb"></a></p></div></section></div>
 <section id="kontakt"><div class="in"><h2 data-t="kt"></h2><p class="sub" data-t="ks"></p><div class="cw"><div class="ci"><i class="lf" role="img" aria-label="Luxe Renovation"></i><p>Lyngbyvej 83A<br>2100 København Ø</p><p><a href="tel:+4531809770">+45 31 80 97 70</a><br><a href="mailto:luxerenovationrealestate@gmail.com">luxerenovationrealestate@gmail.com</a></p><p>CVR 46769074</p></div>
 <form id="f"><input class="hp-field" id="website" tabindex="-1" autocomplete="off"><div class="two"><input id="n" required data-p="fn"><input id="p" type="tel" required data-p="fp"></div><div class="two"><input id="e" type="email" required data-p="fe"><input id="a" data-p="fa"></div><select id="ty"></select><textarea id="m" rows="5" data-p="fm"></textarea><button class="btn" type="submit" data-t="fs"></button><p class="note" id="fnote" data-t="fnote"></p></form></div></div></section>
@@ -356,6 +394,22 @@ rulesTabs:[
   {id:"b2b",btn:"B2B & Kontrakt",title:"B2B-aftaler & underentreprise",lead:"Vi arbejder både for private og som underentreprenør i Storkøbenhavn under CVR 46769074.",points:["Skriftlig aftale og tydelig opgavebeskrivelse før opstart","Mulighed for fast pris, stadeopdeling eller timepris","Fokus på aftalte tider, oprydning og ordentlig kommunikation"]},
   {id:"moms",btn:"Moms & § 46",title:"Moms (+25%) og omvendt betalingspligt",lead:"Privatkunder betaler altid priser inkl. 25% moms; ved B2B-byggeydelser kan særlige momsregler gælde.",points:["Standard 25% dansk moms på privatopgaver og almindelig fakturering","Ved byggeydelser mellem momsregistrerede virksomheder kan omvendt betalingspligt (Momsloven § 46) være relevant","Endelig momsbehandling følger gældende regler og konkret fakturagrundlag"]},
   {id:"apv",btn:"APV & Sikkerhed",title:"Arbejdsmiljø, APV & orden",lead:"Orden og sikkerhed på byggepladsen beskytter både medarbejdere, bygherre og naboer.",points:["Afdækning af gulve og inventar før arbejdet går i gang","Brug af relevante værnemidler og støvhåndtering ved slibning/skæring","Løbende oprydning og klar aflevering ved endt opgave"]}
+],
+cpt:"Valgkompas & tjekliste før besigtigelse",cps:"Vælg din situation – få det klareste næste skridt og kryds punkterne af, mens du gør klar.",
+cmpCtaPrice:"Se priser & beregn",cmpCtaForm:"Gå til forespørgsel",
+chkTitle:"Klarhed før besigtigelse",chkReset:"Nulstil punkter",
+cmpScenarios:[
+  {id:"apt",pill:"Lejlighed / rum",tag:"Indvendig renovering",title:"Friske vægge, lofter og overflader",desc:"Ideelt når boligen skal løftes med spartling, maling, gips eller gulve uden at rive hele lejligheden ned.",fit:"Privatbolig, fraflytning/indflytning eller opfriskning",tip:"Tjek lyset langs væggene – skråt lys viser hurtigt, om fuldspartling er nødvendig.",target:"#calc",tabKey:"int"},
+  {id:"full",pill:"Totalrenovering",tag:"Helhedsløsning",title:"Større ombygning fra start til slut",desc:"Når flere faggrupper og etaper skal hænge sammen i én klar plan.",fit:"Bolig med flere rum eller badeværelse/fliser/gulve",tip:"Saml dine ønsker i en prioriteret liste: hvad skal laves nu, og hvad kan vente?",target:"#task-builder",tabKey:"pk"},
+  {id:"block",pill:"Ny gasbetonvæg",tag:"Skillevæg",title:"Ny rumdeling i gasbeton (100–200 mm)",desc:"God lyd- og rumopdeling med stabil opbygning.",fit:"Ny væg i lejlighed, hus eller kontor",tip:"Overvej døråbning, el/stikdåser og belastning (f.eks. TV eller skabe) på forhånd.",target:"#calc",tabKey:"gb"},
+  {id:"hour",pill:"Mester pr. time",tag:"Fleksible opgaver",title:"Mange småting på én samlet dag",desc:"Perfekt til ophæng, montering, justeringer og små reparationer.",fit:"Liste med 5–15 mindre opgaver i København",tip:"Saml alle småting ét sted, så én aftale dækker hele listen effektivt.",target:"#priser",tabKey:"hr"},
+  {id:"b2b",pill:"B2B / Entreprise",tag:"Samarbejde",title:"Ekstra kapacitet til byggeprojekter",desc:"Tydelige aftaler, CVR 46769074 og samarbejde med entreprenører.",fit:"Byggefirmaer og hovedentreprenører i Storkøbenhavn",tip:"Del tidsplan, m²/antal og forventet startdato, så vi hurtigt kan afklare kapacitet.",target:"#sub",tabKey:"int"}
+],
+chkItems:[
+  "Mål ca. areal eller antal rum / punkter",
+  "Tag et par billeder af overflader og lyset i rummet",
+  "Notér ønsket startuge og særlige krav (adgang, parkering)",
+  "Overvej om opgaven er privat eller B2B / underentreprise"
 ]},
 en:{eb:"Copenhagen · Denmark",h1:"Your home,<br><span class='gold'>beautifully renovated.</span>",hp:"Interior renovation, facades and aerated blocks – from start to finish.",b1:"Calculate your price",b2:"Request a quote",pt:"Price list",ps:"All prices include +25% VAT (moms) – with a clear breakdown before VAT and +25% VAT.",pn:"Prices are updated to Copenhagen market rates (end of 2026) incl. +25% VAT (moms) and are indicative. Final price is agreed after a free site visit.",ct:"Price calculator",cs:"Choose services or pick a quick preset – see your price incl. +25% VAT instantly.",cb:"Send estimate as request",st:"B2B & Subcontracting",ss:"Luxe Renovation provides reliable skilled labour and formal subcontracts (AB Forenklet / AB 18) to contractors and construction companies.",s1h:"Team & capacity",s1p:"Experienced craftsmen for small and large construction sites in Greater Copenhagen.",s2h:"All interior trades",s2p:"Painting, skim coating, drywall, tiles, floors, facades and aerated blocks.",s3h:"Written B2B contract & SKAT-compliant",s3p:"Fixed price or hourly rate, CVR 46769074, invoicing with 25% VAT or reverse charge (Momsloven § 46).",sb:"Contact us about B2B cooperation",kt:"Request a quote",ks:"Fill in the form – we will get back to you as soon as possible.",fs:"Send request",fnote:"We will reply as soon as possible.",fn:"Name / Company (CVR)",fp:"Phone",fe:"Email",fa:"Project address",fm:"Describe the job",tabs:{int:"Interior",pk:"Full renovation",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},th:["Service","Unit","Labour","Materials","Price incl. +25% VAT"],nav:["Prices","Calculator","B2B / Subcontract","Contact"],sel:"Select type…",sub:"B2B / Subcontract",type:"Type",tot:["Total incl. +25% VAT","VAT (+25%)"],hin:"Hourly rate incl. +25% VAT",hl:"Handyman – services",hq:"Quick quote",cat:{int:"Interior renovation",pk:"Full renovations",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},kr:"DKK",per:"per",excl:"excl. VAT",plusMoms:"+25% VAT",clrBtn:"Clear",
 honestTitle:"Honest estimate breakdown",honestEmpty:"Enter quantities or pick a preset above – we will show how the budget breaks down into labour/materials, calculation allowance and +25% VAT.",
@@ -388,9 +442,26 @@ rulesTabs:[
   {id:"b2b",btn:"B2B & Contract",title:"B2B agreements & subcontracting",lead:"We serve private clients and act as subcontractor in Greater Copenhagen under CVR 46769074.",points:["Written scope and clear agreement before work starts","Options for fixed price, milestone billing or hourly rate","Focus on agreed schedules, tidy sites and clear communication"]},
   {id:"moms",btn:"VAT & § 46",title:"VAT (+25%) and reverse charge",lead:"Private clients are quoted incl. 25% VAT; B2B construction services may follow specific VAT rules.",points:["Standard 25% Danish VAT applies to private jobs and standard billing","For construction services between VAT-registered businesses, reverse charge (Momsloven § 46) may apply","Final VAT treatment follows applicable rules and invoice details"]},
   {id:"apv",btn:"APV & Safety",title:"Workplace safety, APV & order",lead:"Site order and safety protect workers, clients and neighbouring areas alike.",points:["Floor and furniture protection before work begins","Use of appropriate PPE and dust control during sanding/cutting","Regular tidying and clean handover upon completion"]}
+],
+cpt:"Choice compass & pre-visit checklist",cps:"Pick your situation – get a clear starting point and tick off items as you get ready.",
+cmpCtaPrice:"View prices & calculate",cmpCtaForm:"Go to request form",
+chkTitle:"Ready before site visit",chkReset:"Reset items",
+cmpScenarios:[
+  {id:"apt",pill:"Apartment / rooms",tag:"Interior renovation",title:"Fresh walls, ceilings & surfaces",desc:"Great when refreshing a home with skim coating, painting, drywall or flooring without full gutting.",fit:"Private home, move-in/move-out or surface refresh",tip:"Check walls in angled light – raking light quickly shows if full skim coating is needed.",target:"#calc",tabKey:"int"},
+  {id:"full",pill:"Full renovation",tag:"End-to-end scope",title:"Larger renovation from start to finish",desc:"When multiple trades and stages should connect into one clear plan.",fit:"Multi-room homes or bathroom/tiles/flooring work",tip:"Group your priorities: what must happen now vs. what can come later.",target:"#task-builder",tabKey:"pk"},
+  {id:"block",pill:"Aerated block wall",tag:"Partition wall",title:"New room division in aerated block (100–200 mm)",desc:"Clean room or acoustic separation with solid masonry.",fit:"New partition in apartment, house or office",tip:"Think ahead about doorways, power points and wall loads (TVs or cabinets).",target:"#calc",tabKey:"gb"},
+  {id:"hour",pill:"Handyman / hour",tag:"Flexible tasks",title:"Multiple small jobs in one visit",desc:"Ideal for mounting, assembly, adjustments and minor repairs.",fit:"A list of 5–15 smaller tasks in Copenhagen",tip:"Gather small tasks on one list so a single visit covers them smoothly.",target:"#priser",tabKey:"hr"},
+  {id:"b2b",pill:"B2B / Subcontract",tag:"Partnership",title:"Extra site capacity for contractors",desc:"Clear agreements, CVR 46769074 and reliable collaboration with builders.",fit:"Construction companies and main contractors in Greater Copenhagen",tip:"Share schedule, area/count and target start date so capacity can be checked fast.",target:"#sub",tabKey:"int"}
+],
+chkItems:[
+  "Note rough m² or number of rooms / points",
+  "Take a few photos of surfaces and room lighting",
+  "Note preferred start week and access/parking details",
+  "Clarify whether the job is private or B2B / subcontract"
 ]}};
 
-let lang="da",tab="int",xrRev=false,activePreset="",activeLight="day",activeRule="b2b";
+let lang="da",tab="int",xrRev=false,activePreset="",activeLight="day",activeRule="b2b",activeCmp="apt";
+const checkedIds=new Set();
 const $=s=>document.querySelector(s),q={};
 const f=n=>Math.round(n).toLocaleString(lang=="da"?"da-DK":"en-GB");
 function basePrice(r,k){return (r[3]+r[4])*(k=="hr"?1:MARKUP)}
@@ -504,6 +575,24 @@ function renderRules(){
   $("#rules-box").innerHTML=`<h3>${cur.title}</h3><p>${cur.lead}</p><ul>${cur.points.map(p=>`<li>${p}</li>`).join("")}</ul>`;
   document.querySelectorAll("#rules-tabs [data-rt]").forEach(b=>b.onclick=()=>{activeRule=b.dataset.rt;renderRules()});
 }
+function renderCompass(){
+  const t=L[lang],list=t.cmpScenarios;
+  const cur=list.find(x=>x.id===activeCmp)||list[0];
+  $("#compass-pills").innerHTML=list.map(x=>`<button type="button" class="cmp-pill ${x.id===cur.id?"on":""}" data-cid="${x.id}">${x.pill}</button>`).join("");
+  const fitLbl=lang==="da"?"Passer til":"Best for";
+  const tipLbl=lang==="da"?"Godt at vide":"Worth noting";
+  $("#cmp-panel").innerHTML=`<div class="cmp-tag">${cur.tag}</div><h3>${cur.title}</h3><p>${cur.desc}</p><div class="cmp-meta"><div class="cmp-row"><b>${fitLbl}:</b> <span>${cur.fit}</span></div><div class="cmp-row"><b>${tipLbl}:</b> <span>${cur.tip}</span></div></div><a class="btn" id="cmp-go" href="${cur.target}">${t.cmpCtaPrice}</a><a class="btn o" style="color:var(--g);border-color:var(--line)" href="#kontakt">${t.cmpCtaForm}</a>`;
+  document.querySelectorAll("#compass-pills [data-cid]").forEach(b=>b.onclick=()=>{activeCmp=b.dataset.cid;renderCompass()});
+  $("#cmp-go").onclick=()=>{if(D[cur.tabKey]){tab=cur.tabKey;render()}};
+
+  const total=t.chkItems.length,done=t.chkItems.filter((_,idx)=>checkedIds.has(idx)).length;
+  const pct=Math.round((done/total)*100);
+  $("#chk-box").innerHTML=`<div class="chk-top"><b>${t.chkTitle}</b><span class="chk-badge">${done}/${total}</span></div><div class="chk-bar"><div class="chk-fill" style="width:${pct}%"></div></div>`+
+    t.chkItems.map((txt,idx)=>`<label class="chk-item ${checkedIds.has(idx)?"done":""}"><input type="checkbox" data-ci="${idx}" ${checkedIds.has(idx)?"checked":""}><span>${txt}</span></label>`).join("")+
+    `<div style="margin-top:12px"><button type="button" class="pre-btn clr" id="chk-reset">${t.chkReset}</button></div>`;
+  document.querySelectorAll("#chk-box [data-ci]").forEach(cb=>cb.onchange=()=>{const i=Number(cb.dataset.ci);if(cb.checked)checkedIds.add(i);else checkedIds.delete(i);renderCompass()});
+  $("#chk-reset").onclick=()=>{checkedIds.clear();renderCompass()};
+}
 function render(){const t=L[lang],i=lang=="da"?0:1;document.documentElement.lang=lang;
 $("#bda").className=lang=="da"?"on":"";$("#ben").className=lang=="en"?"on":"";
 document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
@@ -520,7 +609,7 @@ renderPresets();
 let c="";for(const k in D){c+=`<details ${k=="int"?"open":""}><summary>${t.cat[k]}</summary>`;D[k].forEach((r,j)=>c+=`<div class="row"><div>${r[i]}<small>${f(P(r,k))} ${t.kr} / ${r[2]} (${t.plusMoms})</small></div><input type="number" inputmode="decimal" min="0" placeholder="${r[2]}" data-k="${k}${j}" value="${q[k+j]||""}"></div>`);c+="</details>"}
 $("#cl").innerHTML=c;document.querySelectorAll("#cl input").forEach(e=>e.oninput=()=>{activePreset="";q[e.dataset.k]=Math.max(0,+e.value||0);calc()});
 $("#ty").innerHTML=`<option value="">${t.sel}</option>`+Object.keys(t.cat).map(k=>`<option>${t.cat[k]}</option>`).join("")+`<option>${t.sub}</option>`;
-renderXray();renderLightSim();renderTaskBuilder();renderRules();calc()}
+renderXray();renderLightSim();renderTaskBuilder();renderRules();renderCompass();calc()}
 $("#xr-slider").oninput=renderXray;
 $("#xm-peel").onclick=()=>{xrRev=false;$("#xm-peel").classList.add("on");$("#xm-build").classList.remove("on");renderXray()};
 $("#xm-build").onclick=()=>{xrRev=true;$("#xm-build").classList.add("on");$("#xm-peel").classList.remove("on");renderXray()};
