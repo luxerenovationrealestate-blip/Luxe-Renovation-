@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luxe Renovation – Персонал, Контракты & Зарплата (HR)</title>
+<style>
+:root{color-scheme:light;--bg:#f8f5ef;--card:#fff;--line:#e7e0d3;--tx:#1c2622;--mu:#757468;--gold:#a8844a;--g:#12302a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1512;--card:#17201c;--line:#2a3630;--tx:#ece7dc;--mu:#9aa39c;--gold:#d4b06a;--g:#d4b06a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1020px;margin:auto;padding:18px}
+h1{font:600 28px Georgia,serif;margin:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.sub{color:var(--mu);font-size:13px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+.b{background:var(--gold);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;font-weight:500}.b.o{background:none;border:1px solid var(--gold);color:var(--gold)}.b.s{padding:6px 13px;font-size:13px}.b.g{background:var(--g);color:#f4ecd9}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.st div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.st b{display:block;font:600 21px Georgia,serif;color:var(--gold)}.st span{font-size:12px;color:var(--mu)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:500;font-size:14px}
+.tab.on{background:var(--g);color:#f4ecd9;border-color:var(--g)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.c h3{margin:0 0 2px;font:600 19px Georgia,serif}.c .m{color:var(--mu);font-size:13px;margin:2px 0}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--gold)}
+.badge.ok{color:#1e8449;border-color:#1e844944}.badge.warn{color:#b9770e;border-color:#b9770e44}
+.amt{font:600 17px Georgia,serif;color:var(--gold)}
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:20}.ov.on{display:flex}
+.md{background:var(--bg);border-radius:18px;padding:22px;width:100%;max-width:740px;display:grid;gap:11px;box-shadow:0 24px 60px #0006}.md h2{margin:0;font:600 23px Georgia,serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text-align:center;color:var(--mu);padding:40px 10px}
+.sec-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:9px}
+.sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gold)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--g);color:#f4ecd9;border-radius:12px;padding:14px;font-size:13px}
+.calc-grid b{color:#e3c585}
+.calc-total{grid-column:1/-1;border-top:1px solid #ffffff29;padding-top:8px;margin-top:4px;display:flex;justify-content:space-between;font-size:15px}
+.checklist{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:13px}
+.checklist summary{cursor:pointer;font-weight:600;color:var(--gold)}
+.checklist ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px}
+#auth-block{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;text-align:center}
+#auth-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:400px;width:100%;box-shadow:0 10px 30px #0002}
+@media(max-width:680px){.st{grid-template-columns:1fr 1fr}.two,.three,.calc-grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div id="auth-block">
+  <div id="auth-card">
+    <h1 style="margin-bottom:8px">Luxe Renovation</h1>
+    <p class="sub" style="margin-bottom:24px">Доступ разрешен только администратору</p>
+    <button class="b" id="btn-login" style="width:100%">Войти через Google</button>
+    <p id="auth-err" style="color:#c0392b;font-size:13px;margin-top:12px;display:none"></p>
+  </div>
+</div>
+
+<div class="w">
+  <div class="top">
+    <div>
+      <h1>👷 Персонал, Контракты & Зарплата</h1>
+      <div class="sub">Luxe Renovation · CVR 46769074 · Ansættelsesbevisloven & SKAT eIndkomst</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <a class="b o s" style="text-decoration:none" href="admin.html">← Клиенты & B2B</a>
+      <a class="b o s" style="text-decoration:none" href="finance.html">💰 Бухгалтерия</a>
+      <button class="b g s" id="btn-new-payslip">🧾 + Расчётный лист (Lønseddel)</button>
+      <button class="b s" id="btn-new-emp">+ Сотрудник / Подсобник</button>
+    </div>
+  </div>
+
+  <details class="checklist">
+    <summary>📋 Чек-лист запуска найма в Дании (чтобы не было вопросов от SKAT и Arbejdstilsynet)</summary>
+    <ul>
+      <li><strong>1. Регистрация работодателя (Virk.dk):</strong> Подключить <em>Registrering som arbejdsgiver</em> (планируется после Нового года).</li>
+      <li><strong>2. Страховка (Arbejdsskadeforsikring):</strong> Оформить обязательную страховку от несчастных случаев на производстве с 1-го рабочего дня сотрудника.</li>
+      <li><strong>3. Документы работника:</strong> Проверить CPR-номер, датский адрес, NemKonto и действующее разрешение на работу (EU-bevis / SIRI / Спецзакон).</li>
+      <li><strong>4. Контракт в течение 7 дней:</strong> Распечатать и подписать <em>Ansættelseskontrakt</em> из этой панели не позднее 7 календарных дней с начала работы.</li>
+      <li><strong>5. Выплата зарплаты:</strong> Сформировать <em>Lønseddel</em> здесь → передать цифры в SKAT eIndkomst (или через Danløn / Salary.dk) → перевести Nettoløn работнику и Feriepenge 12,5% в FerieKonto.</li>
+    </ul>
+  </details>
+
+  <div class="st">
+    <div><b id="st-emp">0</b><span>Активных сотрудников</span></div>
+    <div><b id="st-slips">0</b><span>Расчётных листов</span></div>
+    <div><b id="st-net">0 kr</b><span>Выплачено на руки (Netto)</span></div>
+    <div><b id="st-cost">0 kr</b><span>Расход компании (Brutto+ATP+Ferie)</span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" id="tab-emp">👷 Сотрудники и контракты</button>
+    <button class="tab" id="tab-pay">🧾 Расчётные листы (Lønsedler)</button>
+  </div>
+
+  <div id="view-emp"><div class="empty">Загрузка сотрудников...</div></div>
+  <div id="view-pay" style="display:none"><div class="empty">Загрузка расчётных листов...</div></div>
+</div>
+
+<!-- МОДАЛКА СОТРУДНИКА И КОНТРАКТА -->
+<div class="ov" id="ov-emp"><form class="md" id="fm-emp">
+  <div class="r">
+    <h2 id="emp-modal-title">Новый сотрудник / Подсобник</h2>
+    <span class="sub" id="emp-num-badge">EMP-001</span>
+  </div>
+
+  <div class="sec-box">
+    <div class="sec-title">1. Личные данные и документы (CPR & NemKonto)</div>
+    <div class="two">
+      <div><label>Имя и фамилия (как в паспорте / Sundhedskort) *</label><input id="e-name" required placeholder="Ivan Petrenko"></div>
+      <div><label>CPR-номер (DDMMYY-XXXX) *</label><input id="e-cpr" required placeholder="150595-1234" maxlength="11"></div>
+    </div>
+    <div class="two">
+      <div><label>Адрес проживания в Дании *</label><input id="e-addr" required placeholder="Gade, Postnr. By"></div>
+      <div><label>Телефон и E-mail *</label><input id="e-contact" required placeholder="+45 12 34 56 78 · mail@gmail.com"></div>
+    </div>
+    <div class="two">
+      <div><label>Банковские реквизиты (Reg.nr. & Kontonr. / NemKonto)</label><input id="e-bank" placeholder="Reg. 1234 · Konto 1234567890"></div>
+      <div><label>Право на работу (SIRI / EU / Sundhedskort)</label>
+        <select id="e-permit">
+          <option value="verified">Проверено (Есть CPR и право на работу в DK)</option>
+          <option value="eu">Гражданин ЕС / ЕЭЗ (EU-registreringsbevis)</option>
+          <option value="pending">На проверке (Запросить документы до выхода!)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-box">
+    <div class="sec-title">2. Должность и тип трудового договора (Ansættelsesbevisloven)</div>
+    <div class="two">
+      <div><label>Тип официального контракта *</label>
+        <select id="e-ctype">
+          <option value="hourly">1. Почасовой / Подсобник (Timelønnet / Hjælpearbejder)</option>
+          <option value="oncall">2. Вызовной без фикс. часов (Tilkaldelsesvikar)</option>
+          <option value="fixed_term">3. Срочный договор под объект (Tidsbegrænset)</option>
+          <option value="fulltime">4. Бессрочный на полную ставку (Tidsubegrænset 37 t/uge)</option>
+        </select>
+      </div>
+      <div><label>Должность (Stillingsbetegnelse) *</label>
+        <select id="e-role">
+          <option value="Hjælpearbejder / Bygningsarbejder">Подсобный рабочий (Hjælpearbejder / Bygningsarbejder)</option>
+          <option value="Maler og spartler">Маляр-шпаклёвщик (Maler og spartler)</option>
+          <option value="Gipsmontør / Tømrer">Гипсокартонщик / Плотник (Gipsmontør / Tømrer)</option>
+          <option value="Flisemurer">Плиточник (Flisemurer)</option>
+          <option value="Facadearbejder">Фасадчик (Facadearbejder)</option>
+          <option value="Formand / Byggeleder">Бригадир (Formand)</option>
+        </select>
+      </div>
+    </div>
+    <div class="three">
+      <div><label>Дата начала работы *</label><input id="e-start" type="date" required></div>
+      <div><label>Дата окончания (для срочного)</label><input id="e-end" type="date"></div>
+      <div><label>Норма часов в неделю</label><input id="e-hours" type="number" step="any" value="20" placeholder="37 для полной"></div>
+    </div>
+    <div class="two">
+      <div><label>Почасовая ставка Brutto (DKK/час) *</label><input id="e-rate" type="number" step="any" required value="165" placeholder="165"></div>
+      <div><label>Язык официального контракта</label>
+        <select id="e-lang">
+          <option value="da">Dansk (Официальный датский — для SKAT)</option>
+          <option value="en">English (Международный договор)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-box">
+    <div class="sec-title">3. Налоговая карта работника (SKAT eIndkomst / Skattekort)</div>
+    <div class="three">
+      <div><label>Тип налоговой карты</label>
+        <select id="e-taxcard">
+          <option value="hovedkort">Hovedkort (Основная — с вычетом Fradrag)</option>
+          <option value="bikort">Bikort (Вторая работа — без Fradrag)</option>
+        </select>
+      </div>
+      <div><label>Процент налога (Trækprocent, %)</label><input id="e-taxpct" type="number" min="0" max="60" step="1" value="38"></div>
+      <div><label>Месячный вычет (Månedsfradrag, DKK)</label><input id="e-fradrag" type="number" min="0" step="any" value="4800"></div>
+    </div>
+    <div><label>Статус сотрудника</label>
+      <select id="e-status">
+        <option value="Активен">Активен (Работает)</option>
+        <option value="На паузе">На паузе (Резерв)</option>
+        <option value="Уволен">Уволен (Договор закрыт)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="r" style="margin-top:4px">
+    <button type="button" class="b o" id="emp-cancel">Отмена</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="submit" class="b g">💾 Сохранить сотрудника</button>
+      <button type="button" class="b" id="emp-save-print">🖨️ Сохранить и открыть Контракт PDF</button>
+    </div>
+  </div>
+</form></div>
+
+<!-- МОДАЛКА РАСЧЁТНОГО ЛИСТА (LØNSEDdel) -->
+<div class="ov" id="ov-pay"><form class="md" id="fm-pay">
+  <div class="r">
+    <h2>🧾 Расчётный лист зарплаты (Lønseddel)</h2>
+    <span class="sub" id="pay-num-badge">LON-2026-001</span>
+  </div>
+
+  <div class="two">
+    <div><label>Выберите сотрудника *</label><select id="p-emp" required></select></div>
+    <div><label>Расчётный период (Месяц) *</label><input id="p-period" type="month" required></div>
+  </div>
+
+  <div class="three">
+    <div><label>Отработано часов *</label><input id="p-hours" type="number" min="0" step="any" required value="80"></div>
+    <div><label>Ставка Brutto (DKK/час) *</label><input id="p-rate" type="number" min="0" step="any" required value="165"></div>
+    <div><label>Премия / Доплата Brutto (DKK)</label><input id="p-bonus" type="number" min="0" step="any" value="0"></div>
+  </div>
+
+  <div class="two">
+    <div><label>Дата выплаты (Dispositionsdato) *</label><input id="p-paydate" type="date" required></div>
+    <div style="display:flex;align-items:center;gap:8px;padding-top:20px">
+      <input type="checkbox" id="p-sync-exp" checked style="width:auto">
+      <label for="p-sync-exp" style="margin:0;color:var(--tx);font-size:13px">Автоматически записать в расходы (finance.html)</label>
+    </div>
+  </div>
+
+  <div class="calc-grid" id="pay-preview">
+    <span>Bruttoløn (грязными): <b>0 DKK</b></span>
+    <span>Feriepenge (12,5% в FerieKonto): <b>0 DKK</b></span>
+    <span>ATP (работник / компания): <b>0 / 0 DKK</b></span>
+    <span>AM-bidrag (8%): <b>0 DKK</b></span>
+    <span>A-skat (подоходный налог): <b>0 DKK</b></span>
+    <span>Общий расход компании: <b>0 DKK</b></span>
+    <div class="calc-total">
+      <span>К выплате работнику на карту (Nettoløn):</span>
+      <b>0 DKK</b>
+    </div>
+  </div>
+
+  <div class="r" style="margin-top:4px">
+    <button type="button" class="b o" id="pay-cancel">Отмена</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="submit" class="b g">💾 Сохранить расчёт</button>
+      <button type="button" class="b" id="pay-save-print">🖨️ Сохранить и открыть Lønseddel PDF</button>
+    </div>
+  </div>
+</form></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { FIREBASE_CONFIG } from "./firebase-config.js";
+
+const ADMIN_EMAIL = "luxerenovationrealestate@gmail.com";
+const app = initializeApp(FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("da-DK",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0=n=>Math.round(n||0).toLocaleString("da-DK");
+
+let employees=[], payslips=[], editEmpId=null, unsubs=[];
+
+const CTYPE_LABELS = {
+  hourly: "Почасовой / Подсобник (Timelønnet)",
+  oncall: "Вызовной договор (Tilkaldelsesvikar)",
+  fixed_term: "Срочный под объект (Tidsbegrænset)",
+  fulltime: "Бессрочный 37 ч/нед (Tidsubegrænset)"
+};
+
+// Переключение вкладок
+$("#tab-emp").onclick = () => {
+  $("#tab-emp").classList.add("on"); $("#tab-pay").classList.remove("on");
+  $("#view-emp").style.display = "block"; $("#view-pay").style.display = "none";
+};
+$("#tab-pay").onclick = () => {
+  $("#tab-pay").classList.add("on"); $("#tab-emp").classList.remove("on");
+  $("#view-pay").style.display = "block"; $("#view-emp").style.display = "none";
+};
+
+function renderAll() {
+  const activeEmps = employees.filter(e => e.status === "Активен");
+  $("#st-emp").textContent = activeEmps.length;
+  $("#st-slips").textContent = payslips.length;
+  $("#st-net").textContent = fmt0(payslips.reduce((a,p) => a + (+p.netPay||0), 0)) + " kr";
+  $("#st-cost").textContent = fmt0(payslips.reduce((a,p) => a + (+p.totalEmployerCost||0), 0)) + " kr";
+
+  // Список сотрудников
+  $("#view-emp").innerHTML = employees.length ? employees.map(e => `
+    <div class="c">
+      <div class="r">
+        <div>
+          <h3>${esc(e.name)} <span class="badge ${e.status==='Активен'?'ok':'warn'}">${esc(e.status)}</span></h3>
+          <div class="m"><strong>${esc(e.role)}</strong> · ${esc(CTYPE_LABELS[e.ctype] || e.ctype)}</div>
+          <div class="m">CPR: <b>${esc(e.cpr)}</b> · Старт: ${esc(e.startDate)}${e.endDate ? ` → ${esc(e.endDate)}` : ""} · ${esc(e.hoursPerWeek)} ч/нед.</div>
+          <div class="m">📍 ${esc(e.address)} · ${esc(e.contact)}</div>
+          <div class="m">Налог: <b>${e.taxCard === "bikort" ? "Bikort (без вычета)" : `Hovedkort (вычет ${fmt0(e.fradrag)} kr)`}</b> · Trækprocent: <b>${e.taxPct}%</b></div>
+        </div>
+        <div style="text-align:right">
+          <div class="amt">${fmt0(e.hourlyRate)} DKK / час</div>
+          <div class="m">+12,5% Feriepenge</div>
+        </div>
+      </div>
+      <div class="r" style="margin-top:12px">
+        <span class="badge ${e.permitStatus==='pending'?'warn':'ok'}">${e.permitStatus==='pending'?'⚠️ Проверить документы':'✅ Документы проверены'}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="b g s btn-emp-contract" data-id="${e.id}">📄 Контракт PDF</button>
+          <button class="b s btn-emp-pay" data-id="${e.id}">🧾 Начислить зарплату</button>
+          <button class="b o s btn-emp-edit" data-id="${e.id}">Изменить</button>
+          <button class="b o s btn-emp-del" data-id="${e.id}">Удалить</button>
+        </div>
+      </div>
+    </div>
+  `).join("") : `<div class="empty">Пока нет сотрудников. Нажмите «+ Сотрудник / Подсобник», чтобы оформить первого работника и распечатать официальный договор.</div>`;
+
+  // Список расчётных листов
+  $("#view-pay").innerHTML = payslips.length ? payslips.map(p => `
+    <div class="c">
+      <div class="r">
+        <div>
+          <h3>${esc(p.slipNumber)} — ${esc(p.employeeName)}</h3>
+          <div class="m">Период: <b>${esc(p.period)}</b> · Выплата: ${esc(p.payDate)} · Отработано: <b>${p.hours} ч × ${fmt0(p.hourlyRate)} kr</b></div>
+          <div class="m">Brutto: ${fmt(p.grossPay)} kr · AM-bidrag (8%): -${fmt(p.amBidrag)} kr · A-skat: -${fmt(p.aSkat)} kr · ATP: -${fmt(p.atpEmployee)} kr</div>
+          <div class="m">Feriepenge (12,5% в FerieKonto): <b>${fmt(p.feriepenge)} kr</b> · Общий расход компании: <b>${fmt(p.totalEmployerCost)} kr</b></div>
+        </div>
+        <div style="text-align:right">
+          <div class="amt">Netto: ${fmt(p.netPay)} DKK</div>
+          <button class="b g s btn-slip-pdf" data-id="${p.id}" style="margin-top:6px">🖨️ Lønseddel PDF</button>
+          <button class="b o s btn-slip-del" data-id="${p.id}" style="margin-top:6px">Удалить</button>
+        </div>
+      </div>
+    </div>
+  `).join("") : `<div class="empty">Расчётных листов пока нет. Нажмите «🧾 + Расчётный лист (Lønseddel)».</div>`;
+
+  // Биндинг кнопок
+  document.querySelectorAll(".btn-emp-contract").forEach(b => b.onclick = () => {
+    const emp = employees.find(x => x.id === b.dataset.id);
+    if (emp) openEmploymentContractPDF(emp);
+  });
+  document.querySelectorAll(".btn-emp-pay").forEach(b => b.onclick = () => {
+    openPayslipModal(b.dataset.id);
+  });
+  document.querySelectorAll(".btn-emp-edit").forEach(b => b.onclick = () => {
+    const emp = employees.find(x => x.id === b.dataset.id);
+    if (emp) openEmpModal(emp);
+  });
+  document.querySelectorAll(".btn-emp-del").forEach(b => b.onclick = async () => {
+    if (!b.dataset.s) { b.dataset.s=1; b.textContent="Точно?"; setTimeout(()=>{b.dataset.s="";b.textContent="Удалить"},3000); return; }
+    await deleteDoc(doc(db, "employees", b.dataset.id));
+  });
+  document.querySelectorAll(".btn-slip-pdf").forEach(b => b.onclick = () => {
+    const p = payslips.find(x => x.id === b.dataset.id);
+    if (p) openPayslipPDF(p);
+  });
+  document.querySelectorAll(".btn-slip-del").forEach(b => b.onclick = async () => {
+    if (!b.dataset.s) { b.dataset.s=1; b.textContent="Точно?"; setTimeout(()=>{b.dataset.s="";b.textContent="Удалить"},3000); return; }
+    await deleteDoc(doc(db, "payslips", b.dataset.id));
+  });
+}
+
+// ================= МОДАЛКА СОТРУДНИКА =================
+function openEmpModal(emp = null) {
+  editEmpId = emp ? emp.id : null;
+  $("#fm-emp").reset();
+  $("#emp-modal-title").textContent = emp ? "Редактировать сотрудника" : "Новый сотрудник / Подсобник";
+  const num = emp ? emp.empNumber : `EMP-${String(employees.length + 1).padStart(3, "0")}`;
+  $("#emp-num-badge").textContent = num;
+  $("#emp-num-badge").dataset.num = num;
+
+  if (emp) {
+    $("#e-name").value = emp.name || "";
+    $("#e-cpr").value = emp.cpr || "";
+    $("#e-addr").value = emp.address || "";
+    $("#e-contact").value = emp.contact || "";
+    $("#e-bank").value = emp.bank || "";
+    $("#e-permit").value = emp.permitStatus || "verified";
+    $("#e-ctype").value = emp.ctype || "hourly";
+    $("#e-role").value = emp.role || "Hjælpearbejder / Bygningsarbejder";
+    $("#e-start").value = emp.startDate || "";
+    $("#e-end").value = emp.endDate || "";
+    $("#e-hours").value = emp.hoursPerWeek ?? 20;
+    $("#e-rate").value = emp.hourlyRate ?? 165;
+    $("#e-lang").value = emp.lang || "da";
+    $("#e-taxcard").value = emp.taxCard || "hovedkort";
+    $("#e-taxpct").value = emp.taxPct ?? 38;
+    $("#e-fradrag").value = emp.fradrag ?? 4800;
+    $("#e-status").value = emp.status || "Активен";
+  } else {
+    $("#e-start").value = new Date().toISOString().slice(0, 10);
+  }
+  $("#ov-emp").classList.add("on");
+}
+
+$("#btn-new-emp").onclick = () => openEmpModal(null);
+$("#emp-cancel").onclick = () => $("#ov-emp").classList.remove("on");
+
+function buildEmpPayload() {
+  return {
+    empNumber: $("#emp-num-badge").dataset.num || "EMP-001",
+    name: $("#e-name").value.trim(),
+    cpr: $("#e-cpr").value.trim(),
+    address: $("#e-addr").value.trim(),
+    contact: $("#e-contact").value.trim(),
+    bank: $("#e-bank").value.trim(),
+    permitStatus: $("#e-permit").value,
+    ctype: $("#e-ctype").value,
+    role: $("#e-role").value,
+    startDate: $("#e-start").value,
+    endDate: $("#e-end").value,
+    hoursPerWeek: Number($("#e-hours").value) || 0,
+    hourlyRate: Number($("#e-rate").value) || 0,
+    lang: $("#e-lang").value,
+    taxCard: $("#e-taxcard").value,
+    taxPct: Number($("#e-taxpct").value) || 38,
+    fradrag: $("#e-taxcard").value === "bikort" ? 0 : (Number($("#e-fradrag").value) || 0),
+    status: $("#e-status").value,
+    updated: Date.now()
+  };
+}
+
+async function saveEmployee(openPdfAfter = false) {
+  if (!$("#fm-emp").reportValidity()) return;
+  const payload = buildEmpPayload();
+  const id = editEmpId || ("emp_" + Date.now().toString(36));
+  if (!editEmpId) payload.created = Date.now();
+  try {
+    await setDoc(doc(db, "employees", id), payload, { merge: true });
+    $("#ov-emp").classList.remove("on");
+    if (openPdfAfter) openEmploymentContractPDF(payload);
+  } catch (err) {
+    alert("Ошибка сохранения: " + err.message);
+  }
+}
+
+$("#fm-emp").onsubmit = e => { e.preventDefault(); saveEmployee(false); };
+$("#emp-save-print").onclick = () => saveEmployee(true);
+
+// ================= КАЛЬКУЛЯТОР И МОДАЛКА LØNSEDdel =================
+function calcDanishPayroll(emp, hours, rate, bonus) {
+  const h = Math.max(0, Number(hours) || 0);
+  const r = Math.max(0, Number(rate) || 0);
+  const b = Math.max(0, Number(bonus) || 0);
+  const grossPay = Math.round((h * r + b) * 100) / 100;
+
+  // Официальная сетка ATP-bidrag для месячной выплаты (сатс А)
+  let atpEmp = 0, atpComp = 0;
+  if (h >= 117) { atpEmp = 99.00; atpComp = 198.00; }
+  else if (h >= 78) { atpEmp = 66.00; atpComp = 132.00; }
+  else if (h >= 39) { atpEmp = 33.00; atpComp = 66.00; }
+
+  const amBase = Math.max(0, grossPay - atpEmp);
+  const amBidrag = Math.round(amBase * 0.08 * 100) / 100;
+
+  const fradrag = emp && emp.taxCard === "hovedkort" ? (Number(emp.fradrag) || 0) : 0;
+  const taxPct = emp ? (Number(emp.taxPct) || 38) : 38;
+  const aSkatBase = Math.max(0, amBase - amBidrag - fradrag);
+  const aSkat = Math.round(aSkatBase * (taxPct / 100) * 100) / 100;
+
+  const netPay = Math.max(0, Math.round((grossPay - atpEmp - amBidrag - aSkat) * 100) / 100);
+  const feriepenge = Math.round(grossPay * 0.125 * 100) / 100;
+  const totalEmployerCost = Math.round((grossPay + atpComp + feriepenge) * 100) / 100;
+
+  return { hours: h, hourlyRate: r, bonus: b, grossPay, atpEmployee: atpEmp, atpEmployer: atpComp, amBidrag, fradrag, taxPct, aSkat, netPay, feriepenge, totalEmployerCost };
+}
+
+function updatePayPreview() {
+  const emp = employees.find(x => x.id === $("#p-emp").value);
+  const c = calcDanishPayroll(emp, $("#p-hours").value, $("#p-rate").value, $("#p-bonus").value);
+  $("#pay-preview").innerHTML = `
+    <span>Bruttoløn (грязными): <b>${fmt(c.grossPay)} DKK</b></span>
+    <span>Feriepenge (12,5% FerieKonto): <b>${fmt(c.feriepenge)} DKK</b></span>
+    <span>ATP (работник / компания): <b>${fmt(c.atpEmployee)} / ${fmt(c.atpEmployer)} DKK</b></span>
+    <span>AM-bidrag (8%): <b>-${fmt(c.amBidrag)} DKK</b></span>
+    <span>A-skat (${c.taxPct}%, вычет ${fmt0(c.fradrag)} kr): <b>-${fmt(c.aSkat)} DKK</b></span>
+    <span>Полный расход компании: <b>${fmt(c.totalEmployerCost)} DKK</b></span>
+    <div class="calc-total">
+      <span>К выплате работнику на NemKonto (Nettoløn):</span>
+      <b>${fmt(c.netPay)} DKK</b>
+    </div>
+  `;
+}
+
+function openPayslipModal(preselectEmpId = null) {
+  if (!employees.length) {
+    alert("Сначала добавьте хотя бы одного сотрудника или подсобника.");
+    openEmpModal(null);
+    return;
+  }
+  $("#fm-pay").reset();
+  const yr = new Date().getFullYear();
+  const num = `LON-${yr}-${String(payslips.length + 1).padStart(3, "0")}`;
+  $("#pay-num-badge").textContent = num;
+  $("#pay-num-badge").dataset.num = num;
+
+  $("#p-emp").innerHTML = employees.map(e => `<option value="${e.id}">${esc(e.name)} (${esc(e.role)} · ${fmt0(e.hourlyRate)} kr/ч)</option>`).join("");
+  if (preselectEmpId) $("#p-emp").value = preselectEmpId;
+
+  const selectedEmp = employees.find(x => x.id === $("#p-emp").value);
+  if (selectedEmp) {
+    $("#p-rate").value = selectedEmp.hourlyRate || 165;
+    $("#p-hours").value = Math.round((selectedEmp.hoursPerWeek || 20) * 4.33);
+  }
+  const now = new Date();
+  $("#p-period").value = now.toISOString().slice(0, 7);
+  $("#p-paydate").value = now.toISOString().slice(0, 10);
+  updatePayPreview();
+  $("#ov-pay").classList.add("on");
+}
+
+$("#btn-new-payslip").onclick = () => openPayslipModal(null);
+$("#pay-cancel").onclick = () => $("#ov-pay").classList.remove("on");
+$("#p-emp").onchange = () => {
+  const emp = employees.find(x => x.id === $("#p-emp").value);
+  if (emp) { $("#p-rate").value = emp.hourlyRate || 165; }
+  updatePayPreview();
+};
+$("#p-hours").oninput = updatePayPreview;
+$("#p-rate").oninput = updatePayPreview;
+$("#p-bonus").oninput = updatePayPreview;
+
+async function savePayslip(openPdfAfter = false) {
+  if (!$("#fm-pay").reportValidity()) return;
+  const emp = employees.find(x => x.id === $("#p-emp").value);
+  if (!emp) return;
+  const calc = calcDanishPayroll(emp, $("#p-hours").value, $("#p-rate").value, $("#p-bonus").value);
+  const slipNumber = $("#pay-num-badge").dataset.num || "LON-001";
+
+  const payload = {
+    slipNumber,
+    employeeId: emp.id,
+    employeeName: emp.name,
+    employeeCpr: emp.cpr,
+    employeeAddress: emp.address,
+    employeeBank: emp.bank || "",
+    employeeRole: emp.role,
+    taxCard: emp.taxCard,
+    period: $("#p-period").value,
+    payDate: $("#p-paydate").value,
+    ...calc,
+    created: Date.now()
+  };
+
+  try {
+    const id = "pay_" + Date.now().toString(36);
+    await setDoc(doc(db, "payslips", id), payload);
+
+    // Автоматическая синхронизация расхода с бухгалтерией finance.html
+    if ($("#p-sync-exp").checked) {
+      const expId = "exp_lon_" + Date.now().toString(36);
+      await setDoc(doc(db, "expenses", expId), {
+        date: payload.payDate,
+        supplier: `Зарплата (${payload.slipNumber}): ${emp.name}`,
+        category: "Зарплата и налоги (Løn, ATP, Feriepenge)",
+        amountGross: payload.totalEmployerCost,
+        momsAmount: 0, // На зарплату в Дании moms не начисляется (momsfri)
+        netAmount: payload.totalEmployerCost,
+        notes: `Brutto: ${fmt(payload.grossPay)} kr · Feriepenge 12,5%: ${fmt(payload.feriepenge)} kr · ATP firma: ${fmt(payload.atpEmployer)} kr`,
+        created: Date.now()
+      });
+    }
+
+    $("#ov-pay").classList.remove("on");
+    if (openPdfAfter) openPayslipPDF(payload);
+  } catch (err) {
+    alert("Ошибка сохранения расчётного листа: " + err.message);
+  }
+}
+
+$("#fm-pay").onsubmit = e => { e.preventDefault(); savePayslip(false); };
+$("#pay-save-print").onclick = () => savePayslip(true);
+
+// ================= ПЕЧАТНЫЙ PDF ТРУДОВОГО ДОГОВОРА (ANSÆTTELSESKONTRAKT) =================
+function openEmploymentContractPDF(e) {
+  const isDa = e.lang !== "en";
+  const typeTitle = {
+    hourly: isDa ? "Timelønnet ansættelse (Hjælpearbejder / Bygningsarbejder)" : "Hourly Employment Contract (Construction Assistant)",
+    oncall: isDa ? "Tilkaldelsesvikar (Ansættelse uden garanteret timetal)" : "On-Call / Zero-Hours Employment Contract",
+    fixed_term: isDa ? "Tidsbegrænset ansættelseskontrakt" : "Fixed-Term Employment Contract",
+    fulltime: isDa ? "Tidsubegrænset ansættelseskontrakt (Fuldtid 37 timer/uge)" : "Permanent Full-Time Employment Contract (37 hrs/week)"
+  }[e.ctype] || "";
+
+  const workHoursClause = {
+    hourly: isDa
+      ? `Den gennemsnitlige ugentlige arbejdstid er aftalt til ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong> efter konkret arbejdsplan på byggepladserne. Arbejdstiden placeres normalt mandag–fredag kl. 07:00–16:00. Overarbejde udføres kun efter forudgående godkendelse af arbejdsgiver.`
+      : `Average weekly working hours are agreed at approx. <strong>${esc(e.hoursPerWeek)} hours/week</strong> according to site schedules, normally Monday–Friday 07:00–16:00. Overtime requires prior employer approval.`,
+    oncall: isDa
+      ? `Medarbejderen ansættes som tilkaldelsesvikar uden et fast garanteret timetal. Arbejdsgiver tilbyder vagter efter behov, og medarbejderen har ret til at takke ja eller nej til hver enkelt vagt. Ved arbejdstid over 3 timer pr. uge i gennemsnit over 4 uger gælder reglerne i <em>Ansættelsesbevisloven</em> fuldt ud.`
+      : `The Employee is engaged on an on-call basis without guaranteed minimum hours. Shifts are offered as needed and the Employee may accept or decline each shift. Where hours exceed 3 hours/week on average over 4 weeks, the Danish Employment Statements Act applies in full.`,
+    fixed_term: isDa
+      ? `Ansættelsen er tidsbegrænset og ophører automatisk uden yderligere varsel den <strong>${esc(e.endDate || "[Indsæt slutdato]")}</strong> (eller ved afslutning af det aftalte byggeprojekt). Den ugentlige arbejdstid udgør ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong>.`
+      : `Employment is fixed-term and terminates automatically without further notice on <strong>${esc(e.endDate || "[Insert end date]")}</strong> (or upon project completion). Weekly working hours are approx. <strong>${esc(e.hoursPerWeek)} hours/week</strong>.`,
+    fulltime: isDa
+      ? `Den normale ugentlige arbejdstid udgør <strong>37 timer</strong> ekskl. 30 minutters daglig selvbetalt frokostpause, placeret mandag–fredag mellem kl. 07:00 og 16:00.`
+      : `Normal weekly working time is <strong>37 hours</strong> excluding a 30-minute daily unpaid lunch break, scheduled Monday–Friday between 07:00 and 16:00.`
+  }[e.ctype] || "";
+
+  const html = `<!DOCTYPE html><html lang="${isDa ? "da" : "en"}" translate="no"><head><meta charset="utf-8">
+<title>Ansættelseskontrakt - ${esc(e.name)}</title>
+<style>
+  body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:30px 42px;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:12px;margin-bottom:16px}
+  .brand-wrap{display:flex;align-items:center;gap:12px}
+  .brand{font-size:20px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .meta{text-align:right;font-family:Arial,sans-serif;font-size:11.5px;color:#444}
+  h1{font-size:18px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 4px;color:#12302a}
+  .sub-h1{font-family:Arial,sans-serif;font-size:12.5px;color:#a8844a;font-weight:700;margin-bottom:14px}
+  .parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .pbox{border:1px solid #ccc;padding:10px 13px;border-radius:6px;background:#faf9f6}
+  .pbox h3{margin:0 0 5px;font-size:11.5px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a}
+  h2{font-size:13px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a;border-bottom:1px solid #ddd;padding-bottom:2px;margin:13px 0 6px}
+  p{margin:5px 0}
+  .signs{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:28px;page-break-inside:avoid}
+  .sline{border-top:1px solid #222;margin-top:42px;padding-top:5px;font-family:Arial,sans-serif;font-size:11.5px}
+  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-30px -42px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
+  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
+  @media print{.print-bar{display:none}body{padding:14px 20px}}
+</style></head><body>
+<div class="print-bar">
+  <span>📄 ${isDa ? "Ansættelseskontrakt jf. Ansættelsesbevisloven (Vælg 'Gem som PDF')" : "Employment Contract (Select 'Save as PDF')"}</span>
+  <button onclick="window.print()">🖨️ ${isDa ? "Udskriv / Gem PDF" : "Print / Save PDF"}</button>
+</div>
+
+<div class="hdr">
+  <div class="brand-wrap">
+    <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+      <rect x="2" y="2" width="60" height="60" rx="12" fill="#12302a" stroke="#a8844a" stroke-width="2.5"/>
+      <path d="M18 19V45H31" stroke="#f4ecd9" stroke-width="3.2" stroke-linecap="square"/>
+      <path d="M33 45V19H42.5C46.5 19 49 21.3 49 24.8C49 28.2 46.6 30.3 42.8 30.6L49.5 45" stroke="#a8844a" stroke-width="3.2" stroke-linecap="square"/>
+      <line x1="33" y1="30.6" x2="43" y2="30.6" stroke="#a8844a" stroke-width="3.2"/>
+    </svg>
+    <div>
+      <div class="brand">LUXE RENOVATION</div>
+      <div style="font-family:Arial,sans-serif;font-size:11px;color:#444">
+        Lyngbyvej 83A, 2100 København Ø · CVR-nr.: <strong>46769074</strong><br>
+        Tlf.: +45 31 80 97 70 · luxerenovationrealestate@gmail.com
+      </div>
+    </div>
+  </div>
+  <div class="meta">
+    <strong>${isDa ? "Medarbejder nr.:" : "Employee ID:"}</strong> ${esc(e.empNumber)}<br>
+    <strong>${isDa ? "Tiltrædelse:" : "Start Date:"}</strong> ${esc(e.startDate)}<br>
+    <strong>${isDa ? "Lovgrundlag:" : "Governing Act:"}</strong> Ansættelsesbevisloven
+  </div>
+</div>
+
+<h1>${isDa ? "Ansættelseskontrakt" : "Employment Contract"}</h1>
+<div class="sub-h1">${typeTitle}</div>
+
+<div class="parties">
+  <div class="pbox">
+    <h3>${isDa ? "1. Arbejdsgiver" : "1. Employer"}</h3>
+    <strong>Luxe Renovation</strong><br>
+    CVR-nr.: <strong>46769074</strong><br>
+    Lyngbyvej 83A, 2100 København Ø<br>
+    Indehaver: Stanislav Kupriienko
+  </div>
+  <div class="pbox">
+    <h3>${isDa ? "2. Medarbejder" : "2. Employee"}</h3>
+    <strong>${esc(e.name)}</strong><br>
+    CPR-nr.: <strong>${esc(e.cpr)}</strong><br>
+    ${esc(e.address)}<br>
+    ${esc(e.contact)}
+  </div>
+</div>
+
+<h2>${isDa ? "§ 1. Stillingsbetegnelse og Arbejdsopgaver" : "§ 1. Job Title and Duties"}</h2>
+<p>${isDa
+  ? `Medarbejderen ansættes som <strong>${esc(e.role)}</strong>. Arbejdsopgaverne omfatter udførelse af renoverings-, bygge- og hjælpearbejde, klargøring og oprydning på byggepladser, materialehåndtering samt øvrige opgaver efter arbejdsgivers anvisning.`
+  : `The Employee is employed as <strong>${esc(e.role)}</strong>. Duties include renovation, construction and assistant tasks, site preparation and cleanup, material handling and related tasks instructed by the Employer.`}</p>
+
+<h2>${isDa ? "§ 2. Arbejdssted" : "§ 2. Place of Work"}</h2>
+<p>${isDa
+  ? "Arbejdet udføres på virksomhedens skiftende byggepladser og kundeprojekter i Region Hovedstaden / Sjælland efter arbejdsgivers anvisning."
+  : "Work is performed at the Company's varying construction sites and client locations in the Capital Region / Zealand as directed by the Employer."}</p>
+
+<h2>${isDa ? "§ 3. Tiltrædelse og Arbejdstid" : "§ 3. Commencement and Working Hours"}</h2>
+<p>${isDa ? `Ansættelsesforholdet træder i kraft den <strong>${esc(e.startDate)}</strong>.` : `Employment commences on <strong>${esc(e.startDate)}</strong>.`} ${workHoursClause}</p>
+
+<h2>${isDa ? "§ 4. Løn, SKAT (A-indkomst) og Udbetaling" : "§ 4. Salary, Tax (SKAT) and Payment"}</h2>
+<p>${isDa
+  ? `Den aftalte timeløn udgør <strong>${fmt(e.hourlyRate)} DKK brutto pr. arbejdstime</strong>. Lønnen opgøres månedsvis bagud baseret på godkendte timesedler og udbetales den sidste bankdag i måneden til medarbejderens NemKonto${e.bank ? " (" + esc(e.bank) + ")" : ""}. Arbejdsgiver indeholder AM-bidrag (8%) og A-skat i henhold til medarbejderens skattekort i SKAT eIndkomst.`
+  : `The agreed gross hourly wage is <strong>${fmt(e.hourlyRate)} DKK per working hour</strong>. Wages are calculated monthly in arrears based on approved timesheets and paid on the last banking day of the month to the Employee's NemKonto${e.bank ? " (" + esc(e.bank) + ")" : ""}. The Employer withholds AM-bidrag (8%) and A-skat in accordance with SKAT eIndkomst.`}</p>
+
+<h2>${isDa ? "§ 5. Ferie og ATP" : "§ 5. Holiday Pay and ATP Pension"}</h2>
+<p>${isDa
+  ? "Medarbejderen er omfattet af den danske <em>Ferielov</em> og optjener <strong>12,5% feriegodtgørelse (feriepenge)</strong> af den ferieberettigede løn, som indberettes og indbetales til FerieKonto. Der indbetales lovpligtigt ATP-bidrag efter gældende regler."
+  : "The Employee is covered by the Danish <em>Holiday Act (Ferieloven)</em> and accrues <strong>12.5% holiday pay (feriepenge)</strong> paid into FerieKonto. Statutory ATP pension contributions are paid according to Danish law."}</p>
+
+<h2>${isDa ? "§ 6. Prøvetid og Opsigelsesvarsler" : "§ 6. Probation and Termination Notice"}</h2>
+<p>${isDa
+  ? "De første <strong>3 måneder</strong> af ansættelsen er prøvetid. I prøvetiden kan ansættelsesforholdet opsiges skriftligt af begge parter med <strong>14 dages varsel</strong> til fratræden. Efter prøvetidens udløb kan arbejdsgiver opsige medarbejderen med 1 måneds varsel (inden 6 mdr.) / 3 måneders varsel (efter 6 mdr.), og medarbejderen kan opsige sin stilling med 1 måneds varsel til udgangen af en kalendermåned. Ved grov misligholdelse kan ophævelse ske uden varsel."
+  : "The first <strong>3 months</strong> constitute a probationary period during which either party may terminate the contract in writing with <strong>14 days' notice</strong>. Thereafter, the Employer may terminate with 1 month's notice (within 6 months) / 3 months' notice (after 6 months), and the Employee may resign with 1 month's notice to the end of a calendar month."}</p>
+
+<h2>${isDa ? "§ 7. Overenskomst, Forsikring og Arbejdsmiljø" : "§ 7. Collective Agreement, Insurance and Safety"}</h2>
+<p>${isDa
+  ? "Ansættelsesforholdet er <strong>ikke</strong> omfattet af nogen kollektiv overenskomst. Arbejdsgiver har tegnet lovpligtig arbejdsskadeforsikring. Medarbejderen er forpligtet til at overholde gældende arbejdsmiljø- og sikkerhedsregler (herunder brug af udleverede værnemidler), behandle virksomhedens værktøj og materialer forsvarligt samt iagttage fuld tavshedspligt om virksomhedens kunder, priser og forretningsforhold."
+  : "This employment is <strong>not</strong> covered by any collective bargaining agreement. The Employer maintains statutory workers' compensation insurance (Arbejdsskadeforsikring). The Employee must comply with health and safety regulations (including PPE), handle tools/materials responsibly and maintain strict confidentiality regarding clients and business affairs."}</p>
+
+<h2>${isDa ? "§ 8. Gyldig Arbejds- og Opholdstilladelse" : "§ 8. Valid Work and Residence Permit"}</h2>
+<p>${isDa
+  ? "Det er en ufravigelig forudsætning for ansættelsen, at medarbejderen til enhver tid besidder gyldig arbejds- og opholdstilladelse i Danmark samt dansk CPR-nummer."
+  : "It is a mandatory condition of employment that the Employee holds a valid work and residence permit in Denmark and a Danish CPR number at all times."}</p>
+
+<div class="signs">
+  <div>
+    <strong>${isDa ? "For Arbejdsgiver:" : "For Employer:"}</strong><br>
+    Luxe Renovation (CVR 46769074)
+    <div class="sline">${isDa ? "Dato og underskrift — Stanislav Kupriienko" : "Date and signature — Stanislav Kupriienko"}</div>
+  </div>
+  <div>
+    <strong>${isDa ? "Medarbejder:" : "Employee:"}</strong><br>
+    ${esc(e.name)} (CPR ${esc(e.cpr)})
+    <div class="sline">${isDa ? "Dato og underskrift — Modtaget kopi af kontrakt" : "Date and signature — Copy received"}</div>
+  </div>
+</div>
+</body></html>`;
+
+  const w = window.open("", "_blank");
+  if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+  else alert("Разрешите всплывающие окна в браузере.");
+}
+
+// ================= ПЕЧАТНЫЙ PDF РАСЧЁТНОГО ЛИСТА (LØNSEDdel) =================
+function openPayslipPDF(p) {
+  const html = `<!DOCTYPE html><html lang="da" translate="no"><head><meta charset="utf-8">
+<title>Lønseddel ${esc(p.slipNumber)} - ${esc(p.employeeName)}</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0;padding:30px 42px;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:12px;margin-bottom:18px}
+  .brand-wrap{display:flex;align-items:center;gap:12px}
+  .brand{font-family:Georgia,serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .meta{text-align:right;font-size:12px;color:#444}
+  h1{font-size:20px;text-transform:uppercase;letter-spacing:1px;margin:0 0 14px;color:#12302a}
+  .parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+  .pbox{border:1px solid #ccc;padding:11px 14px;border-radius:6px;background:#faf9f6}
+  .pbox h3{margin:0 0 5px;font-size:11.5px;text-transform:uppercase;color:#12302a}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+  th{background:#12302a;color:#f4ecd9;text-align:left;padding:8px 10px}
+  td{padding:8px 10px;border:1px solid #ccc}
+  tr.tot td{font-weight:700;background:#f0ede4;font-size:14.5px}
+  .box-info{background:#faf9f6;border:1px solid #d7cfc0;border-left:4px solid #a8844a;padding:11px 14px;border-radius:6px;margin-top:16px;font-size:12.5px}
+  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-30px -42px 20px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
+  @media print{.print-bar{display:none}body{padding:14px 20px}}
+</style></head><body>
+<div class="print-bar">
+  <span>🧾 Lønseddel klar til PDF (SKAT eIndkomst / Medarbejderkopi)</span>
+  <button onclick="window.print()">🖨️ Udskriv / Gem PDF</button>
+</div>
+
+<div class="hdr">
+  <div class="brand-wrap">
+    <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+      <rect x="2" y="2" width="60" height="60" rx="12" fill="#12302a" stroke="#a8844a" stroke-width="2.5"/>
+      <path d="M18 19V45H31" stroke="#f4ecd9" stroke-width="3.2" stroke-linecap="square"/>
+      <path d="M33 45V19H42.5C46.5 19 49 21.3 49 24.8C49 28.2 46.6 30.3 42.8 30.6L49.5 45" stroke="#a8844a" stroke-width="3.2" stroke-linecap="square"/>
+      <line x1="33" y1="30.6" x2="43" y2="30.6" stroke="#a8844a" stroke-width="3.2"/>
+    </svg>
+    <div>
+      <div class="brand">LUXE RENOVATION</div>
+      <div style="font-size:11.5px;color:#444">
+        Lyngbyvej 83A, 2100 København Ø · CVR-nr.: <strong>46769074</strong><br>
+        Tlf.: +45 31 80 97 70 · luxerenovationrealestate@gmail.com
+      </div>
+    </div>
+  </div>
+  <div class="meta">
+    <strong>Lønseddel nr.:</strong> ${esc(p.slipNumber)}<br>
+    <strong>Lønperiode:</strong> ${esc(p.period)}<br>
+    <strong>Dispositionsdato:</strong> <strong>${esc(p.payDate)}</strong>
+  </div>
+</div>
+
+<h1>Lønseddel</h1>
+
+<div class="parties">
+  <div class="pbox">
+    <h3>Medarbejder</h3>
+    <strong>${esc(p.employeeName)}</strong><br>
+    CPR-nr.: <strong>${esc(p.employeeCpr)}</strong><br>
+    ${esc(p.employeeAddress)}<br>
+    Stilling: ${esc(p.employeeRole)}
+  </div>
+  <div class="pbox">
+    <h3>Skatteoplysninger (SKAT)</h3>
+    Skattekort: <strong>${p.taxCard === "bikort" ? "Bikort" : "Hovedkort"}</strong><br>
+    Trækprocent: <strong>${p.taxPct}%</strong><br>
+    Månedsfradrag: <strong>${fmt(p.fradrag)} DKK</strong><br>
+    NemKonto: ${esc(p.employeeBank || "Udbetales til NemKonto")}
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Løndel / Beskrivelse</th>
+      <th style="text-align:right">Antal / Sats</th>
+      <th style="text-align:right">Beløb (DKK)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Timeløn (${esc(p.period)})</td>
+      <td style="text-align:right">${p.hours} timer × ${fmt(p.hourlyRate)} DKK</td>
+      <td style="text-align:right">${fmt(p.hours * p.hourlyRate)}</td>
+    </tr>
+    ${p.bonus > 0 ? `<tr><td>Tillæg / Bonus</td><td style="text-align:right">1 × ${fmt(p.bonus)} DKK</td><td style="text-align:right">${fmt(p.bonus)}</td></tr>` : ""}
+    <tr>
+      <td><strong>A-indkomst før AM-bidrag (Bruttoløn)</strong></td>
+      <td></td>
+      <td style="text-align:right"><strong>${fmt(p.grossPay)}</strong></td>
+    </tr>
+    <tr>
+      <td>ATP-bidrag (Medarbejderandel 1/3)</td>
+      <td style="text-align:right">Lovpligtig ATP</td>
+      <td style="text-align:right">-${fmt(p.atpEmployee)}</td>
+    </tr>
+    <tr>
+      <td>AM-bidrag (Arbejdsmarkedsbidrag)</td>
+      <td style="text-align:right">8,00% af ${fmt(Math.max(0, p.grossPay - p.atpEmployee))}</td>
+      <td style="text-align:right">-${fmt(p.amBidrag)}</td>
+    </tr>
+    <tr>
+      <td>A-skat (Grundlag: ${fmt(Math.max(0, p.grossPay - p.atpEmployee - p.amBidrag - p.fradrag))} DKK)</td>
+      <td style="text-align:right">${p.taxPct}%</td>
+      <td style="text-align:right">-${fmt(p.aSkat)}</td>
+    </tr>
+    <tr class="tot">
+      <td colspan="2">Nettoløn til udbetaling (Overføres til NemKonto d. ${esc(p.payDate)})</td>
+      <td style="text-align:right">${fmt(p.netPay)} DKK</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box-info">
+  <strong>Feriepenge & Arbejdsgiverbidrag (Indberettes til SKAT eIndkomst / FerieKonto):</strong><br>
+  • Optjent feriegodtgørelse (12,5% af ferieberettiget løn): <strong>${fmt(p.feriepenge)} DKK</strong> (indbetales til FerieKonto)<br>
+  • ATP-bidrag arbejdsgiverandel (2/3): <strong>${fmt(p.atpEmployer)} DKK</strong><br>
+  • Samlet lønudgift for Luxe Renovation: <strong>${fmt(p.totalEmployerCost)} DKK</strong>
+</div>
+</body></html>`;
+
+  const w = window.open("", "_blank");
+  if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+  else alert("Разрешите всплывающие окна в браузере.");
+}
+
+// ================= АВТОРИЗАЦИЯ И FIREBASE =================
+$("#btn-login").onclick = async () => {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $("#auth-err").textContent = e.message; $("#auth-err").style.display = "block"; }
+};
+
+onAuthStateChanged(auth, user => {
+  if (user && user.email === ADMIN_EMAIL) {
+    $("#auth-block").style.display = "none";
+    if (!unsubs.length) {
+      const u1 = onSnapshot(collection(db, "employees"), s => {
+        employees = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b)=>(b.created||0)-(a.created||0));
+        renderAll();
+      });
+      const u2 = onSnapshot(collection(db, "payslips"), s => {
+        payslips = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b)=>(b.created||0)-(a.created||0));
+        renderAll();
+      });
+      unsubs = [u1, u2];
+    }
+  } else if (user) {
+    signOut(auth);
+    window.location.href = "index.html";
+  } else {
+    $("#auth-block").style.display = "flex";
+    unsubs.forEach(f => f()); unsubs = [];
+  }
+});
+</script>
+</body>
+</html>
