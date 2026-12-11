@@ -59,6 +59,8 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 .cvr-row{display:flex;gap:8px}.cvr-row input{flex:1}
 .sum-strip{background:var(--g);color:#f4ecd9;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
 .sum-strip b{color:#e3c585;font-size:17px}
+.chk-inline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx);cursor:pointer;margin:0}
+.chk-inline input[type="checkbox"]{width:16px;height:16px;accent-color:var(--gold);margin:0}
 #auth-block{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;text-align:center}
 #auth-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:400px;width:100%;box-shadow:0 10px 30px #0002}
 @media(max-width:600px){.two,.three,.cost-grid{grid-template-columns:1fr}h1{font-size:24px}}
@@ -76,12 +78,14 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 </div>
 
 <div class="w">
-<div class="top"><div><h1>Клиентская база & B2B</h1><div class="sub">Luxe Renovation · CVR 46769074 · синхронизировано с PWA и Сменами</div></div>
+<div class="top"><div><h1>Клиентская база & B2B</h1><div class="sub">Luxe Renovation · CVR 46769074 · синхронизировано с PWA, Сменами и Telegram</div></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
   <a class="b o s" style="text-decoration:none;display:inline-block" href="index.html">← Сайт</a>
   <a class="b g s" style="text-decoration:none;display:inline-block" href="finance.html">💰 Бухгалтерия & Договоры</a>
   <a class="b g s" style="text-decoration:none;display:inline-block" href="hr.html">👷 Персонал & Зарплата</a>
   <a class="b g s" style="text-decoration:none;display:inline-block" href="stafftime.html">⏱️ Смены</a>
+  <button class="b g s" id="btn-apv-pack">🛡️ B2B-пакет & APV</button>
+  <button class="b o s" id="btn-tg-cfg">📲 Telegram</button>
   <button class="b g s" id="new-b2b">📄 + B2B Договор</button>
   <button class="b g s" id="new-proj">🏗️ + Объект</button>
   <button class="b o s" id="imp">Импорт</button>
@@ -140,6 +144,90 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
   <div id="proj-list"><div class="empty">Объектов пока нет. Нажмите «🏗️ + Объект» или «🏗️ В объект» у клиента.</div></div>
 </div>
 </div>
+
+<!-- Модалка B2B-пакета и APV (Arbejdstilsynet / Генподрядчик) -->
+<div class="ov" id="ov-apv"><form class="md wide" id="fm-apv">
+  <div class="r">
+    <h2>🛡️ B2B-пакет документов & APV (Arbejdstilsynet)</h2>
+    <span class="badge ok">CVR 46769074 · Momsregistreret</span>
+  </div>
+  <div class="sub">Генерирует официальный пакет документов подрядчика на датском языке (реквизиты, страховка, APV-чек-лист на объект, химия/SDS и список допущенных работников) для генподрядчика или проверки Arbejdstilsynet.</div>
+
+  <div class="sec-box">
+    <div class="sec-title">1. Юридические данные, страховка и RUT</div>
+    <div class="two">
+      <div><label>Объект (Byggeplads — опционально)</label>
+        <select id="apv-proj-sel"><option value="">— Общий пакет фирмы (без привязки к объекту) —</option></select>
+      </div>
+      <div><label>Контактное лицо по безопасности (Arbejdsmiljø)</label>
+        <input id="apv-leader" value="Stanislav Kupriienko · +45 31 80 97 70">
+      </div>
+    </div>
+    <div class="two">
+      <div><label>Страховая компания и № полиса (Erhvervsansvarsforsikring)</label>
+        <input id="apv-ins" placeholder="Напр. Tryg / Topdanmark · Police nr. 123456789">
+      </div>
+      <div><label>Номер регистрации RUT (если применимо)</label>
+        <input id="apv-rut" placeholder="Dansk virksomhed (CVR 46769074) / RUT nr.">
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-box">
+    <div class="sec-title">2. APV, химия (SDS) и средства защиты (Værnemidler)</div>
+    <div><label>Виды работ и оценка рисков (Arbejdspladsvurdering — APV)</label>
+      <textarea id="apv-risks" rows="3">Indvendig renovering, fuldspartling, slibning, malerarbejde og gipsmontage. Støvudsugning (H/M-klasse) anvendes ved slibning; godkendte stiger og arbejdsbukke kontrolleres før brug; tungt løft minimeres med tekniske hjælpemidler.</textarea>
+    </div>
+    <div class="two">
+      <div><label>Используемая химия и паспорта безопасности (Kemi & SDS)</label>
+        <textarea id="apv-chem" rows="3">Vandbaseret væg- og loftmaling (MAL-kode 00-1), letspartelmasse, akrylfuge og vandbaseret grunder. Sikkerhedsdatablade (SDS) er tilgængelige digitalt på pladsen.</textarea>
+      </div>
+      <div><label>Средства индивидуальной защиты (Personlige værnemidler)</label>
+        <textarea id="apv-ppe" rows="3">Sikkerhedssko (S1P/S3), støvmaske (FFP2/FFP3 ved slibning), beskyttelsesbriller, arbejdshandsker samt høreværn og hjelm efter pladsens regler.</textarea>
+      </div>
+    </div>
+    <div><label>Допущенные сотрудники на объект (по одному на строку или через запятую)</label>
+      <input id="apv-workers" placeholder="Stanislav Kupriienko (Indehaver)">
+    </div>
+  </div>
+
+  <div class="r">
+    <button type="button" class="b o" id="apv-cancel">Отмена</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="submit" class="b g">💾 Сохранить шаблон</button>
+      <button type="button" class="b" id="apv-open-pdf">🖨️ Открыть PDF B2B-пакет & APV</button>
+    </div>
+  </div>
+</form></div>
+
+<!-- Модалка настройки Telegram-уведомлений -->
+<div class="ov" id="ov-tg"><form class="md" id="fm-tg">
+  <h2>📲 Telegram-уведомления</h2>
+  <div class="sub">Настройки сохраняются в облаке Firestore — уведомления будут приходить и при отметках смен в <b>stafftime.html</b>, и при новых заявках с сайта.</div>
+
+  <div class="sec-box">
+    <label class="chk-inline"><input type="checkbox" id="tg-enabled"> Включить уведомления в Telegram</label>
+    <div><label>Bot Token (от @BotFather) *</label><input id="tg-token" placeholder="123456789:AAH..."></div>
+    <div><label>Chat ID (ваш ID или ID рабочей группы) *</label><input id="tg-chat" placeholder="123456789 или -100..."></div>
+  </div>
+
+  <div class="sec-box">
+    <div class="sec-title">О чём присылать уведомления</div>
+    <label class="chk-inline"><input type="checkbox" id="tg-ev-leads" checked> 📥 Новые заявки с сайта (калькулятор / форма)</label>
+    <label class="chk-inline"><input type="checkbox" id="tg-ev-shifts" checked> ⏱️ Отметки смен сотрудников (Приход / Обед / Уход)</label>
+    <label class="chk-inline"><input type="checkbox" id="tg-ev-projects" checked> 🏗️ Сдача и завершение объектов</label>
+  </div>
+
+  <div id="tg-status" class="sub"></div>
+
+  <div class="r">
+    <button type="button" class="b o" id="tg-cancel">Закрыть</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="b o s" id="tg-test">🔔 Тест</button>
+      <button type="submit" class="b g">💾 Сохранить</button>
+    </div>
+  </div>
+</form></div>
 
 <!-- Модалка объекта и этапов -->
 <div class="ov" id="ov-proj"><form class="md wide" id="fm-proj">
@@ -332,7 +420,18 @@ const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
 $("#fv").innerHTML=opt(SV);$("#ft").innerHTML=opt(ST);$("#fo").innerHTML=opt(SO);
 $("#fs").innerHTML=`<option value="">Все статусы</option>`+opt(ST);
 
-let clientsData={}, leadsData={}, contractsList=[], projectsList=[], shiftBuckets={}, timeLogsList=[], expensesList=[], payslipsList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
+let clientsData={}, leadsData={}, contractsList=[], projectsList=[], employeesList=[], shiftBuckets={}, timeLogsList=[], expensesList=[], payslipsList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
+let tgConfig = { enabled: false, token: "", chatId: "", notifyLeads: true, notifyShifts: true, notifyProjects: true };
+let apvConfig = {
+  leader: "Stanislav Kupriienko · +45 31 80 97 70",
+  insurance: "",
+  rut: "Dansk virksomhed (CVR 46769074)",
+  risks: "Indvendig renovering, fuldspartling, slibning, malerarbejde og gipsmontage. Støvudsugning (H/M-klasse) anvendes ved slibning; godkendte stiger og arbejdsbukke kontrolleres før brug; tungt løft minimeres med tekniske hjælpemidler.",
+  chem: "Vandbaseret væg- og loftmaling (MAL-kode 00-1), letspartelmasse, akrylfuge og vandbaseret grunder. Sikkerhedsdatablade (SDS) er tilgængelige digitalt på pladsen.",
+  ppe: "Sikkerhedssko (S1P/S3), støvmaske (FFP2/FFP3 ved slibning), beskyttelsesbriller, arbejdshandsker samt høreværn og hjelm efter pladsens regler.",
+  workers: "Stanislav Kupriienko (Indehaver)"
+};
+
 const fmt=n=>Math.round(n).toLocaleString("da-DK");
 
 const shiftsMonthEl = $("#shifts-month");
@@ -341,7 +440,262 @@ if (shiftsMonthEl) {
   shiftsMonthEl.onchange = drawAdminShifts;
 }
 
-// Универсальная нормализация записей смен из обоих сайтов (stafftime.html и PWA-приложения)
+// ================= TELEGRAM УВЕДОМЛЕНИЯ (ПУНКТ 6) =================
+function getNotifiedSet() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem("luxe_tg_notified") || "[]"));
+  } catch { return new Set(); }
+}
+
+function markNotified(key) {
+  const s = getNotifiedSet();
+  s.add(key);
+  const arr = Array.from(s).slice(-400);
+  try { localStorage.setItem("luxe_tg_notified", JSON.stringify(arr)); } catch {}
+}
+
+async function sendTelegramAlert(text, uniqueKey = "") {
+  if (!tgConfig.enabled || !tgConfig.token || !tgConfig.chatId) return false;
+  if (uniqueKey && getNotifiedSet().has(uniqueKey)) return false;
+  try {
+    const url = `https://api.telegram.org/bot${encodeURIComponent(tgConfig.token.trim())}/sendMessage`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: tgConfig.chatId.trim(),
+        text,
+        disable_web_page_preview: true
+      })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      if (uniqueKey) markNotified(uniqueKey);
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
+function openTgModal() {
+  $("#tg-enabled").checked = Boolean(tgConfig.enabled);
+  $("#tg-token").value = tgConfig.token || "";
+  $("#tg-chat").value = tgConfig.chatId || "";
+  $("#tg-ev-leads").checked = tgConfig.notifyLeads !== false;
+  $("#tg-ev-shifts").checked = tgConfig.notifyShifts !== false;
+  $("#tg-ev-projects").checked = tgConfig.notifyProjects !== false;
+  $("#tg-status").textContent = "";
+  $("#ov-tg").classList.add("on");
+}
+
+$("#btn-tg-cfg").onclick = openTgModal;
+$("#tg-cancel").onclick = () => $("#ov-tg").classList.remove("on");
+
+$("#fm-tg").onsubmit = async e => {
+  e.preventDefault();
+  tgConfig = {
+    enabled: $("#tg-enabled").checked,
+    token: $("#tg-token").value.trim(),
+    chatId: $("#tg-chat").value.trim(),
+    notifyLeads: $("#tg-ev-leads").checked,
+    notifyShifts: $("#tg-ev-shifts").checked,
+    notifyProjects: $("#tg-ev-projects").checked,
+    updated: Date.now()
+  };
+  try { localStorage.setItem("luxe_tg_cfg", JSON.stringify(tgConfig)); } catch {}
+  try {
+    await setDoc(doc(db, "settings", "telegram"), tgConfig, { merge: true });
+    $("#tg-status").textContent = "✅ Настройки Telegram сохранены в облаке (работают и для смен).";
+  } catch (err) {
+    $("#tg-status").textContent = "⚠️ Сохранено локально: " + (err.message || err.code);
+  }
+};
+
+$("#tg-test").onclick = async () => {
+  const token = $("#tg-token").value.trim();
+  const chatId = $("#tg-chat").value.trim();
+  if (!token || !chatId) {
+    $("#tg-status").textContent = "Укажите Bot Token и Chat ID для проверки.";
+    return;
+  }
+  $("#tg-status").textContent = "Отправка тестового сообщения...";
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: "✅ Luxe Renovation (CVR 46769074): уведомления Telegram успешно подключены!"
+      })
+    });
+    const data = await res.json();
+    $("#tg-status").textContent = data && data.ok
+      ? "✅ Тестовое сообщение доставлено в Telegram!"
+      : "❌ Ошибка Telegram API: " + (data?.description || "проверьте Token и Chat ID");
+  } catch (err) {
+    $("#tg-status").textContent = "❌ Ошибка сети: " + err.message;
+  }
+};
+
+// ================= B2B-ПАКЕТ И APV (ПУНКТ 5) =================
+function openApvModal(proj = null) {
+  const sel = $("#apv-proj-sel");
+  sel.innerHTML = `<option value="">— Общий пакет фирмы (без привязки к объекту) —</option>` +
+    projectsList.map(p => `<option value="${esc(p.id)}">${esc(p.address)} · ${esc(p.client)}</option>`).join("");
+  if (proj) sel.value = proj.id;
+
+  $("#apv-leader").value = apvConfig.leader || "Stanislav Kupriienko · +45 31 80 97 70";
+  $("#apv-ins").value = apvConfig.insurance || "";
+  $("#apv-rut").value = apvConfig.rut || "Dansk virksomhed (CVR 46769074)";
+  $("#apv-risks").value = apvConfig.risks || "";
+  $("#apv-chem").value = apvConfig.chem || "";
+  $("#apv-ppe").value = apvConfig.ppe || "";
+
+  const empNames = Array.from(new Set([
+    "Stanislav Kupriienko (Indehaver)",
+    ...employeesList.filter(e => e.status !== "Уволен").map(e => e.name)
+  ].filter(Boolean)));
+  $("#apv-workers").value = apvConfig.workers || empNames.join(", ");
+
+  $("#ov-apv").classList.add("on");
+}
+
+$("#btn-apv-pack").onclick = () => openApvModal(null);
+$("#apv-cancel").onclick = () => $("#ov-apv").classList.remove("on");
+
+function collectApvPayload() {
+  return {
+    leader: $("#apv-leader").value.trim(),
+    insurance: $("#apv-ins").value.trim(),
+    rut: $("#apv-rut").value.trim(),
+    risks: $("#apv-risks").value.trim(),
+    chem: $("#apv-chem").value.trim(),
+    ppe: $("#apv-ppe").value.trim(),
+    workers: $("#apv-workers").value.trim(),
+    updated: Date.now()
+  };
+}
+
+$("#fm-apv").onsubmit = async e => {
+  e.preventDefault();
+  apvConfig = collectApvPayload();
+  try {
+    await setDoc(doc(db, "settings", "b2b_compliance"), apvConfig, { merge: true });
+    alert("Шаблон B2B-пакета и APV сохранён!");
+  } catch (err) {
+    alert("Ошибка сохранения: " + (err.message || err.code));
+  }
+};
+
+function openApvPrintWindow() {
+  const cfg = collectApvPayload();
+  const projId = $("#apv-proj-sel").value;
+  const proj = projId ? projectsList.find(p => p.id === projId) : null;
+  const today = new Date().toISOString().slice(0, 10);
+  const workersList = cfg.workers.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+
+  const html = `<!DOCTYPE html><html lang="da" translate="no"><head><meta charset="utf-8">
+<title>B2B Entreprise- & APV-pakke — Luxe Renovation (CVR 46769074)</title>
+<style>
+  body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:30px 42px;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:12px;margin-bottom:16px}
+  .brand{font-size:20px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .meta{text-align:right;font-family:Arial,sans-serif;font-size:11.5px;color:#444}
+  h1{font-size:18px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 12px;color:#12302a}
+  h2{font-size:13.5px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a;border-bottom:1px solid #ddd;padding-bottom:3px;margin:15px 0 7px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-family:Arial,sans-serif;font-size:12.5px}
+  .box{border:1px solid #ccc;padding:10px 12px;border-radius:6px;background:#faf9f6}
+  table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-family:Arial,sans-serif;font-size:12.5px}
+  th{background:#12302a;color:#f4ecd9;text-align:left;padding:7px 10px}
+  td{padding:7px 10px;border:1px solid #ccc}
+  .signs{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px;page-break-inside:avoid}
+  .sline{border-top:1px solid #222;margin-top:40px;padding-top:5px;font-family:Arial,sans-serif;font-size:11.5px}
+  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-30px -42px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
+  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
+  @media print{.print-bar{display:none}body{padding:14px 20px}}
+</style></head><body>
+<div class="print-bar">
+  <span>🛡️ B2B-пакет подрядчика и APV (для генподрядчика и инспекции Arbejdstilsynet)</span>
+  <button onclick="window.print()">🖨️ Udskriv / Gem PDF</button>
+</div>
+<div class="hdr">
+  <div>
+    <div class="brand">LUXE RENOVATION</div>
+    <div style="font-family:Arial,sans-serif;font-size:11px;color:#444">
+      Lyngbyvej 83A, 2100 København Ø · CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70
+    </div>
+  </div>
+  <div class="meta">
+    <strong>Dokumentdato:</strong> ${esc(today)}<br>
+    <strong>Momsstatus:</strong> Registreret (CVR 46769074)
+  </div>
+</div>
+
+<h1>Underentreprenør- & Arbejdsmiljøpakke (APV)</h1>
+
+<div class="grid2">
+  <div class="box">
+    <strong>Virksomhedsoplysninger (Leverandør):</strong><br>
+    Luxe Renovation · CVR-nr.: <strong>46769074</strong><br>
+    Adresse: Lyngbyvej 83A, 2100 København Ø<br>
+    Ansvarlig / Arbejdsmiljø: ${esc(cfg.leader)}
+  </div>
+  <div class="box">
+    <strong>Forsikring & Registrering:</strong><br>
+    Erhvervsansvarsforsikring: ${esc(cfg.insurance || "Aktiv erhvervs- og produktansvarsforsikring")}<br>
+    RUT / Registrering: ${esc(cfg.rut)}<br>
+    ${proj ? `Byggeplads: <strong>${esc(proj.address)}</strong> (${esc(proj.client)})` : "Gældende for alle entrepriseopgaver"}
+  </div>
+</div>
+
+<h2>1. Arbejdspladsvurdering (APV) & Sikkerhedsforanstaltninger</h2>
+<div class="box" style="font-family:Arial,sans-serif;font-size:12.5px;white-space:pre-wrap">${esc(cfg.risks)}</div>
+
+<h2>2. Kemi, MAL-koder & Sikkerhedsdatablade (SDS)</h2>
+<div class="box" style="font-family:Arial,sans-serif;font-size:12.5px;white-space:pre-wrap">${esc(cfg.chem)}</div>
+
+<h2>3. Personlige Værnemidler (PPE)</h2>
+<div class="box" style="font-family:Arial,sans-serif;font-size:12.5px;white-space:pre-wrap">${esc(cfg.ppe)}</div>
+
+<h2>4. Tjekliste ved opstart på byggeplads (Arbejdstilsynet)</h2>
+<table>
+  <thead><tr><th style="width:45px">#</th><th>Kontrolpunkt</th><th style="width:140px;text-align:center">Status</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Gyldigt CVR-nr. (46769074), aktiv momsregistrering og erhvervsansvarsforsikring</td><td style="text-align:center">✅ Bekræftet</td></tr>
+    <tr><td>2</td><td>Instruktion i pladsens ordensregler, flugtveje og førstehjælp er gennemført</td><td style="text-align:center">✅ Bekræftet</td></tr>
+    <tr><td>3</td><td>Støvsuger med godkendt filter anvendes ved slibe- og skæreopgaver</td><td style="text-align:center">✅ Bekræftet</td></tr>
+    <tr><td>4</td><td>Sikkerhedsdatablade (SDS) og værnemidler er tilgængelige for alle medarbejdere</td><td style="text-align:center">✅ Bekræftet</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Godkendt mandskab på pladsen</h2>
+<table>
+  <thead><tr><th style="width:45px">#</th><th>Navn / Rolle</th><th style="width:180px">Instrueret i APV</th></tr></thead>
+  <tbody>
+    ${(workersList.length ? workersList : ["Stanislav Kupriienko (Indehaver)"]).map((w, i) => `
+      <tr><td>${i + 1}</td><td>${esc(w)}</td><td>✅ Ja · ${esc(today)}</td></tr>
+    `).join("")}
+  </tbody>
+</table>
+
+<div class="signs">
+  <div><strong>For Underentreprenør:</strong><br>Luxe Renovation (CVR 46769074)<div class="sline">Dato og underskrift — Stanislav Kupriienko</div></div>
+  <div><strong>Modtaget af Hovedentreprenør / Byggeledelse:</strong><br>${proj ? esc(proj.client) : "Hovedentreprenør"}<div class="sline">Dato og underskrift</div></div>
+</div>
+</body></html>`;
+
+  const w = window.open("", "_blank");
+  if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+  else alert("Разрешите всплывающие окна в браузере.");
+}
+
+$("#apv-open-pdf").onclick = () => {
+  apvConfig = collectApvPayload();
+  setDoc(doc(db, "settings", "b2b_compliance"), apvConfig, { merge: true }).catch(() => {});
+  openApvPrintWindow();
+};
+
+// ================= УНИВЕРСАЛЬНАЯ НОРМАЛИЗАЦИЯ СМЕН =================
 function toTimestamp(val) {
   if (!val) return 0;
   if (typeof val === "number") return val > 1e12 ? val : val * 1000;
@@ -633,7 +987,7 @@ function drawAdminShifts() {
   }
 }
 
-// ================= ЭТАП 3 + ЭТАП 5 + HR + ЭТАП 6 + ЭТАП 7 =================
+// ================= ОБЪЕКТЫ И ЭКОНОМИКА =================
 function calcProjProgress(proj) {
   const stages = Array.isArray(proj.stages) ? proj.stages : [];
   if (!stages.length) return 0;
@@ -828,6 +1182,9 @@ async function toggleStageDone(projId, stageId) {
   const autoStatus = (progress === 100 && proj.status === "В работе") ? "Сдача объекта" : proj.status;
   try {
     await updateDoc(doc(db, "projects", projId), { stages, status: autoStatus, updated: Date.now() });
+    if (autoStatus === "Сдача объекта" && proj.status !== "Сдача объекта" && tgConfig.notifyProjects) {
+      sendTelegramAlert(`🏗️ Объект готов к сдаче (100%): ${proj.address} · Заказчик: ${proj.client}`);
+    }
   } catch (err) {
     alert("Ошибка обновления этапа: " + (err.message || err.code));
   }
@@ -858,8 +1215,12 @@ async function deleteStageFromProj(projId, stageId) {
 }
 
 async function changeProjStatus(projId, status) {
+  const proj = projectsList.find(p => p.id === projId);
   try {
     await updateDoc(doc(db, "projects", projId), { status, updated: Date.now() });
+    if (proj && ["Сдача объекта", "Завершён"].includes(status) && tgConfig.notifyProjects) {
+      sendTelegramAlert(`🏗️ Статус объекта «${proj.address}» (${proj.client}) изменён на: ${status}`);
+    }
   } catch (err) {
     alert("Ошибка смены статуса: " + (err.message || err.code));
   }
@@ -1053,6 +1414,7 @@ function drawProjects() {
           </select>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" class="b ${isPaid ? "o" : "g"} s btn-proj-pay" data-id="${esc(p.id)}">${isPaid ? "↩ Снять оплату" : "💳 Оплачено"}</button>
+            <button type="button" class="b g s btn-proj-apv" data-id="${esc(p.id)}">🛡️ APV</button>
             <button type="button" class="b g s btn-proj-act" data-id="${esc(p.id)}">📋 Акт сдачи</button>
             <button type="button" class="b o s btn-proj-status" data-id="${esc(p.id)}">🔗 Заказчику</button>
             <button type="button" class="b o s btn-proj-edit" data-id="${esc(p.id)}">Изменить</button>
@@ -1065,6 +1427,12 @@ function drawProjects() {
 
   document.querySelectorAll(".btn-proj-pay").forEach(el => {
     el.onclick = () => toggleProjPayment(el.dataset.id);
+  });
+  document.querySelectorAll(".btn-proj-apv").forEach(el => {
+    el.onclick = () => {
+      const pr = projectsList.find(p => p.id === el.dataset.id);
+      openApvModal(pr || null);
+    };
   });
   document.querySelectorAll(".chk-stage").forEach(el => {
     el.onchange = () => toggleStageDone(el.dataset.pid, el.dataset.sid);
@@ -1184,7 +1552,7 @@ $("#fm").onsubmit=async e=>{
   }
 };
 
-// ================= B2B ДОГОВОРЫ (UNDERENTREPRISEKONTRAKT) =================
+// ================= B2B ДОГОВОРЫ =================
 function nextContractNumber() {
   const yr = new Date().getFullYear();
   const count = contractsList.filter(c => String(c.contractNumber || "").includes(`LR-${yr}`)).length + 1;
@@ -1643,6 +2011,7 @@ function clearSubscriptions() {
   leadsData = {};
   contractsList = [];
   projectsList = [];
+  employeesList = [];
   shiftBuckets = {};
   timeLogsList = [];
   expensesList = [];
@@ -1667,7 +2036,12 @@ onAuthStateChanged(auth, user => {
         const u2 = onSnapshot(collection(db, "leads"), s => {
           leadsData = {};
           s.docs.forEach(d => {
-            leadsData[d.id] = parseItem(d.data(), d.id, "leads");
+            const item = parseItem(d.data(), d.id, "leads");
+            leadsData[d.id] = item;
+            if (tgConfig.notifyLeads && (Date.now() - Number(item.created || 0)) < 3600000) {
+              const msg = `📥 Новая заявка с сайта!\n👤 ${item.name}${item.phone ? " · " + item.phone : ""}\n📍 ${item.address || "Без адреса"}\n🔧 ${item.service}${item.amount ? " · " + fmt(item.amount) + " kr" : ""}`;
+              sendTelegramAlert(msg, `lead_${d.id}`);
+            }
           });
           updateRows();
         }, e => console.log("Leads info:", e));
@@ -1681,7 +2055,6 @@ onAuthStateChanged(auth, user => {
           drawProjects();
         }, e => console.log("Projects info:", e));
 
-        // Подписываемся сразу на все коллекции смен (и из stafftime.html, и из PWA-приложения)
         const shiftCols = ["time_logs", "shifts", "work_logs", "work_shifts"];
         const shiftUnsubs = shiftCols.map(colName =>
           onSnapshot(collection(db, colName), s => {
@@ -1702,7 +2075,22 @@ onAuthStateChanged(auth, user => {
           if (activeTab === "projects") drawProjects();
         }, e => console.log("Payslips info:", e));
 
-        unsubs = [u1, u2, u3, u4, ...shiftUnsubs, u6, u7];
+        const u8 = onSnapshot(collection(db, "employees"), s => {
+          employeesList = s.docs.map(d => ({ id: d.id, ...d.data() }));
+        }, e => console.log("Employees info:", e));
+
+        const u9 = onSnapshot(doc(db, "settings", "telegram"), snap => {
+          if (snap.exists()) {
+            tgConfig = { ...tgConfig, ...snap.data() };
+            try { localStorage.setItem("luxe_tg_cfg", JSON.stringify(tgConfig)); } catch {}
+          }
+        }, e => console.log("TG settings info:", e));
+
+        const u10 = onSnapshot(doc(db, "settings", "b2b_compliance"), snap => {
+          if (snap.exists()) apvConfig = { ...apvConfig, ...snap.data() };
+        }, e => console.log("APV settings info:", e));
+
+        unsubs = [u1, u2, u3, u4, ...shiftUnsubs, u6, u7, u8, u9, u10];
       }
     } else {
       signOut(auth);
