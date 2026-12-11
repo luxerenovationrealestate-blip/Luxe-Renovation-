@@ -372,7 +372,6 @@ function openB2BModal(client = null) {
     $("#b-contact").value = [client.phone, client.email].filter(Boolean).join(" · ");
     $("#b-scope").value = client.breakdown ? `${client.service}: ${client.breakdown}` : (client.notes || client.service || "");
     if (client.amount > 0) {
-      // На сайте сумма хранится с moms, для B2B переводим в netto
       $("#b-net").value = Math.round(client.amount / 1.25);
     }
   }
@@ -394,25 +393,44 @@ $("#btn-cvr-lookup").onclick = async () => {
   const btn = $("#btn-cvr-lookup");
   btn.disabled = true;
   btn.textContent = "Поиск...";
-  try {
-    const res = await fetch(`https://cvrapi.dk/api?search=${cvr}&country=dk`, {
-      headers: { "User-Agent": "LuxeRenovation-CVR46769074" }
-    });
-    if (!res.ok) throw new Error("CVR не найден");
-    const data = await res.json();
-    if (data.error) throw new Error(data.error);
-    if (data.name) $("#b-company").value = data.name;
+
+  const targetUrl = `https://cvrapi.dk/api?search=${cvr}&country=dk`;
+  const endpoints = [
+    targetUrl,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+    `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+  ];
+
+  let data = null;
+  for (const url of endpoints) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (json && !json.error && json.name) {
+        data = json;
+        break;
+      }
+    } catch (e) {
+      // Переходим к следующему резервному каналу
+    }
+  }
+
+  if (data) {
+    $("#b-company").value = data.name;
     const addr = [data.address, [data.zipcode, data.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
     if (addr) $("#b-caddr").value = addr;
     if (!$("#b-contact").value && (data.phone || data.email)) {
       $("#b-contact").value = [data.phone, data.email].filter(Boolean).join(" · ");
     }
-  } catch (err) {
-    alert("Не удалось автоматически загрузить данные по CVR (" + err.message + "). Введите название и адрес компании вручную.");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Найти по CVR";
+  } else {
+    if (confirm(`Автопоиск CVR ${cvr} заблокирован браузером.\n\nНажмите ОК, чтобы открыть официальную карточку фирмы на Virk.dk и скопировать данные, или Отмена — чтобы ввести вручную.`)) {
+      window.open(`https://datacvr.virk.dk/soegeresultater?fritekst=${cvr}`, "_blank");
+    }
   }
+
+  btn.disabled = false;
+  btn.textContent = "Найти по CVR";
 };
 
 function buildContractPayload() {
