@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Luxe Renovation København – Indvendig renovering, totalrenovering, facade og gasbeton. Beregn din pris online. CVR 46769074.">
 <title>Luxe Renovation – København</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -8,7 +9,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--tx);font:300 17px/1.7 Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.1}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#f8f5efee;backdrop-filter:blur(10px);display:flex;align-items:center;gap:18px;padding:10px 24px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#f8f5ef;display:flex;align-items:center;gap:18px;padding:10px 24px;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px 'Cormorant Garamond',Georgia,serif;letter-spacing:3px;color:var(--g);text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);text-decoration:none;opacity:.7}nav a:hover{opacity:1;color:var(--gold)}
 .call{background:var(--g);color:#f4ecd9;padding:8px 18px;border-radius:99px;text-decoration:none;font-size:14px;white-space:nowrap}
@@ -18,6 +19,7 @@ nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);
 .hero h1{font-size:clamp(46px,9vw,92px);margin:14px 0 22px;font-weight:500}.hero .gold{color:#d9b877}.hero p{font-size:20px;max-width:540px;color:#c9d4cc;margin:0 0 34px}
 .ey{letter-spacing:4px;font-size:12px;text-transform:uppercase;color:#d9b877}
 .btn{display:inline-block;background:var(--gold);color:#fff;padding:15px 32px;border-radius:99px;text-decoration:none;border:0;font:400 15px Inter,sans-serif;cursor:pointer;margin:0 10px 10px 0}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.o{background:none;border:1px solid #d9b877;color:#d9b877}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}.chips span{border:1px solid #ffffff30;border-radius:99px;padding:5px 14px;font-size:13px;color:#c9d4cc}
 .gold{color:var(--gold)}h2{font-size:clamp(34px,5vw,50px);text-align:center;margin-bottom:10px}.sub{color:var(--mu);text-align:center;max-width:520px;margin:0 auto 44px}
@@ -37,6 +39,7 @@ input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);bo
 .band{background:var(--g);color:#f4ecd9}.band h2{color:#f4ecd9}.band .sub{color:#b9c8bf}.band .card{background:#1a3d35;border-color:#2c5248}.band .card p{color:#c9d4cc}.band .card h3{color:#e3c585}
 .cw{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}.ci p{margin:6px 0;color:var(--mu)}.ci a{color:var(--g);text-decoration:none;font-weight:500}
 form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}form .btn{width:100%;margin:0}
+.hp-field{position:absolute;left:-9999px;opacity:0;pointer-events:none}
 @media(max-width:800px){nav{display:none}.call{margin-left:auto}.cw{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:68px 20px}.logo span{display:none}}
 footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font-size:14px}footer a{color:#e3c585;text-decoration:none}
 .le{display:block;width:46px;height:40px;background:url(LOGO.jpg) -85.4px -27.7px/216.6px auto no-repeat;mix-blend-mode:multiply}.lf{display:block;width:220px;height:122px;background:url(LOGO.jpg) -103.9px -52px/430.2px auto no-repeat;mix-blend-mode:multiply}
@@ -49,8 +52,8 @@ footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font
 <section id="calc" class="alt"><div class="in" style="max-width:800px"><h2 data-t="ct"></h2><p class="sub" data-t="cs"></p><div id="cl"></div><div class="res" id="res"></div><p style="text-align:center;margin-top:20px"><a class="btn" href="#kontakt" id="sendc" data-t="cb"></a></p></div></section>
 <section><div class="in"><h2 data-t="wt"></h2><p class="sub"></p><div class="sg" id="why"></div></div></section>
 <div class="band"><section id="sub"><div class="in"><h2 data-t="st"></h2><p class="sub" data-t="ss"></p><div class="grid"><div class="card"><h3 data-t="s1h"></h3><p data-t="s1p"></p></div><div class="card"><h3 data-t="s2h"></h3><p data-t="s2p"></p></div><div class="card"><h3 data-t="s3h"></h3><p data-t="s3p"></p></div></div><p style="text-align:center;margin-top:30px"><a class="btn" href="#kontakt" data-t="sb"></a></p></div></section></div>
-<section id="kontakt"><div class="in"><h2 data-t="kt"></h2><p class="sub" data-t="ks"></p><div class="cw"><div class="ci"><i class="lf" role="img" aria-label="Luxe Renovation Real Estate"></i><p>Lyngbyvej 83A<br>2100 København Ø</p><p><a href="tel:+4531809770">+45 31 80 97 70</a><br><a href="mailto:luxerenovationrealestate@gmail.com">luxerenovationrealestate@gmail.com</a></p><p>CVR 46769074</p></div>
-<form id="f"><div class="two"><input id="n" required data-p="fn"><input id="p" required data-p="fp"></div><div class="two"><input id="e" type="email" required data-p="fe"><input id="a" data-p="fa"></div><select id="ty"></select><textarea id="m" rows="5" data-p="fm"></textarea><button class="btn" type="submit" data-t="fs"></button><p class="note" id="fnote" data-t="fnote"></p></form></div></div></section>
+<section id="kontakt"><div class="in"><h2 data-t="kt"></h2><p class="sub" data-t="ks"></p><div class="cw"><div class="ci"><i class="lf" role="img" aria-label="Luxe Renovation"></i><p>Lyngbyvej 83A<br>2100 København Ø</p><p><a href="tel:+4531809770">+45 31 80 97 70</a><br><a href="mailto:luxerenovationrealestate@gmail.com">luxerenovationrealestate@gmail.com</a></p><p>CVR 46769074</p></div>
+<form id="f"><input class="hp-field" id="website" tabindex="-1" autocomplete="off"><div class="two"><input id="n" required data-p="fn"><input id="p" type="tel" required data-p="fp"></div><div class="two"><input id="e" type="email" required data-p="fe"><input id="a" data-p="fa"></div><select id="ty"></select><textarea id="m" rows="5" data-p="fm"></textarea><button class="btn" type="submit" data-t="fs"></button><p class="note" id="fnote" data-t="fnote"></p></form></div></div></section>
 <footer>© Luxe Renovation · CVR 46769074 · Lyngbyvej 83A, 2100 København Ø<br><a href="tel:+4531809770">+45 31 80 97 70</a> · <a href="mailto:luxerenovationrealestate@gmail.com">luxerenovationrealestate@gmail.com</a><br><a href="admin.html" style="opacity:.45;font-size:12px">Admin</a></footer>
 <script>
 const MAIL="luxerenovationrealestate@gmail.com",MARKUP=1.10,MOMS=1.25;
@@ -68,6 +71,16 @@ const f=n=>Math.round(n).toLocaleString(lang=="da"?"da-DK":"en-GB");
 function basePrice(r,k){return (r[3]+r[4])*(k=="hr"?1:MARKUP)}
 function momsAmount(r,k){return basePrice(r,k)*(MOMS-1)}
 function P(r,k){const v=basePrice(r,k)*MOMS,u=v>=10000?100:10;return Math.ceil(v/u-1e-9)*u}
+function getSelectedItems(useLang=lang){
+  const idx=useLang=="da"?0:1,items=[];
+  for(const k in D){
+    D[k].forEach((r,j)=>{
+      const qty=q[k+j]||0;
+      if(qty>0)items.push({service:r[idx],qty,unit:r[2],unitPrice:P(r,k),subtotal:qty*P(r,k)});
+    });
+  }
+  return items;
+}
 function render(){const t=L[lang],i=lang=="da"?0:1;document.documentElement.lang=lang;
 $("#bda").className=lang=="da"?"on":"";$("#ben").className=lang=="en"?"on":"";
 document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
@@ -80,16 +93,17 @@ h+=`<div class="pr"><span>${r[i]}<small>${t.per} ${r[2]} · ${t.plusMoms}</small
 });
 if(tab=="hr")h+=`<div class="card" style="margin-top:24px"><h3>${t.hl}</h3><ul class="l">${HT.map(x=>`<li>${x[i]}</li>`).join("")}</ul></div>`;
 $("#pl").innerHTML=h;
-let c="";for(const k in D){if(k=="hr")continue;c+=`<details ${k=="int"?"open":""}><summary>${t.cat[k]}</summary>`;D[k].forEach((r,j)=>c+=`<div class="row"><div>${r[i]}<small>${f(P(r,k))} ${t.kr} / ${r[2]} (${t.plusMoms})</small></div><input type="number" inputmode="decimal" min="0" placeholder="${r[2]}" data-k="${k}${j}" value="${q[k+j]||""}"></div>`);c+="</details>"}
-$("#cl").innerHTML=c;document.querySelectorAll("#cl input").forEach(e=>e.oninput=()=>{q[e.dataset.k]=+e.value||0;calc()});
+let c="";for(const k in D){c+=`<details ${k=="int"?"open":""}><summary>${t.cat[k]}</summary>`;D[k].forEach((r,j)=>c+=`<div class="row"><div>${r[i]}<small>${f(P(r,k))} ${t.kr} / ${r[2]} (${t.plusMoms})</small></div><input type="number" inputmode="decimal" min="0" placeholder="${r[2]}" data-k="${k}${j}" value="${q[k+j]||""}"></div>`);c+="</details>"}
+$("#cl").innerHTML=c;document.querySelectorAll("#cl input").forEach(e=>e.oninput=()=>{q[e.dataset.k]=Math.max(0,+e.value||0);calc()});
 $("#ty").innerHTML=`<option value="">${t.sel}</option>`+Object.keys(t.cat).map(k=>`<option>${t.cat[k]}</option>`).join("")+`<option>${t.sub}</option>`;
 calc()}
-function calc(){const t=L[lang];let s=0;for(const k in D)if(k!="hr")D[k].forEach((r,j)=>{s+=(q[k+j]||0)*P(r,k)});
+function calc(){const t=L[lang];let s=0;for(const k in D)D[k].forEach((r,j)=>{s+=(q[k+j]||0)*P(r,k)});
 const tt=s,sr=tt/MOMS,mo=tt-sr;window.EST=tt;
 $("#res").innerHTML=`<small>${t.tot[0]}</small><div class="big">${f(tt)} ${t.kr}</div><small>${f(sr)} ${t.kr} ${t.excl} + ${f(mo)} ${t.kr} ${t.tot[1]}</small>`}
 $("#bda").onclick=()=>{lang="da";render()};$("#ben").onclick=()=>{lang="en";render()};
-$("#sendc").onclick=()=>{const t=L[lang];let l=[];for(const k in D)D[k].forEach((r,j)=>{if(q[k+j])l.push(`- ${r[lang=="da"?0:1]}: ${q[k+j]} ${r[2]}`)});
-if(l.length)$("#m").value=l.join("\n")+`\n${t.tot[0]}: ${f(EST)} ${t.kr}`};
+$("#sendc").onclick=()=>{const t=L[lang],items=getSelectedItems(lang);
+if(items.length)$("#m").value=items.map(it=>`- ${it.service}: ${it.qty} ${it.unit} (${f(it.subtotal)} ${t.kr})`).join("\n")+`\n${t.tot[0]}: ${f(EST)} ${t.kr}`};
+window.resetCalc=()=>{for(const k in q)delete q[k];window.EST=0;render()};
 </script><script>
 Object.assign(L.da,{ey:"Renovering i København",svt:"Vores ydelser",svs:"Alt inden for indvendig renovering – samlet hos én håndværker.",pst:"Sådan arbejder vi",pss:"Fra første samtale til færdig bolig.",wt:"Hvorfor Luxe Renovation"});
 Object.assign(L.en,{ey:"Renovation in Copenhagen",svt:"Our services",svs:"Everything in interior renovation – with one craftsman.",pst:"How we work",pss:"From first conversation to finished home.",wt:"Why Luxe Renovation"});
@@ -107,30 +121,29 @@ import {FIREBASE_CONFIG} from "./firebase-config.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,collection,addDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+const TG_PROXY_URL = "https://luxe-tg.luxerenovationrealestate.workers.dev";
+
 let db=null;
 try{ db=getFirestore(initializeApp(FIREBASE_CONFIG)) }catch(e){}
 
 function sendTelegramNotification(rec) {
-  const botToken = "8963185561:AAFcq0skXB4UTbMEU663KkIHbR-8jL-u4tw";
-  const chatId = "8669097831";
-  
-  const text = `🔔 *Новая заявка с сайта!*\n\n` +
-               `👤 *Имя:* ${rec.name || 'Не указано'}\n` +
-               `📞 *Телефон:* ${rec.phone || 'Не указан'}\n` +
-               `✉️ *Email:* ${rec.email || 'Не указан'}\n` +
-               `📍 *Адрес:* ${rec.address || 'Не указан'}\n` +
-               `🛠 *Услуга:* ${rec.service || 'Не указана'}\n` +
-               `💰 *Смета:* ${rec.amount ? rec.amount + ' DKK' : 'Не рассчитана'}\n` +
-               `💬 *Заметка:* ${rec.notes || 'Нет'}`;
-
-  const img = new Image();
-  img.src = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
+  fetch(TG_PROXY_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(rec),
+    keepalive: true
+  }).catch(()=>{});
 }
 
 $("#f").onsubmit=async e=>{
   e.preventDefault();
+  if($("#website").value) return;
+
   const btn=e.submitter, v=id=>$("#"+id).value.trim(), da=lang=="da";
   btn.disabled=true;
+
+  const items=getSelectedItems("da");
+  const breakdown=items.length ? items.map(it=>`${it.service}: ${it.qty} ${it.unit} (${it.subtotal} DKK)`).join("; ") : "";
   
   const rec={
     name:v("n"),
@@ -139,6 +152,8 @@ $("#f").onsubmit=async e=>{
     address:v("a"),
     service:$("#ty").value,
     amount:Math.round(window.EST||0),
+    items,
+    breakdown,
     notes:v("m"),
     source:"Сайт",
     status:"Новая заявка",
@@ -153,10 +168,11 @@ $("#f").onsubmit=async e=>{
     sendTelegramNotification(rec);
 
     e.target.reset();
+    window.resetCalc();
     $("#fnote").textContent=da?"Tak! Vi vender tilbage hurtigst muligt.":"Thank you! We will get back to you shortly.";
   } catch(x){
     sendTelegramNotification(rec);
-    const b=`Navn/Name: ${rec.name}\nTelefon/Phone: ${rec.phone}\nE-mail: ${rec.email}\nAdresse/Address: ${rec.address}\nType: ${rec.service}\n\n${rec.notes}`;
+    const b=`Navn/Name: ${rec.name}\nTelefon/Phone: ${rec.phone}\nE-mail: ${rec.email}\nAdresse/Address: ${rec.address}\nType: ${rec.service}\nEstimat: ${rec.amount} DKK\n${breakdown ? "Detaljer: "+breakdown+"\n" : ""}\n${rec.notes}`;
     location.href=`mailto:${MAIL}?subject=${encodeURIComponent("Luxe Renovation – "+(da?"Forespørgsel":"Request"))}&body=${encodeURIComponent(b)}`;
   }
   btn.disabled=false;
