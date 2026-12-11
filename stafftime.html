@@ -99,12 +99,39 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 
 let employees = [];
 let projects = [];
+let tgConfig = (() => {
+  try { return JSON.parse(localStorage.getItem("luxe_tg_cfg") || "{}"); } catch { return {}; }
+})();
 let logs = (() => {
   try {
     const raw = JSON.parse(localStorage.getItem("luxe_logs_backup") || "[]");
     return Array.isArray(raw) ? raw : [];
   } catch { return []; }
 })();
+
+async function notifyShiftTelegram(entry) {
+  if (!tgConfig || !tgConfig.enabled || tgConfig.notifyShifts === false || !tgConfig.token || !tgConfig.chatId) return;
+  const icon = entry.action === "Приход" ? "🟢" : (entry.action === "Обед" ? "🟡" : "🔴");
+  const lines = [
+    `${icon} Смена: ${entry.action}`,
+    `👷 Сотрудник: ${entry.employee}`,
+    `🕒 Время: ${entry.date} ${entry.time}`,
+    entry.siteAddress ? `📍 Объект: ${entry.siteAddress}` : "",
+    entry.geo && entry.geo.mapsUrl ? `🗺️ Карта: ${entry.geo.mapsUrl}` : ""
+  ].filter(Boolean);
+
+  try {
+    await fetch(`https://api.telegram.org/bot${encodeURIComponent(tgConfig.token.trim())}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: String(tgConfig.chatId).trim(),
+        text: lines.join("\n"),
+        disable_web_page_preview: true
+      })
+    });
+  } catch {}
+}
 
 function pad(n) { return String(n).padStart(2, "0"); }
 function todayIso() {
@@ -291,14 +318,23 @@ document.querySelectorAll(".act-btn").forEach(btn => {
 
     try {
       await setDoc(doc(db, "time_logs", id), entry);
+      notifyShiftTelegram(entry);
       $("#status-msg").textContent = `✅ Записано: ${employee} — ${action} в ${entry.time}`;
     } catch (err) {
+      notifyShiftTelegram(entry);
       $("#status-msg").textContent = `⚠️ Сохранено локально (ошибка облака: ${err.message || err.code})`;
     } finally {
       document.querySelectorAll(".act-btn").forEach(b => b.disabled = false);
     }
   };
 });
+
+onSnapshot(doc(db, "settings", "telegram"), snap => {
+  if (snap.exists()) {
+    tgConfig = { ...tgConfig, ...snap.data() };
+    try { localStorage.setItem("luxe_tg_cfg", JSON.stringify(tgConfig)); } catch {}
+  }
+}, () => {});
 
 onSnapshot(collection(db, "employees"), snap => {
   employees = snap.docs.map(d => ({ id: d.id, ...d.data() }));
