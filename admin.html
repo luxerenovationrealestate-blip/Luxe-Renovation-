@@ -24,6 +24,11 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 .r{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .c select{width:auto;padding:5px 8px;font-size:13px}.c p{margin:8px 0 0;white-space:pre-wrap}
 .bk{margin:8px 0 0;padding:8px 12px;background:var(--bg);border-left:3px solid var(--gold);border-radius:6px;font-size:13px;color:var(--tx)}
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.cost-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px}
+.cost-box span{display:block;color:var(--mu);font-size:11px}
+.cost-box b{font-size:14px}
+.margin-pos{color:#15803d}.margin-neg{color:#c0392b}
 .late{color:#c0392b;font-weight:600}.amt{font:600 17px Georgia,serif;color:var(--gold)}
 .prog-wrap{background:var(--bg);border:1px solid var(--line);border-radius:99px;height:10px;overflow:hidden;margin:10px 0 6px}
 .prog-fill{height:100%;background:var(--gold);transition:width .25s ease}
@@ -44,7 +49,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 .sum-strip b{color:#e3c585;font-size:17px}
 #auth-block{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;text-align:center}
 #auth-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:400px;width:100%;box-shadow:0 10px 30px #0002}
-@media(max-width:600px){.two,.three{grid-template-columns:1fr}h1{font-size:24px}}
+@media(max-width:600px){.two,.three,.cost-grid{grid-template-columns:1fr}h1{font-size:24px}}
 </style>
 </head>
 <body>
@@ -99,6 +104,11 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
       <option>Сдача объекта</option>
       <option>Завершён</option>
     </select>
+    <div style="display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px">
+      <span class="sub">Ставка часа:</span>
+      <input id="hour-rate-inp" type="number" min="0" step="10" value="200" style="width:74px;padding:4px 6px;border:0;background:transparent;font-weight:600">
+      <span class="sub">kr</span>
+    </div>
   </div>
   <div id="proj-list"><div class="empty">Объектов пока нет. Нажмите «🏗️ + Объект» или «🏗️ В объект» у клиента.</div></div>
 </div>
@@ -269,10 +279,16 @@ const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
 $("#fv").innerHTML=opt(SV);$("#ft").innerHTML=opt(ST);$("#fo").innerHTML=opt(SO);
 $("#fs").innerHTML=`<option value="">Все статусы</option>`+opt(ST);
 
-let clientsData={}, leadsData={}, contractsList=[], projectsList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
+let clientsData={}, leadsData={}, contractsList=[], projectsList=[], timeLogsList=[], expensesList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
 const fmt=n=>Math.round(n).toLocaleString("da-DK");
 
-// Переключение вкладок Клиенты / Объекты
+const savedRate = localStorage.getItem("luxe_proj_hour_rate");
+if (savedRate !== null && $("#hour-rate-inp")) $("#hour-rate-inp").value = savedRate;
+$("#hour-rate-inp").oninput = () => {
+  localStorage.setItem("luxe_proj_hour_rate", $("#hour-rate-inp").value);
+  if (activeTab === "projects") drawProjects();
+};
+
 $("#tab-clients").onclick = () => {
   activeTab = "clients";
   $("#tab-clients").classList.add("on"); $("#tab-projects").classList.remove("on");
@@ -380,12 +396,72 @@ function draw(){
   });
 }
 
-// ================= ЭТАП 3: ОБЪЕКТЫ И ЭТАПЫ РАБОТ =================
+// ================= ЭТАП 3 + ЭТАП 5: ОБЪЕКТЫ, ЭТАПЫ И МАРЖА =================
 function calcProjProgress(proj) {
   const stages = Array.isArray(proj.stages) ? proj.stages : [];
   if (!stages.length) return 0;
   const done = stages.filter(s => s && s.done).length;
   return Math.round((done / stages.length) * 100);
+}
+
+function calcDayShiftHours(dayLogs) {
+  const sorted = [...dayLogs].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
+  let workStart = null, breakStart = null, breakMs = 0, totalMs = 0;
+  for (const item of sorted) {
+    const t = Number(item.created || 0);
+    if (!t) continue;
+    if (item.action === "Приход") {
+      if (workStart === null) workStart = t;
+    } else if (item.action === "Обед") {
+      if (workStart !== null && breakStart === null) breakStart = t;
+      else if (workStart !== null && breakStart !== null) {
+        breakMs += Math.max(0, t - breakStart);
+        breakStart = null;
+      }
+    } else if (item.action === "Уход" && workStart !== null) {
+      if (breakStart !== null) { breakMs += Math.max(0, t - breakStart); breakStart = null; }
+      totalMs += Math.max(0, t - workStart) - breakMs;
+      workStart = null; breakMs = 0;
+    }
+  }
+  if (workStart !== null) {
+    const endRef = breakStart !== null ? breakStart : Date.now();
+    totalMs += Math.max(0, Math.min(Math.max(0, endRef - workStart) - breakMs, 14 * 3600000));
+  }
+  return totalMs / 3600000;
+}
+
+function calcProjectEconomics(proj) {
+  const addrNorm = String(proj.address || "").trim().toLowerCase();
+  const clientNorm = String(proj.client || "").trim().toLowerCase();
+
+  const matchingLogs = timeLogsList.filter(l => {
+    if (l.projectId && l.projectId === proj.id) return true;
+    const lAddr = String(l.siteAddress || "").trim().toLowerCase();
+    return Boolean(addrNorm && lAddr && (lAddr === addrNorm || lAddr.includes(addrNorm) || addrNorm.includes(lAddr)));
+  });
+
+  const byKey = {};
+  for (const l of matchingLogs) {
+    const dKey = l.date || new Date(Number(l.created || 0)).toISOString().slice(0, 10);
+    const k = `${l.employee || "emp"}__${dKey}`;
+    byKey[k] = byKey[k] || [];
+    byKey[k].push(l);
+  }
+  const hours = Math.round(Object.values(byKey).reduce((s, arr) => s + calcDayShiftHours(arr), 0) * 10) / 10;
+  const hourRate = Math.max(0, Number($("#hour-rate-inp")?.value) || 0);
+  const laborCost = Math.round(hours * hourRate);
+
+  const expensesCost = Math.round(expensesList.reduce((sum, e) => {
+    if (e.projectId && e.projectId === proj.id) return sum + Number(e.amount || e.amountGross || 0);
+    const hay = `${e.title || ""} ${e.supplier || ""} ${e.cat || ""} ${e.category || ""}`.toLowerCase();
+    const matched = (addrNorm && hay.includes(addrNorm)) || (clientNorm.length >= 3 && hay.includes(clientNorm));
+    return matched ? sum + Number(e.amount || e.amountGross || 0) : sum;
+  }, 0));
+
+  const budget = Number(proj.budget || 0);
+  const margin = Math.round(budget - expensesCost - laborCost);
+  return { hours, laborCost, expensesCost, budget, margin };
 }
 
 function openProjModal(proj = null, fromClient = null) {
@@ -523,6 +599,8 @@ function drawProjects() {
     const pct = calcProjProgress(p);
     const stages = Array.isArray(p.stages) ? p.stages : [];
     const doneCount = stages.filter(s => s.done).length;
+    const econ = calcProjectEconomics(p);
+    const marginCls = econ.margin >= 0 ? "margin-pos" : "margin-neg";
     return `
       <div class="c">
         <div class="r">
@@ -537,6 +615,22 @@ function drawProjects() {
         </div>
 
         <div class="prog-wrap"><div class="prog-fill" style="width:${pct}%"></div></div>
+
+        <div class="cost-grid">
+          <div class="cost-box">
+            <span>Смены по объекту</span>
+            <b>${econ.hours.toFixed(1)} ч · ${fmt(econ.laborCost)} kr</b>
+          </div>
+          <div class="cost-box">
+            <span>Расходы / чеки</span>
+            <b>${fmt(econ.expensesCost)} kr</b>
+          </div>
+          <div class="cost-box">
+            <span>Оценка маржи</span>
+            <b class="${marginCls}">${fmt(econ.margin)} kr</b>
+          </div>
+        </div>
+
         ${p.notes ? `<p>${esc(p.notes)}</p>` : ""}
 
         <div class="stage-list">
@@ -1134,6 +1228,8 @@ function clearSubscriptions() {
   leadsData = {};
   contractsList = [];
   projectsList = [];
+  timeLogsList = [];
+  expensesList = [];
 }
 
 onAuthStateChanged(auth, user => {
@@ -1168,7 +1264,17 @@ onAuthStateChanged(auth, user => {
           drawProjects();
         }, e => console.log("Projects info:", e));
 
-        unsubs = [u1, u2, u3, u4];
+        const u5 = onSnapshot(collection(db, "time_logs"), s => {
+          timeLogsList = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (activeTab === "projects") drawProjects();
+        }, e => console.log("Time logs info:", e));
+
+        const u6 = onSnapshot(collection(db, "expenses"), s => {
+          expensesList = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (activeTab === "projects") drawProjects();
+        }, e => console.log("Expenses info:", e));
+
+        unsubs = [u1, u2, u3, u4, u5, u6];
       }
     } else {
       signOut(auth);
