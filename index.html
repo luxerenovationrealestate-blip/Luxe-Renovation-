@@ -140,6 +140,9 @@ nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);
 .chk-item:first-of-type{border-top:0}
 .chk-item input{width:auto;margin:3px 0 0;accent-color:var(--gold);cursor:pointer}
 .chk-item.done span{text-decoration:line-through;color:var(--mu)}
+.chk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chk-send{background:var(--g);color:#f4ecd9;border:0;border-radius:99px;padding:7px 14px;font:400 13px Inter,sans-serif;cursor:pointer}
+.chk-send:hover{opacity:.92}
 
 /* Конструктор задачи и шпаргалка по правилам */
 .builder-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px #12302a0d}
@@ -398,6 +401,10 @@ rulesTabs:[
 cpt:"Valgkompas & tjekliste før besigtigelse",cps:"Vælg din situation – få det klareste næste skridt og kryds punkterne af, mens du gør klar.",
 cmpCtaPrice:"Se priser & beregn",cmpCtaForm:"Gå til forespørgsel",
 chkTitle:"Klarhed før besigtigelse",chkReset:"Nulstil punkter",
+chkSendBtn:"Send krydsede punkter til formularen",
+chkNoneMsg:"Kryds mindst ét punkt af i tjeklisten først.",
+chkSentMsg:"Krydsede punkter er overført til forespørgslen.",
+chkHeader:"Forberedelse før besigtigelse:",
 cmpScenarios:[
   {id:"apt",pill:"Lejlighed / rum",tag:"Indvendig renovering",title:"Friske vægge, lofter og overflader",desc:"Ideelt når boligen skal løftes med spartling, maling, gips eller gulve uden at rive hele lejligheden ned.",fit:"Privatbolig, fraflytning/indflytning eller opfriskning",tip:"Tjek lyset langs væggene – skråt lys viser hurtigt, om fuldspartling er nødvendig.",target:"#calc",tabKey:"int"},
   {id:"full",pill:"Totalrenovering",tag:"Helhedsløsning",title:"Større ombygning fra start til slut",desc:"Når flere faggrupper og etaper skal hænge sammen i én klar plan.",fit:"Bolig med flere rum eller badeværelse/fliser/gulve",tip:"Saml dine ønsker i en prioriteret liste: hvad skal laves nu, og hvad kan vente?",target:"#task-builder",tabKey:"pk"},
@@ -446,6 +453,10 @@ rulesTabs:[
 cpt:"Choice compass & pre-visit checklist",cps:"Pick your situation – get a clear starting point and tick off items as you get ready.",
 cmpCtaPrice:"View prices & calculate",cmpCtaForm:"Go to request form",
 chkTitle:"Ready before site visit",chkReset:"Reset items",
+chkSendBtn:"Send checked items to form",
+chkNoneMsg:"Tick at least one checklist item first.",
+chkSentMsg:"Checked items added to the request form.",
+chkHeader:"Pre-visit checklist items:",
 cmpScenarios:[
   {id:"apt",pill:"Apartment / rooms",tag:"Interior renovation",title:"Fresh walls, ceilings & surfaces",desc:"Great when refreshing a home with skim coating, painting, drywall or flooring without full gutting.",fit:"Private home, move-in/move-out or surface refresh",tip:"Check walls in angled light – raking light quickly shows if full skim coating is needed.",target:"#calc",tabKey:"int"},
   {id:"full",pill:"Full renovation",tag:"End-to-end scope",title:"Larger renovation from start to finish",desc:"When multiple trades and stages should connect into one clear plan.",fit:"Multi-room homes or bathroom/tiles/flooring work",tip:"Group your priorities: what must happen now vs. what can come later.",target:"#task-builder",tabKey:"pk"},
@@ -589,8 +600,16 @@ function renderCompass(){
   const pct=Math.round((done/total)*100);
   $("#chk-box").innerHTML=`<div class="chk-top"><b>${t.chkTitle}</b><span class="chk-badge">${done}/${total}</span></div><div class="chk-bar"><div class="chk-fill" style="width:${pct}%"></div></div>`+
     t.chkItems.map((txt,idx)=>`<label class="chk-item ${checkedIds.has(idx)?"done":""}"><input type="checkbox" data-ci="${idx}" ${checkedIds.has(idx)?"checked":""}><span>${txt}</span></label>`).join("")+
-    `<div style="margin-top:12px"><button type="button" class="pre-btn clr" id="chk-reset">${t.chkReset}</button></div>`;
+    `<div class="chk-actions"><button type="button" class="chk-send" id="chk-send">${t.chkSendBtn}</button><button type="button" class="pre-btn clr" id="chk-reset">${t.chkReset}</button></div>`;
   document.querySelectorAll("#chk-box [data-ci]").forEach(cb=>cb.onchange=()=>{const i=Number(cb.dataset.ci);if(cb.checked)checkedIds.add(i);else checkedIds.delete(i);renderCompass()});
+  $("#chk-send").onclick=()=>{
+    const picked=t.chkItems.filter((_,idx)=>checkedIds.has(idx));
+    if(!picked.length){$("#fnote").textContent=t.chkNoneMsg;return;}
+    const block=`${t.chkHeader}\n`+picked.map(x=>`- ${x}`).join("\n");
+    $("#m").value=$("#m").value?$("#m").value+"\n\n"+block:block;
+    $("#fnote").textContent=t.chkSentMsg;
+    $("#kontakt").scrollIntoView({behavior:"smooth"});
+  };
   $("#chk-reset").onclick=()=>{checkedIds.clear();renderCompass()};
 }
 function render(){const t=L[lang],i=lang=="da"?0:1;document.documentElement.lang=lang;
