@@ -279,7 +279,7 @@ const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
 $("#fv").innerHTML=opt(SV);$("#ft").innerHTML=opt(ST);$("#fo").innerHTML=opt(SO);
 $("#fs").innerHTML=`<option value="">Все статусы</option>`+opt(ST);
 
-let clientsData={}, leadsData={}, contractsList=[], projectsList=[], timeLogsList=[], expensesList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
+let clientsData={}, leadsData={}, contractsList=[], projectsList=[], timeLogsList=[], expensesList=[], payslipsList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
 const fmt=n=>Math.round(n).toLocaleString("da-DK");
 
 const savedRate = localStorage.getItem("luxe_proj_hour_rate");
@@ -396,7 +396,7 @@ function draw(){
   });
 }
 
-// ================= ЭТАП 3 + ЭТАП 5: ОБЪЕКТЫ, ЭТАПЫ И МАРЖА =================
+// ================= ЭТАП 3 + ЭТАП 5 + HR + ЭТАП 6 =================
 function calcProjProgress(proj) {
   const stages = Array.isArray(proj.stages) ? proj.stages : [];
   if (!stages.length) return 0;
@@ -459,9 +459,28 @@ function calcProjectEconomics(proj) {
     return matched ? sum + Number(e.amount || e.amountGross || 0) : sum;
   }, 0));
 
+  // Учитываем зарплаты из hr.html (payslips), если они не дублируются в expenses
+  const hrExtraCost = Math.round(payslipsList.reduce((sum, ps) => {
+    const empName = String(ps.employeeName || "").trim().toLowerCase();
+    const period = String(ps.period || "");
+    const alreadyInExp = expensesList.some(e => {
+      const sup = String(e.supplier || "").toLowerCase();
+      const dt = String(e.date || "");
+      return sup.includes("зарплата") && empName && sup.includes(empName) && (!period || dt.startsWith(period));
+    });
+    if (alreadyInExp) return sum;
+    const workedOnProj = matchingLogs.some(l => {
+      const sameEmp = String(l.employee || "").trim().toLowerCase() === empName;
+      const dStr = l.date || new Date(Number(l.created || 0)).toISOString().slice(0, 10);
+      return sameEmp && (!period || dStr.startsWith(period));
+    });
+    return workedOnProj ? sum + Number(ps.totalEmployerCost || 0) : sum;
+  }, 0));
+
+  const totalCosts = expensesCost + hrExtraCost;
   const budget = Number(proj.budget || 0);
-  const margin = Math.round(budget - expensesCost - laborCost);
-  return { hours, laborCost, expensesCost, budget, margin };
+  const margin = Math.round(budget - totalCosts - laborCost);
+  return { hours, laborCost, expensesCost: totalCosts, budget, margin };
 }
 
 function openProjModal(proj = null, fromClient = null) {
@@ -580,6 +599,118 @@ async function changeProjStatus(projId, status) {
   }
 }
 
+// ================= ЭТАП 6: АКТ СДАЧИ (AFLEVERINGSPROTOKOL) И ПРОСМОТР ДЛЯ ЗАКАЗЧИКА =================
+function openHandoverProtocolPDF(proj) {
+  const stages = Array.isArray(proj.stages) ? proj.stages : [];
+  const pct = calcProjProgress(proj);
+  const today = new Date().toISOString().slice(0, 10);
+
+  const stageRows = stages.length
+    ? stages.map((s, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(s.title)}</td>
+          <td style="text-align:center">${s.done ? "✅ Afleveret / Godkendt" : "⏳ Udestående"}</td>
+        </tr>
+      `).join("")
+    : `<tr><td colspan="3">Renoveringsarbejde iht. aftale</td></tr>`;
+
+  const html = `<!DOCTYPE html><html lang="da" translate="no"><head><meta charset="utf-8">
+<title>Afleveringsprotokol - ${esc(proj.address)}</title>
+<style>
+  body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:30px 42px;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:12px;margin-bottom:16px}
+  .brand{font-size:20px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .meta{text-align:right;font-family:Arial,sans-serif;font-size:11.5px;color:#444}
+  h1{font-size:18px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 12px;color:#12302a}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;font-family:Arial,sans-serif;font-size:12.5px}
+  .box{border:1px solid #ccc;padding:10px 13px;border-radius:6px;background:#faf9f6}
+  table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-family:Arial,sans-serif;font-size:12.5px}
+  th{background:#12302a;color:#f4ecd9;text-align:left;padding:7px 10px}
+  td{padding:7px 10px;border:1px solid #ccc}
+  .notes-area{border:1px solid #ccc;border-radius:6px;padding:10px 12px;min-height:70px;background:#faf9f6;font-family:Arial,sans-serif;font-size:12.5px}
+  .signs{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:28px;page-break-inside:avoid}
+  .sline{border-top:1px solid #222;margin-top:42px;padding-top:5px;font-family:Arial,sans-serif;font-size:11.5px}
+  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-30px -42px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
+  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
+  @media print{.print-bar{display:none}body{padding:14px 20px}}
+</style></head><body>
+<div class="print-bar">
+  <span>📋 Afleveringsprotokol (Акт сдачи-приёмки работ — можно отредактировать замечания перед печатью)</span>
+  <button onclick="window.print()">🖨️ Udskriv / Gem PDF</button>
+</div>
+<div class="hdr">
+  <div>
+    <div class="brand">LUXE RENOVATION</div>
+    <div style="font-family:Arial,sans-serif;font-size:11px;color:#444">
+      Lyngbyvej 83A, 2100 København Ø · CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70
+    </div>
+  </div>
+  <div class="meta">
+    <strong>Dato:</strong> ${esc(today)}<br>
+    <strong>Status:</strong> ${esc(proj.status)} (${pct}%)
+  </div>
+</div>
+<h1>Afleveringsprotokol / Handover Protocol</h1>
+<div class="grid2">
+  <div class="box"><strong>Byggeplads / Site Address:</strong><br>${esc(proj.address)}</div>
+  <div class="box"><strong>Kunde / Client:</strong><br>${esc(proj.client)}${proj.deadline ? `<br>Afleveringsfrist: ${esc(proj.deadline)}` : ""}</div>
+</div>
+<table>
+  <thead><tr><th style="width:45px">#</th><th>Arbejdstrin / Stage</th><th style="width:180px;text-align:center">Status</th></tr></thead>
+  <tbody>${stageRows}</tbody>
+</table>
+<div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:4px">Eventuelle mangler / Bemærkninger (Remarks — klik for at redigere):</div>
+<div class="notes-area" contenteditable="true">${esc(proj.notes || "Ingen væsentlige mangler konstateret ved aflevering.")}</div>
+<div class="signs">
+  <div><strong>For Kunde / Client:</strong><br>${esc(proj.client)}<div class="sline">Dato og underskrift</div></div>
+  <div><strong>For Entreprenør / Contractor:</strong><br>Luxe Renovation (CVR 46769074)<div class="sline">Dato og underskrift — Stanislav Kupriienko</div></div>
+</div>
+</body></html>`;
+
+  const w = window.open("", "_blank");
+  if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+  else alert("Разрешите всплывающие окна в браузере.");
+}
+
+function openClientStatusView(proj) {
+  const stages = Array.isArray(proj.stages) ? proj.stages : [];
+  const pct = calcProjProgress(proj);
+  const itemsHtml = stages.length
+    ? stages.map(s => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid #e7e0d3;border-radius:10px;background:#fff;margin-bottom:8px">
+          <span style="${s.done ? "text-decoration:line-through;color:#757468" : "font-weight:500"}">${esc(s.title)}</span>
+          <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:${s.done ? "#e8f5e9;color:#1b5e20" : "#fff8e1;color:#8d6e00"}">${s.done ? "✅ Udført" : "⏳ I gang"}</span>
+        </div>
+      `).join("")
+    : `<p style="color:#757468">Etaper opdateres løbende.</p>`;
+
+  const html = `<!DOCTYPE html><html lang="da" translate="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projektstatus — ${esc(proj.address)}</title>
+<style>
+  body{margin:0;background:#f8f5ef;color:#1c2622;font:400 15px/1.5 system-ui,-apple-system,sans-serif;padding:20px}
+  .box{max-width:720px;margin:auto;background:#fff;border:1px solid #e7e0d3;border-radius:18px;padding:24px}
+  h1{margin:0 0 6px;font:600 24px Georgia,serif;color:#12302a}
+  .sub{color:#757468;font-size:13px;margin-bottom:16px}
+  .bar{background:#eee7da;height:12px;border-radius:99px;overflow:hidden;margin:10px 0 18px}
+  .fill{height:100%;background:#a8844a;width:${pct}%}
+</style></head><body>
+<div class="box">
+  <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#a8844a">Luxe Renovation · CVR 46769074</div>
+  <h1>${esc(proj.address)}</h1>
+  <div class="sub">Kunde: <b>${esc(proj.client)}</b> · Status: <b>${esc(proj.status)}</b>${proj.deadline ? ` · Forventet aflevering: <b>${esc(proj.deadline)}</b>` : ""}</div>
+  <div style="display:flex;justify-content:space-between;font-size:13px"><span>Fremdrift / Progress</span><b>${pct}%</b></div>
+  <div class="bar"><div class="fill"></div></div>
+  ${itemsHtml}
+</div>
+</body></html>`;
+
+  const w = window.open("", "_blank");
+  if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+  else alert("Разрешите всплывающие окна в браузере.");
+}
+
 function drawProjects() {
   updateStats();
   const pq = ($("#pq")?.value || "").toLowerCase();
@@ -622,7 +753,7 @@ function drawProjects() {
             <b>${econ.hours.toFixed(1)} ч · ${fmt(econ.laborCost)} kr</b>
           </div>
           <div class="cost-box">
-            <span>Расходы / чеки</span>
+            <span>Расходы / чеки / HR</span>
             <b>${fmt(econ.expensesCost)} kr</b>
           </div>
           <div class="cost-box">
@@ -655,6 +786,8 @@ function drawProjects() {
             ${["Планирование","В работе","Сдача объекта","Завершён"].map(st => `<option ${st === p.status ? "selected" : ""}>${st}</option>`).join("")}
           </select>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="b g s btn-proj-act" data-id="${esc(p.id)}">📋 Акт сдачи</button>
+            <button type="button" class="b o s btn-proj-status" data-id="${esc(p.id)}">🔗 Заказчику</button>
             <button type="button" class="b o s btn-proj-edit" data-id="${esc(p.id)}">Изменить</button>
             <button type="button" class="b o s btn-proj-del" data-id="${esc(p.id)}">Удалить</button>
           </div>
@@ -691,6 +824,18 @@ function drawProjects() {
   });
   document.querySelectorAll(".p-st-change").forEach(el => {
     el.onchange = () => changeProjStatus(el.dataset.id, el.value);
+  });
+  document.querySelectorAll(".btn-proj-act").forEach(el => {
+    el.onclick = () => {
+      const pr = projectsList.find(p => p.id === el.dataset.id);
+      if (pr) openHandoverProtocolPDF(pr);
+    };
+  });
+  document.querySelectorAll(".btn-proj-status").forEach(el => {
+    el.onclick = () => {
+      const pr = projectsList.find(p => p.id === el.dataset.id);
+      if (pr) openClientStatusView(pr);
+    };
   });
   document.querySelectorAll(".btn-proj-edit").forEach(el => {
     el.onclick = () => openProjModal(projectsList.find(p => p.id === el.dataset.id), null);
@@ -1230,6 +1375,7 @@ function clearSubscriptions() {
   projectsList = [];
   timeLogsList = [];
   expensesList = [];
+  payslipsList = [];
 }
 
 onAuthStateChanged(auth, user => {
@@ -1274,7 +1420,12 @@ onAuthStateChanged(auth, user => {
           if (activeTab === "projects") drawProjects();
         }, e => console.log("Expenses info:", e));
 
-        unsubs = [u1, u2, u3, u4, u5, u6];
+        const u7 = onSnapshot(collection(db, "payslips"), s => {
+          payslipsList = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (activeTab === "projects") drawProjects();
+        }, e => console.log("Payslips info:", e));
+
+        unsubs = [u1, u2, u3, u4, u5, u6, u7];
       }
     } else {
       signOut(auth);
