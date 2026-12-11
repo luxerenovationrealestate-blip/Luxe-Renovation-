@@ -258,7 +258,7 @@ th { color: var(--mu); font-weight: 600; font-size: 12px; }
     <!-- History Tables -->
     <div>
       <div class="card">
-        <h3>Доходы за месяц (Фактуры, CRM и оплаченные B2B)</h3>
+        <h3>Доходы за месяц (Объекты, Фактуры, CRM и B2B)</h3>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -347,7 +347,7 @@ function updateIncomePreview() {
   `;
 }
 
-let allExpenses = [], allIncomes = [], crmClients = [], b2bContracts = [];
+let allExpenses = [], allIncomes = [], crmClients = [], b2bContracts = [], paidProjects = [];
 let skatMode = localStorage.getItem('luxe_skat_mode') || 'quarter';
 let lastSkatReportText = '';
 let lastPeriodRows = [];
@@ -520,6 +520,11 @@ function initApp() {
     renderB2BTable();
     renderData();
   });
+
+  onSnapshot(collection(db, "projects"), (snap) => {
+    paidProjects = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    renderData();
+  });
 }
 
 window.deleteItem = async function(col, id) {
@@ -582,7 +587,7 @@ window.printB2BById = function(id) {
 </style></head><body>
 <div class="print-bar">
   <span>📄 ${isDa ? "Arkivkopi klar til PDF ('Gem som PDF')" : "Archive copy ready for PDF"}</span>
-  <button onclick="window.print()">🖨️ ${isDa ? "Udskriv / Gem som PDF" : "Print / Save PDF"}</button>
+  <button onclick="window.print()">🖨️ ${isDa ? "Udskriv / Gem PDF" : "Print / Save PDF"}</button>
 </div>
 <div class="hdr">
   <div>
@@ -717,10 +722,29 @@ function getAllCombinedIncomes() {
   const manualIncomes = allIncomes.map(i => ({
     ...i,
     momsRate: 0.25,
-    isAuto: false
+    isAuto: i.id.startsWith("proj_pay_")
   }));
 
-  return [...manualIncomes, ...crmIncomes, ...b2bIncomes];
+  const existingProjIds = new Set(
+    allIncomes.filter(i => i.id.startsWith("proj_pay_")).map(i => i.id.replace("proj_pay_", ""))
+  );
+
+  const projectPayments = paidProjects
+    .filter(p => p.paymentStatus === "paid" && !existingProjIds.has(p.id))
+    .map(p => {
+      const gross = Math.max(0, Number(p.budget) || 0);
+      const net = Math.round((gross / 1.25) * 100) / 100;
+      return {
+        id: `proj_pay_${p.id}`,
+        date: (p.paidAt || p.dueDate || p.deadline || new Date().toISOString().slice(0, 10)).substring(0, 10),
+        title: `Объект: ${p.address || "Без адреса"} (${p.client || "Клиент"})`,
+        amount: net,
+        momsRate: 0.25,
+        isAuto: true
+      };
+    });
+
+  return [...manualIncomes, ...projectPayments, ...crmIncomes, ...b2bIncomes];
 }
 
 function renderSkatReport() {
