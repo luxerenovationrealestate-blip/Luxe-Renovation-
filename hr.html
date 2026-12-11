@@ -60,6 +60,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <a class="b o s" style="text-decoration:none" href="admin.html">← Клиенты & B2B</a>
+      <a class="b o s" style="text-decoration:none" href="stafftime.html">⏱️ Смены</a>
       <a class="b o s" style="text-decoration:none" href="finance.html">💰 Бухгалтерия</a>
       <button class="b g s" id="btn-new-payslip">🧾 + Расчётный лист (Lønseddel)</button>
       <button class="b s" id="btn-new-emp">+ Сотрудник / Подсобник</button>
@@ -203,7 +204,14 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
   </div>
 
   <div class="three">
-    <div><label>Отработано часов *</label><input id="p-hours" type="number" min="0" step="any" required value="80"></div>
+    <div>
+      <label>Отработано часов *</label>
+      <input id="p-hours" type="number" min="0" step="any" required value="80">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px">
+        <span id="shift-hours-hint" class="sub" style="font-size:11.5px">Смены: 0.0 ч</span>
+        <button type="button" class="b o s" id="btn-fill-shift-hours" style="padding:2px 8px;font-size:11px">⏱️ Из смен</button>
+      </div>
+    </div>
     <div><label>Ставка Brutto (DKK/час) *</label><input id="p-rate" type="number" min="0" step="any" required value="165"></div>
     <div><label>Премия / Доплата Brutto (DKK)</label><input id="p-bonus" type="number" min="0" step="any" value="0"></div>
   </div>
@@ -241,7 +249,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG } from "./firebase-config.js";
 
 const ADMIN_EMAIL = "luxerenovationrealestate@gmail.com";
@@ -253,7 +261,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>
 const fmt=n=>Number(n||0).toLocaleString("da-DK",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt0=n=>Math.round(n||0).toLocaleString("da-DK");
 
-let employees=[], payslips=[], editEmpId=null, unsubs=[];
+let employees=[], payslips=[], shiftLogs=[], editEmpId=null, unsubs=[];
 
 const CTYPE_LABELS = {
   hourly: "Почасовой / Подсобник (Timelønnet)",
@@ -261,6 +269,94 @@ const CTYPE_LABELS = {
   fixed_term: "Срочный под объект (Tidsbegrænset)",
   fulltime: "Бессрочный 37 ч/нед (Tidsubegrænset)"
 };
+
+// ================= ПОДСЧЁТ ЧАСОВ ИЗ TIME_LOGS =================
+function getShiftDateStr(log) {
+  if (log.date && /^\d{4}-\d{2}-\d{2}$/.test(log.date)) return log.date;
+  const ts = Number(log.created || 0);
+  if (ts > 0) {
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  return "";
+}
+
+function calcDayShiftHours(dayLogs) {
+  const sorted = [...dayLogs].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
+  let workStart = null;
+  let breakStart = null;
+  let breakMs = 0;
+  let totalMs = 0;
+
+  for (const item of sorted) {
+    const t = Number(item.created || 0);
+    if (!t) continue;
+    if (item.action === "Приход") {
+      if (workStart === null) workStart = t;
+    } else if (item.action === "Обед") {
+      if (workStart !== null && breakStart === null) {
+        breakStart = t;
+      } else if (workStart !== null && breakStart !== null) {
+        breakMs += Math.max(0, t - breakStart);
+        breakStart = null;
+      }
+    } else if (item.action === "Уход") {
+      if (workStart !== null) {
+        if (breakStart !== null) {
+          breakMs += Math.max(0, t - breakStart);
+          breakStart = null;
+        }
+        totalMs += Math.max(0, t - workStart) - breakMs;
+        workStart = null;
+        breakMs = 0;
+      }
+    }
+  }
+
+  if (workStart !== null) {
+    const endRef = breakStart !== null ? breakStart : Date.now();
+    const openMs = Math.min(Math.max(0, endRef - workStart) - breakMs, 14 * 3600000);
+    totalMs += Math.max(0, openMs);
+  }
+
+  return Math.round((totalMs / 3600000) * 10) / 10;
+}
+
+function getEmployeeMonthHours(employeeName, monthStr) {
+  if (!employeeName || !monthStr) return 0;
+  const targetName = String(employeeName).trim().toLowerCase();
+  const byDate = {};
+
+  for (const l of shiftLogs) {
+    const empName = String(l.employee || "").trim().toLowerCase();
+    if (empName !== targetName) continue;
+    const dStr = getShiftDateStr(l);
+    if (!dStr.startsWith(monthStr)) continue;
+    byDate[dStr] = byDate[dStr] || [];
+    byDate[dStr].push(l);
+  }
+
+  let sum = 0;
+  for (const dayList of Object.values(byDate)) {
+    sum += calcDayShiftHours(dayList);
+  }
+  return Math.round(sum * 10) / 10;
+}
+
+function syncShiftHoursHint(autoFill = false) {
+  const emp = employees.find(x => x.id === $("#p-emp").value);
+  const monthStr = String($("#p-period").value || "").slice(0, 7);
+  const hintEl = $("#shift-hours-hint");
+  if (!hintEl) return;
+
+  const hours = emp ? getEmployeeMonthHours(emp.name, monthStr) : 0;
+  hintEl.textContent = `Смены (${monthStr || "—"}): ${hours.toFixed(1)} ч`;
+
+  if (autoFill && hours > 0) {
+    $("#p-hours").value = hours;
+    updatePayPreview();
+  }
+}
 
 // Переключение вкладок
 $("#tab-emp").onclick = () => {
@@ -288,7 +384,7 @@ function renderAll() {
           <div class="m"><strong>${esc(e.role)}</strong> · ${esc(CTYPE_LABELS[e.ctype] || e.ctype)}</div>
           <div class="m">CPR: <b>${esc(e.cpr)}</b> · Старт: ${esc(e.startDate)}${e.endDate ? ` → ${esc(e.endDate)}` : ""} · ${esc(e.hoursPerWeek)} ч/нед.</div>
           <div class="m">📍 ${esc(e.address)} · ${esc(e.contact)}</div>
-          <div class="m">Налог: <b>${e.taxCard === "bikort" ? "Bikort (без вычета)" : `Hovedkort (вычет ${fmt0(e.fradrag)} kr)`}</b> · Trækprocent: <b>${e.taxPct}%</b></div>
+          <div class="m">Налог: <b>${e.taxCard === "bikort" ? "Bikort (без вычета)" : `Hovedkort (вычет ${fmt0(e.fradrag)} kr)`}</b> · Trækprocent: <b>${esc(e.taxPct)}%</b></div>
         </div>
         <div style="text-align:right">
           <div class="amt">${fmt0(e.hourlyRate)} DKK / час</div>
@@ -298,10 +394,10 @@ function renderAll() {
       <div class="r" style="margin-top:12px">
         <span class="badge ${e.permitStatus==='pending'?'warn':'ok'}">${e.permitStatus==='pending'?'⚠️ Проверить документы':'✅ Документы проверены'}</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="b g s btn-emp-contract" data-id="${e.id}">📄 Контракт PDF</button>
-          <button class="b s btn-emp-pay" data-id="${e.id}">🧾 Начислить зарплату</button>
-          <button class="b o s btn-emp-edit" data-id="${e.id}">Изменить</button>
-          <button class="b o s btn-emp-del" data-id="${e.id}">Удалить</button>
+          <button class="b g s btn-emp-contract" data-id="${esc(e.id)}">📄 Контракт PDF</button>
+          <button class="b s btn-emp-pay" data-id="${esc(e.id)}">🧾 Начислить зарплату</button>
+          <button class="b o s btn-emp-edit" data-id="${esc(e.id)}">Изменить</button>
+          <button class="b o s btn-emp-del" data-id="${esc(e.id)}">Удалить</button>
         </div>
       </div>
     </div>
@@ -313,20 +409,19 @@ function renderAll() {
       <div class="r">
         <div>
           <h3>${esc(p.slipNumber)} — ${esc(p.employeeName)}</h3>
-          <div class="m">Период: <b>${esc(p.period)}</b> · Выплата: ${esc(p.payDate)} · Отработано: <b>${p.hours} ч × ${fmt0(p.hourlyRate)} kr</b></div>
+          <div class="m">Период: <b>${esc(p.period)}</b> · Выплата: ${esc(p.payDate)} · Отработано: <b>${esc(p.hours)} ч × ${fmt0(p.hourlyRate)} kr</b></div>
           <div class="m">Brutto: ${fmt(p.grossPay)} kr · AM-bidrag (8%): -${fmt(p.amBidrag)} kr · A-skat: -${fmt(p.aSkat)} kr · ATP: -${fmt(p.atpEmployee)} kr</div>
           <div class="m">Feriepenge (12,5% в FerieKonto): <b>${fmt(p.feriepenge)} kr</b> · Общий расход компании: <b>${fmt(p.totalEmployerCost)} kr</b></div>
         </div>
         <div style="text-align:right">
           <div class="amt">Netto: ${fmt(p.netPay)} DKK</div>
-          <button class="b g s btn-slip-pdf" data-id="${p.id}" style="margin-top:6px">🖨️ Lønseddel PDF</button>
-          <button class="b o s btn-slip-del" data-id="${p.id}" style="margin-top:6px">Удалить</button>
+          <button class="b g s btn-slip-pdf" data-id="${esc(p.id)}" style="margin-top:6px">🖨️ Lønseddel PDF</button>
+          <button class="b o s btn-slip-del" data-id="${esc(p.id)}" style="margin-top:6px">Удалить</button>
         </div>
       </div>
     </div>
   `).join("") : `<div class="empty">Расчётных листов пока нет. Нажмите «🧾 + Расчётный лист (Lønseddel)».</div>`;
 
-  // Биндинг кнопок
   document.querySelectorAll(".btn-emp-contract").forEach(b => b.onclick = () => {
     const emp = employees.find(x => x.id === b.dataset.id);
     if (emp) openEmploymentContractPDF(emp);
@@ -339,7 +434,12 @@ function renderAll() {
     if (emp) openEmpModal(emp);
   });
   document.querySelectorAll(".btn-emp-del").forEach(b => b.onclick = async () => {
-    if (!b.dataset.s) { b.dataset.s=1; b.textContent="Точно?"; setTimeout(()=>{b.dataset.s="";b.textContent="Удалить"},3000); return; }
+    if (!b.dataset.s) {
+      b.dataset.s = "1";
+      b.textContent = "Точно?";
+      setTimeout(() => { if (b.isConnected) { b.dataset.s = ""; b.textContent = "Удалить"; } }, 3000);
+      return;
+    }
     await deleteDoc(doc(db, "employees", b.dataset.id));
   });
   document.querySelectorAll(".btn-slip-pdf").forEach(b => b.onclick = () => {
@@ -347,7 +447,12 @@ function renderAll() {
     if (p) openPayslipPDF(p);
   });
   document.querySelectorAll(".btn-slip-del").forEach(b => b.onclick = async () => {
-    if (!b.dataset.s) { b.dataset.s=1; b.textContent="Точно?"; setTimeout(()=>{b.dataset.s="";b.textContent="Удалить"},3000); return; }
+    if (!b.dataset.s) {
+      b.dataset.s = "1";
+      b.textContent = "Точно?";
+      setTimeout(() => { if (b.isConnected) { b.dataset.s = ""; b.textContent = "Удалить"; } }, 3000);
+      return;
+    }
     await deleteDoc(doc(db, "payslips", b.dataset.id));
   });
 }
@@ -436,7 +541,6 @@ function calcDanishPayroll(emp, hours, rate, bonus) {
   const b = Math.max(0, Number(bonus) || 0);
   const grossPay = Math.round((h * r + b) * 100) / 100;
 
-  // Официальная сетка ATP-bidrag для месячной выплаты (сатс А)
   let atpEmp = 0, atpComp = 0;
   if (h >= 117) { atpEmp = 99.00; atpComp = 198.00; }
   else if (h >= 78) { atpEmp = 66.00; atpComp = 132.00; }
@@ -486,17 +590,20 @@ function openPayslipModal(preselectEmpId = null) {
   $("#pay-num-badge").textContent = num;
   $("#pay-num-badge").dataset.num = num;
 
-  $("#p-emp").innerHTML = employees.map(e => `<option value="${e.id}">${esc(e.name)} (${esc(e.role)} · ${fmt0(e.hourlyRate)} kr/ч)</option>`).join("");
+  $("#p-emp").innerHTML = employees.map(e => `<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.role)} · ${fmt0(e.hourlyRate)} kr/ч)</option>`).join("");
   if (preselectEmpId) $("#p-emp").value = preselectEmpId;
+
+  const now = new Date();
+  $("#p-period").value = now.toISOString().slice(0, 7);
+  $("#p-paydate").value = now.toISOString().slice(0, 10);
 
   const selectedEmp = employees.find(x => x.id === $("#p-emp").value);
   if (selectedEmp) {
     $("#p-rate").value = selectedEmp.hourlyRate || 165;
-    $("#p-hours").value = Math.round((selectedEmp.hoursPerWeek || 20) * 4.33);
+    const loggedHours = getEmployeeMonthHours(selectedEmp.name, $("#p-period").value);
+    $("#p-hours").value = loggedHours > 0 ? loggedHours : Math.round((selectedEmp.hoursPerWeek || 20) * 4.33);
   }
-  const now = new Date();
-  $("#p-period").value = now.toISOString().slice(0, 7);
-  $("#p-paydate").value = now.toISOString().slice(0, 10);
+  syncShiftHoursHint(false);
   updatePayPreview();
   $("#ov-pay").classList.add("on");
 }
@@ -506,7 +613,14 @@ $("#pay-cancel").onclick = () => $("#ov-pay").classList.remove("on");
 $("#p-emp").onchange = () => {
   const emp = employees.find(x => x.id === $("#p-emp").value);
   if (emp) { $("#p-rate").value = emp.hourlyRate || 165; }
+  syncShiftHoursHint(true);
   updatePayPreview();
+};
+$("#p-period").onchange = () => {
+  syncShiftHoursHint(true);
+};
+$("#btn-fill-shift-hours").onclick = () => {
+  syncShiftHoursHint(true);
 };
 $("#p-hours").oninput = updatePayPreview;
 $("#p-rate").oninput = updatePayPreview;
@@ -538,7 +652,6 @@ async function savePayslip(openPdfAfter = false) {
     const id = "pay_" + Date.now().toString(36);
     await setDoc(doc(db, "payslips", id), payload);
 
-    // Автоматическая синхронизация расхода с бухгалтерией finance.html
     if ($("#p-sync-exp").checked) {
       const expId = "exp_lon_" + Date.now().toString(36);
       await setDoc(doc(db, "expenses", expId), {
@@ -546,7 +659,7 @@ async function savePayslip(openPdfAfter = false) {
         supplier: `Зарплата (${payload.slipNumber}): ${emp.name}`,
         category: "Зарплата и налоги (Løn, ATP, Feriepenge)",
         amountGross: payload.totalEmployerCost,
-        momsAmount: 0, // На зарплату в Дании moms не начисляется (momsfri)
+        momsAmount: 0,
         netAmount: payload.totalEmployerCost,
         notes: `Brutto: ${fmt(payload.grossPay)} kr · Feriepenge 12,5%: ${fmt(payload.feriepenge)} kr · ATP firma: ${fmt(payload.atpEmployer)} kr`,
         created: Date.now()
@@ -778,7 +891,7 @@ function openPayslipPDF(p) {
   <div class="pbox">
     <h3>Skatteoplysninger (SKAT)</h3>
     Skattekort: <strong>${p.taxCard === "bikort" ? "Bikort" : "Hovedkort"}</strong><br>
-    Trækprocent: <strong>${p.taxPct}%</strong><br>
+    Trækprocent: <strong>${esc(p.taxPct)}%</strong><br>
     Månedsfradrag: <strong>${fmt(p.fradrag)} DKK</strong><br>
     NemKonto: ${esc(p.employeeBank || "Udbetales til NemKonto")}
   </div>
@@ -795,7 +908,7 @@ function openPayslipPDF(p) {
   <tbody>
     <tr>
       <td>Timeløn (${esc(p.period)})</td>
-      <td style="text-align:right">${p.hours} timer × ${fmt(p.hourlyRate)} DKK</td>
+      <td style="text-align:right">${esc(p.hours)} timer × ${fmt(p.hourlyRate)} DKK</td>
       <td style="text-align:right">${fmt(p.hours * p.hourlyRate)}</td>
     </tr>
     ${p.bonus > 0 ? `<tr><td>Tillæg / Bonus</td><td style="text-align:right">1 × ${fmt(p.bonus)} DKK</td><td style="text-align:right">${fmt(p.bonus)}</td></tr>` : ""}
@@ -816,7 +929,7 @@ function openPayslipPDF(p) {
     </tr>
     <tr>
       <td>A-skat (Grundlag: ${fmt(Math.max(0, p.grossPay - p.atpEmployee - p.amBidrag - p.fradrag))} DKK)</td>
-      <td style="text-align:right">${p.taxPct}%</td>
+      <td style="text-align:right">${esc(p.taxPct)}%</td>
       <td style="text-align:right">-${fmt(p.aSkat)}</td>
     </tr>
     <tr class="tot">
@@ -852,12 +965,19 @@ onAuthStateChanged(auth, user => {
       const u1 = onSnapshot(collection(db, "employees"), s => {
         employees = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b)=>(b.created||0)-(a.created||0));
         renderAll();
-      });
+      }, err => console.warn("employees sync:", err));
+
       const u2 = onSnapshot(collection(db, "payslips"), s => {
         payslips = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b)=>(b.created||0)-(a.created||0));
         renderAll();
-      });
-      unsubs = [u1, u2];
+      }, err => console.warn("payslips sync:", err));
+
+      const u3 = onSnapshot(collection(db, "time_logs"), s => {
+        shiftLogs = s.docs.map(d => ({ id: d.id, ...d.data() }));
+        syncShiftHoursHint(false);
+      }, err => console.warn("time_logs sync:", err));
+
+      unsubs = [u1, u2, u3];
     }
   } else if (user) {
     signOut(auth);
