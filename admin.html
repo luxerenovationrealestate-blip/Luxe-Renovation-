@@ -17,6 +17,12 @@ button,select,input,textarea{font:inherit;color:var(--tx)}
 .tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;flex-wrap:wrap}
 .tab{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:500;font-size:14px}
 .tab.on{background:var(--g);color:#f4ecd9;border-color:var(--g)}
+.shifts-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.shifts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.shift-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shift-card b{font-size:14px;display:block}
+.shift-card small{font-size:12px;color:var(--mu)}
+.shift-hrs{font-size:17px;font-weight:700;color:var(--gold);white-space:nowrap}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}.bar input{flex:1;min-width:180px;width:auto}.bar select{width:auto}
 .c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
@@ -91,6 +97,20 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 <div class="tabs">
   <button type="button" class="tab on" id="tab-clients">👥 Клиенты и заявки</button>
   <button type="button" class="tab" id="tab-projects">🏗️ Объекты и этапы работ</button>
+</div>
+
+<div class="shifts-box" id="admin-shifts-box">
+  <div class="r">
+    <div>
+      <strong style="font-family:Georgia,serif;font-size:18px">⏱️ Смены со Стафа (time_logs)</strong>
+      <div class="sub" id="admin-shifts-sub">Загрузка смен...</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input type="month" id="shifts-month" style="width:auto;padding:6px 10px;font-size:13px">
+      <a class="b o s" style="text-decoration:none" href="stafftime.html">Открыть смены</a>
+    </div>
+  </div>
+  <div class="shifts-grid" id="admin-shifts-grid"></div>
 </div>
 
 <div id="view-clients">
@@ -312,6 +332,17 @@ $("#fs").innerHTML=`<option value="">Все статусы</option>`+opt(ST);
 let clientsData={}, leadsData={}, contractsList=[], projectsList=[], timeLogsList=[], expensesList=[], payslipsList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
 const fmt=n=>Math.round(n).toLocaleString("da-DK");
 
+const shiftsMonthEl = $("#shifts-month");
+if (shiftsMonthEl) {
+  shiftsMonthEl.value = new Date().toISOString().slice(0, 7);
+  shiftsMonthEl.onchange = drawAdminShifts;
+}
+
+try {
+  const backup = JSON.parse(localStorage.getItem("luxe_logs_backup") || "[]");
+  if (Array.isArray(backup) && backup.length) timeLogsList = backup;
+} catch {}
+
 const savedRate = localStorage.getItem("luxe_proj_hour_rate");
 if (savedRate !== null && $("#hour-rate-inp")) $("#hour-rate-inp").value = savedRate;
 $("#hour-rate-inp").oninput = () => {
@@ -426,6 +457,68 @@ function draw(){
   });
 }
 
+function calcDayShiftHours(dayLogs) {
+  const sorted = [...dayLogs].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
+  let workStart = null, breakStart = null, breakMs = 0, totalMs = 0;
+  for (const item of sorted) {
+    const t = Number(item.created || 0);
+    if (!t) continue;
+    if (item.action === "Приход") {
+      if (workStart === null) workStart = t;
+    } else if (item.action === "Обед") {
+      if (workStart !== null && breakStart === null) breakStart = t;
+      else if (workStart !== null && breakStart !== null) {
+        breakMs += Math.max(0, t - breakStart);
+        breakStart = null;
+      }
+    } else if (item.action === "Уход" && workStart !== null) {
+      if (breakStart !== null) { breakMs += Math.max(0, t - breakStart); breakStart = null; }
+      totalMs += Math.max(0, t - workStart) - breakMs;
+      workStart = null; breakMs = 0;
+    }
+  }
+  if (workStart !== null) {
+    const endRef = breakStart !== null ? breakStart : Date.now();
+    totalMs += Math.max(0, Math.min(Math.max(0, endRef - workStart) - breakMs, 14 * 3600000));
+  }
+  return totalMs / 3600000;
+}
+
+function drawAdminShifts() {
+  const grid = $("#admin-shifts-grid");
+  const sub = $("#admin-shifts-sub");
+  if (!grid || !sub) return;
+
+  const m = shiftsMonthEl?.value || new Date().toISOString().slice(0, 7);
+  const filtered = timeLogsList.filter(l => {
+    const dStr = l.date || (l.created ? new Date(Number(l.created)).toISOString().slice(0, 10) : "");
+    return !m || dStr.startsWith(m);
+  });
+
+  sub.textContent = `Период: ${m} · Отметок: ${filtered.length}`;
+
+  const byEmpDate = {};
+  for (const l of filtered) {
+    const emp = (l.employee || "Без имени").trim();
+    const dStr = l.date || (l.created ? new Date(Number(l.created)).toISOString().slice(0, 10) : "unknown");
+    byEmpDate[emp] = byEmpDate[emp] || {};
+    byEmpDate[emp][dStr] = byEmpDate[emp][dStr] || [];
+    byEmpDate[emp][dStr].push(l);
+  }
+
+  const entries = Object.entries(byEmpDate);
+  grid.innerHTML = entries.length
+    ? entries.map(([emp, days]) => {
+        let hrs = 0, cnt = 0;
+        for (const dayLogs of Object.values(days)) {
+          const h = calcDayShiftHours(dayLogs);
+          if (h > 0) { hrs += h; cnt += 1; }
+        }
+        return `<div class="shift-card"><div><b>${esc(emp)}</b><small>Смен: ${cnt}</small></div><div class="shift-hrs">${(Math.round(hrs * 10) / 10).toFixed(1)} ч</div></div>`;
+      }).join("")
+    : `<div class="sub">За ${esc(m)} отметок смен пока нет.</div>`;
+}
+
 // ================= ЭТАП 3 + ЭТАП 5 + HR + ЭТАП 6 + ЭТАП 7 =================
 function calcProjProgress(proj) {
   const stages = Array.isArray(proj.stages) ? proj.stages : [];
@@ -476,33 +569,6 @@ async function toggleProjPayment(projId) {
   } catch (err) {
     alert("Ошибка смены статуса оплаты: " + (err.message || err.code));
   }
-}
-
-function calcDayShiftHours(dayLogs) {
-  const sorted = [...dayLogs].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
-  let workStart = null, breakStart = null, breakMs = 0, totalMs = 0;
-  for (const item of sorted) {
-    const t = Number(item.created || 0);
-    if (!t) continue;
-    if (item.action === "Приход") {
-      if (workStart === null) workStart = t;
-    } else if (item.action === "Обед") {
-      if (workStart !== null && breakStart === null) breakStart = t;
-      else if (workStart !== null && breakStart !== null) {
-        breakMs += Math.max(0, t - breakStart);
-        breakStart = null;
-      }
-    } else if (item.action === "Уход" && workStart !== null) {
-      if (breakStart !== null) { breakMs += Math.max(0, t - breakStart); breakStart = null; }
-      totalMs += Math.max(0, t - workStart) - breakMs;
-      workStart = null; breakMs = 0;
-    }
-  }
-  if (workStart !== null) {
-    const endRef = breakStart !== null ? breakStart : Date.now();
-    totalMs += Math.max(0, Math.min(Math.max(0, endRef - workStart) - breakMs, 14 * 3600000));
-  }
-  return totalMs / 3600000;
 }
 
 function calcProjectEconomics(proj) {
@@ -1501,7 +1567,12 @@ onAuthStateChanged(auth, user => {
         }, e => console.log("Projects info:", e));
 
         const u5 = onSnapshot(collection(db, "time_logs"), s => {
-          timeLogsList = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          const cloudLogs = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (cloudLogs.length > 0 || s.metadata.fromCache === false) {
+            timeLogsList = cloudLogs;
+            try { localStorage.setItem("luxe_logs_backup", JSON.stringify(timeLogsList)); } catch {}
+          }
+          drawAdminShifts();
           if (activeTab === "projects") drawProjects();
         }, e => console.log("Time logs info:", e));
 
@@ -1528,11 +1599,13 @@ onAuthStateChanged(auth, user => {
     rows = [];
     draw();
     drawProjects();
+    drawAdminShifts();
   }
 });
 
 draw();
 drawProjects();
+drawAdminShifts();
 </script>
 </body>
 </html>
