@@ -3,155 +3,342 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luxe Renovation – Клиентская база, Объекты & B2B</title>
+<title>Luxe Renovation — Управление, Объекты & B2B</title>
 <style>
-:root{color-scheme:light;--bg:#f8f5ef;--card:#fff;--line:#e7e0d3;--tx:#1c2622;--mu:#757468;--gold:#a8844a;--g:#12302a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1512;--card:#17201c;--line:#2a3630;--tx:#ece7dc;--mu:#9aa39c;--gold:#d4b06a;--g:#d4b06a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.w{max-width:980px;margin:auto;padding:18px}
-h1{font:600 28px Georgia,serif;margin:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+:root{
+  --bg:#0B1915;
+  --bg-elev:#11241E;
+  --card:#152B24;
+  --card-2:#1A332B;
+  --line:rgba(212,176,106,.18);
+  --line-strong:rgba(212,176,106,.38);
+  --tx:#F4EFE6;
+  --mu:#9BA8A2;
+  --gold:#C89E54;
+  --gold-bright:#E0BE7B;
+  --emerald:#1B4338;
+  --ok:#34D399;
+  --warn:#FBBF24;
+  --err:#F87171;
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow:0 18px 44px rgba(0,0,0,.38);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 420px at 85% -5%, rgba(200,158,84,.12), transparent 65%),
+    radial-gradient(700px 380px at 10% 0%, rgba(27,67,56,.45), transparent 60%),
+    var(--bg);
+  color:var(--tx);
+  font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+  min-height:100vh;
+}
+.w{max-width:1040px;margin:auto;padding:22px 18px 48px}
+h1{
+  font:600 clamp(24px,3.2vw,32px)/1.15 Georgia,"Times New Roman",serif;
+  margin:0;
+  letter-spacing:.2px;
+  color:var(--tx);
+}
+.brand-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.brand-kicker::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 10px rgba(200,158,84,.65);
+}
 .sub{color:var(--mu);font-size:13px}
+.top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:14px;flex-wrap:wrap;margin-bottom:20px;
+  padding-bottom:16px;border-bottom:1px solid var(--line);
+}
+.nav-cluster{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 button,select,input,textarea{font:inherit;color:var(--tx)}
-.b{background:var(--gold);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;font-weight:500}.b.o{background:none;border:1px solid var(--gold);color:var(--gold)}.b.s{padding:6px 13px;font-size:13px}.b.g{background:var(--g);color:#f4ecd9}
-.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.st div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.st b{display:block;font:600 22px Georgia,serif;color:var(--gold)}.st span{font-size:12px;color:var(--mu)}
-.tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;flex-wrap:wrap}
-.tab{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:500;font-size:14px}
-.tab.on{background:var(--g);color:#f4ecd9;border-color:var(--g)}
-.shifts-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
-.shifts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
-.shift-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.shift-card b{font-size:14px;display:block}
+.b{
+  background:linear-gradient(135deg,var(--gold),#A97E36);
+  color:#0A1512;border:0;border-radius:999px;
+  padding:10px 18px;cursor:pointer;font-weight:600;
+  transition:transform .14s ease,filter .14s ease,box-shadow .14s ease;
+  box-shadow:0 6px 18px rgba(200,158,84,.22);
+}
+.b:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.b:active{transform:translateY(0)}
+.b.o{
+  background:rgba(21,43,36,.55);
+  border:1px solid var(--line-strong);
+  color:var(--gold-bright);
+  box-shadow:none;
+}
+.b.o:hover{background:rgba(200,158,84,.12)}
+.b.g{
+  background:var(--emerald);
+  border:1px solid var(--line);
+  color:var(--tx);
+  box-shadow:none;
+}
+.b.g:hover{border-color:var(--line-strong);background:#225245}
+.b.s{padding:7px 13px;font-size:12.5px}
+
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.st>div{
+  background:linear-gradient(180deg,var(--card),var(--bg-elev));
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:15px 16px;box-shadow:var(--shadow);
+}
+.st b{display:block;font:600 24px/1.2 Georgia,serif;color:var(--gold-bright);margin-bottom:4px}
+.st span{font-size:12px;color:var(--mu)}
+
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:9px 18px;cursor:pointer;
+  font-weight:600;font-size:13.5px;color:var(--mu);
+  transition:all .15s ease;
+}
+.tab:hover{color:var(--tx);border-color:var(--line-strong)}
+.tab.on{
+  background:linear-gradient(135deg,var(--gold),#A97E36);
+  color:#0A1512;border-color:transparent;
+  box-shadow:0 6px 18px rgba(200,158,84,.22);
+}
+
+.shifts-box{
+  background:linear-gradient(180deg,var(--card),var(--bg-elev));
+  border:1px solid var(--line);border-radius:var(--radius-xl);
+  padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.shifts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:12px}
+.shift-card{
+  background:var(--bg);border:1px solid var(--line);
+  border-radius:var(--radius-md);padding:11px 13px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.shift-card b{font-size:14px;display:block;color:var(--tx)}
 .shift-card small{font-size:12px;color:var(--mu);display:block}
-.shift-hrs{font-size:17px;font-weight:700;color:var(--gold);white-space:nowrap}
-.shift-recent{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:6px;font-size:12.5px}
-.shift-recent-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 10px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}.bar input{flex:1;min-width:180px;width:auto}.bar select{width:auto}
-.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
-.c h3{margin:0 0 2px;font:600 19px Georgia,serif}.c a{color:var(--gold);text-decoration:none}.c .m{color:var(--mu);font-size:13px;margin:2px 0}
+.shift-hrs{font-size:17px;font-weight:700;color:var(--gold-bright);white-space:nowrap}
+.shift-recent{
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);
+  display:grid;gap:7px;font-size:12.5px;
+}
+.shift-recent-row{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px;
+}
+
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+input,select,textarea{
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:var(--radius-md);padding:10px 13px;width:100%;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(200,158,84,.16);
+}
+.bar input{flex:1;min-width:190px;width:auto}
+.bar select{width:auto}
+
+.c{
+  background:linear-gradient(180deg,var(--card),var(--bg-elev));
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:18px;margin-bottom:12px;box-shadow:var(--shadow);
+  transition:border-color .15s ease;
+}
+.c:hover{border-color:var(--line-strong)}
+.c h3{margin:0 0 3px;font:600 19px Georgia,serif;color:var(--tx)}
+.c a{color:var(--gold-bright);text-decoration:none}
+.c a:hover{text-decoration:underline}
+.c .m{color:var(--mu);font-size:13px;margin:2px 0}
 .r{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.c select{width:auto;padding:5px 8px;font-size:13px}.c p{margin:8px 0 0;white-space:pre-wrap}
-.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--gold)}
-.badge.ok{color:#15803d;border-color:#15803d55;background:#15803d12}
-.badge.warn{color:#b9770e;border-color:#b9770e55;background:#b9770e12}
-.badge.late{color:#c0392b;border-color:#c0392b55;background:#c0392b12}
-.bk{margin:8px 0 0;padding:8px 12px;background:var(--bg);border-left:3px solid var(--gold);border-radius:6px;font-size:13px;color:var(--tx)}
-.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.cost-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px}
-.cost-box span{display:block;color:var(--mu);font-size:11px}
+.c select{width:auto;padding:6px 10px;font-size:13px}
+.c p{margin:9px 0 0;white-space:pre-wrap;color:var(--tx)}
+
+.badge{
+  display:inline-block;padding:2px 10px;border-radius:999px;
+  font-size:11px;font-weight:700;background:rgba(200,158,84,.12);
+  border:1px solid rgba(200,158,84,.3);color:var(--gold-bright);
+}
+.badge.ok{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.1)}
+.badge.warn{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.1)}
+.badge.late{color:var(--err);border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.1)}
+
+.bk{
+  margin:9px 0 0;padding:9px 13px;background:var(--bg);
+  border-left:3px solid var(--gold);border-radius:8px;font-size:13px;
+}
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.cost-box{
+  background:var(--bg);border:1px solid var(--line);
+  border-radius:var(--radius-md);padding:10px 12px;font-size:12.5px;
+}
+.cost-box span{display:block;color:var(--mu);font-size:11px;margin-bottom:2px}
 .cost-box b{font-size:14px}
-.margin-pos{color:#15803d}.margin-neg{color:#c0392b}
-.late{color:#c0392b;font-weight:600}.amt{font:600 17px Georgia,serif;color:var(--gold)}
-.prog-wrap{background:var(--bg);border:1px solid var(--line);border-radius:99px;height:10px;overflow:hidden;margin:10px 0 6px}
-.prog-fill{height:100%;background:var(--gold);transition:width .25s ease}
-.stage-list{display:grid;gap:6px;margin-top:10px}
-.stage-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px}
-.stage-left{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.margin-pos{color:var(--ok)}.margin-neg{color:var(--err)}
+.late{color:var(--err);font-weight:600}
+.amt{font:600 18px Georgia,serif;color:var(--gold-bright)}
+
+.prog-wrap{
+  background:var(--bg);border:1px solid var(--line);
+  border-radius:999px;height:10px;overflow:hidden;margin:12px 0 6px;
+}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-bright));transition:width .25s ease}
+.stage-list{display:grid;gap:7px;margin-top:12px}
+.stage-row{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:8px 12px;font-size:13px;
+}
+.stage-left{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
 .stage-left input[type="checkbox"]{width:16px;height:16px;cursor:pointer;accent-color:var(--gold)}
 .stage-done{text-decoration:line-through;color:var(--mu)}
-.stage-add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.stage-add input{flex:1;min-width:200px;width:auto;padding:8px 11px;font-size:13px}
-.ov{position:fixed;inset:0;background:#000b;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:20}.ov.on{display:flex}
-.md{background:var(--bg);border-radius:18px;padding:22px;width:100%;max-width:560px;display:grid;gap:11px;box-shadow:0 24px 60px #0006}.md.wide{max-width:740px}.md h2{margin:0;font:600 23px Georgia,serif}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text-align:center;color:var(--mu);padding:40px 10px}
-.sec-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:9px}
-.sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gold)}
+.stage-add{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.stage-add input{flex:1;min-width:200px;width:auto;padding:8px 12px;font-size:13px}
+
+.ov{
+  position:fixed;inset:0;background:rgba(4,10,8,.78);backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:22px;z-index:20;
+}
+.ov.on{display:flex}
+.md{
+  background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-xl);
+  padding:24px;width:100%;max-width:560px;display:grid;gap:12px;box-shadow:0 28px 70px rgba(0,0,0,.6);
+}
+.md.wide{max-width:740px}
+.md h2{margin:0;font:600 23px Georgia,serif;color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:4px}
+.empty{text-align:center;color:var(--mu);padding:44px 12px;background:rgba(21,43,36,.35);border:1px dashed var(--line);border-radius:var(--radius-lg)}
+.sec-box{
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:var(--radius-md);padding:13px;display:grid;gap:10px;
+}
+.sec-title{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--gold)}
 .cvr-row{display:flex;gap:8px}.cvr-row input{flex:1}
-.sum-strip{background:var(--g);color:#f4ecd9;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
-.sum-strip b{color:#e3c585;font-size:17px}
+.sum-strip{
+  background:var(--emerald);border:1px solid var(--line-strong);color:var(--tx);
+  border-radius:var(--radius-md);padding:12px 14px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;
+}
+.sum-strip b{color:var(--gold-bright);font-size:17px}
 .chk-inline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx);cursor:pointer;margin:0}
 .chk-inline input[type="checkbox"]{width:16px;height:16px;accent-color:var(--gold);margin:0}
-#auth-block{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;text-align:center}
-#auth-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:400px;width:100%;box-shadow:0 10px 30px #0002}
-@media(max-width:600px){.two,.three,.cost-grid{grid-template-columns:1fr}h1{font-size:24px}}
+
+#auth-block{
+  position:fixed;inset:0;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;text-align:center;
+}
+#auth-card{
+  background:var(--card);border:1px solid var(--line-strong);
+  border-radius:24px;padding:34px 28px;max-width:410px;width:100%;box-shadow:var(--shadow);
+}
+@media(max-width:640px){
+  .st,.two,.three,.cost-grid{grid-template-columns:1fr}
+  .w{padding:16px 14px 40px}
+}
 </style>
 </head>
 <body>
 
 <div id="auth-block">
   <div id="auth-card">
+    <div class="brand-kicker" style="justify-content:center">Luxe Renovation · CVR 46769074</div>
     <h1 style="margin-bottom:8px">Luxe Renovation</h1>
-    <p class="sub" style="margin-bottom:24px">Доступ разрешен только администратору</p>
+    <p class="sub" style="margin-bottom:24px">Доступ разрешён только администратору</p>
     <button class="b" id="btn-login" style="width:100%">Войти через Google</button>
-    <p id="auth-err" style="color:#c0392b;font-size:13px;margin-top:12px;display:none"></p>
+    <p id="auth-err" style="color:var(--err);font-size:13px;margin-top:12px;display:none"></p>
   </div>
 </div>
 
 <div class="w">
-<div class="top"><div><h1>Клиентская база & B2B</h1><div class="sub">Luxe Renovation · CVR 46769074 · синхронизировано с PWA, Сменами и Telegram</div></div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-  <a class="b o s" style="text-decoration:none;display:inline-block" href="index.html">← Сайт</a>
-  <a class="b g s" style="text-decoration:none;display:inline-block" href="finance.html">💰 Бухгалтерия & Договоры</a>
-  <a class="b g s" style="text-decoration:none;display:inline-block" href="hr.html">👷 Персонал & Зарплата</a>
-  <a class="b g s" style="text-decoration:none;display:inline-block" href="stafftime.html">⏱️ Смены</a>
-  <button class="b g s" id="btn-apv-pack">🛡️ B2B-пакет & APV</button>
-  <button class="b o s" id="btn-tg-cfg">📲 Telegram</button>
-  <button class="b g s" id="new-b2b">📄 + B2B Договор</button>
-  <button class="b g s" id="new-proj">🏗️ + Объект</button>
-  <button class="b o s" id="imp">Импорт</button>
-  <button class="b o s" id="exp">CSV</button>
-  <button class="b s" id="add">+ Клиент</button>
-  <button class="b o s" id="btn-logout">Выйти</button>
-</div></div>
-
-<div class="st">
-  <div><b id="s1">0</b><span id="s1-lbl">Всего клиентов</span></div>
-  <div><b id="s2">0</b><span id="s2-lbl">В работе</span></div>
-  <div><b id="s3">0</b><span id="s3-lbl">Сумма открытых, kr</span></div>
-</div>
-
-<div class="tabs">
-  <button type="button" class="tab on" id="tab-clients">👥 Клиенты и заявки</button>
-  <button type="button" class="tab" id="tab-projects">🏗️ Объекты и этапы работ</button>
-</div>
-
-<div class="shifts-box" id="admin-shifts-box">
-  <div class="r">
+  <div class="top">
     <div>
-      <strong style="font-family:Georgia,serif;font-size:18px">⏱️ Смены сотрудников (синхронно: Стаф + PWA)</strong>
-      <div class="sub" id="admin-shifts-sub">Загрузка смен...</div>
+      <div class="brand-kicker">Luxe Renovation · CVR 46769074 · København</div>
+      <h1>Клиентская база &amp; B2B</h1>
+      <div class="sub">Фирменная панель управления · синхронизировано с PWA, Сменами и Telegram</div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <input type="month" id="shifts-month" style="width:auto;padding:6px 10px;font-size:13px">
-      <a class="b o s" style="text-decoration:none" href="stafftime.html">Открыть смены</a>
-    </div>
-  </div>
-  <div class="shifts-grid" id="admin-shifts-grid"></div>
-  <div class="shift-recent" id="admin-shifts-recent" style="display:none"></div>
-</div>
-
-<div id="view-clients">
-  <div class="bar"><input id="q" placeholder="Поиск: имя, телефон, адрес, смета…"><select id="fs"></select></div>
-  <div id="list"><div class="empty">Авторизация...</div></div>
-</div>
-
-<div id="view-projects" style="display:none">
-  <div class="bar">
-    <input id="pq" placeholder="Поиск объекта: адрес, заказчик, этап…">
-    <select id="pfs">
-      <option value="">Все статусы объектов</option>
-      <option>Планирование</option>
-      <option>В работе</option>
-      <option>Сдача объекта</option>
-      <option>Завершён</option>
-    </select>
-    <div style="display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px">
-      <span class="sub">Ставка часа:</span>
-      <input id="hour-rate-inp" type="number" min="0" step="10" value="200" style="width:74px;padding:4px 6px;border:0;background:transparent;font-weight:600">
-      <span class="sub">kr</span>
+    <div class="nav-cluster">
+      <a class="b o s" href="index.html">← Сайт</a>
+      <a class="b g s" href="finance.html">💰 Бухгалтерия &amp; Договоры</a>
+      <a class="b g s" href="hr.html">👷 Персонал &amp; Зарплата</a>
+      <a class="b g s" href="stafftime.html">⏱️ Смены</a>
+      <button type="button" class="b g s" id="btn-apv-pack">🛡️ B2B-пакет &amp; APV</button>
+      <button type="button" class="b o s" id="btn-tg-cfg">📲 Telegram</button>
+      <button type="button" class="b g s" id="new-b2b">📄 + B2B Договор</button>
+      <button type="button" class="b g s" id="new-proj">🏗️ + Объект</button>
+      <button type="button" class="b o s" id="imp">Импорт</button>
+      <button type="button" class="b o s" id="exp">CSV</button>
+      <button type="button" class="b s" id="add">+ Клиент</button>
+      <button type="button" class="b o s" id="btn-logout">Выйти</button>
     </div>
   </div>
-  <div id="proj-list"><div class="empty">Объектов пока нет. Нажмите «🏗️ + Объект» или «🏗️ В объект» у клиента.</div></div>
-</div>
+
+  <div class="st">
+    <div><b id="s1">0</b><span id="s1-lbl">Всего клиентов</span></div>
+    <div><b id="s2">0</b><span id="s2-lbl">В работе</span></div>
+    <div><b id="s3">0</b><span id="s3-lbl">Сумма открытых, kr</span></div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab on" id="tab-clients">👥 Клиенты и заявки</button>
+    <button type="button" class="tab" id="tab-projects">🏗️ Объекты и этапы работ</button>
+  </div>
+
+  <div class="shifts-box" id="admin-shifts-box">
+    <div class="r">
+      <div>
+        <strong style="font-family:Georgia,serif;font-size:18px;color:var(--tx)">⏱️ Смены сотрудников (синхронно: Стаф + PWA)</strong>
+        <div class="sub" id="admin-shifts-sub">Загрузка смен...</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="month" id="shifts-month" style="width:auto;padding:6px 10px;font-size:13px">
+        <a class="b o s" href="stafftime.html">Открыть смены</a>
+      </div>
+    </div>
+    <div class="shifts-grid" id="admin-shifts-grid"></div>
+    <div class="shift-recent" id="admin-shifts-recent" style="display:none"></div>
+  </div>
+
+  <div id="view-clients">
+    <div class="bar"><input id="q" placeholder="Поиск: имя, телефон, адрес, смета…"><select id="fs"></select></div>
+    <div id="list"><div class="empty">Авторизация...</div></div>
+  </div>
+
+  <div id="view-projects" style="display:none">
+    <div class="bar">
+      <input id="pq" placeholder="Поиск объекта: адрес, заказчик, этап…">
+      <select id="pfs">
+        <option value="">Все статусы объектов</option>
+        <option>Планирование</option>
+        <option>В работе</option>
+        <option>Сдача объекта</option>
+        <option>Завершён</option>
+      </select>
+      <div style="display:flex;align-items:center;gap:6px;background:var(--bg-elev);border:1px solid var(--line);border-radius:12px;padding:4px 10px;font-size:13px">
+        <span class="sub">Ставка часа:</span>
+        <input id="hour-rate-inp" type="number" min="0" step="10" value="200" style="width:74px;padding:4px 6px;border:0;background:transparent;font-weight:700;color:var(--gold-bright)">
+        <span class="sub">kr</span>
+      </div>
+    </div>
+    <div id="proj-list"><div class="empty">Объектов пока нет. Нажмите «🏗️ + Объект» или «🏗️ В объект» у клиента.</div></div>
+  </div>
 </div>
 
-<!-- Модалка B2B-пакета и APV (Arbejdstilsynet / Генподрядчик) -->
+<!-- Модалка B2B-пакета и APV -->
 <div class="ov" id="ov-apv"><form class="md wide" id="fm-apv">
   <div class="r">
-    <h2>🛡️ B2B-пакет документов & APV (Arbejdstilsynet)</h2>
+    <h2>🛡️ B2B-пакет документов &amp; APV (Arbejdstilsynet)</h2>
     <span class="badge ok">CVR 46769074 · Momsregistreret</span>
   </div>
-  <div class="sub">Генерирует официальный пакет документов подрядчика на датском языке (реквизиты, страховка, APV-чек-лист на объект, химия/SDS и список допущенных работников) для генподрядчика или проверки Arbejdstilsynet.</div>
+  <div class="sub">Официальный пакет подрядчика на датском языке (реквизиты, страховка, APV-чек-лист на объект, химия/SDS и список допущенных работников).</div>
 
   <div class="sec-box">
     <div class="sec-title">1. Юридические данные, страховка и RUT</div>
@@ -179,7 +366,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
       <textarea id="apv-risks" rows="3">Indvendig renovering, fuldspartling, slibning, malerarbejde og gipsmontage. Støvudsugning (H/M-klasse) anvendes ved slibning; godkendte stiger og arbejdsbukke kontrolleres før brug; tungt løft minimeres med tekniske hjælpemidler.</textarea>
     </div>
     <div class="two">
-      <div><label>Используемая химия и паспорта безопасности (Kemi & SDS)</label>
+      <div><label>Используемая химия и паспорта безопасности (Kemi &amp; SDS)</label>
         <textarea id="apv-chem" rows="3">Vandbaseret væg- og loftmaling (MAL-kode 00-1), letspartelmasse, akrylfuge og vandbaseret grunder. Sikkerhedsdatablade (SDS) er tilgængelige digitalt på pladsen.</textarea>
       </div>
       <div><label>Средства индивидуальной защиты (Personlige værnemidler)</label>
@@ -195,7 +382,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
     <button type="button" class="b o" id="apv-cancel">Отмена</button>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="submit" class="b g">💾 Сохранить шаблон</button>
-      <button type="button" class="b" id="apv-open-pdf">🖨️ Открыть PDF B2B-пакет & APV</button>
+      <button type="button" class="b" id="apv-open-pdf">🖨️ Открыть PDF B2B-пакет &amp; APV</button>
     </div>
   </div>
 </form></div>
@@ -203,7 +390,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 <!-- Модалка настройки Telegram-уведомлений -->
 <div class="ov" id="ov-tg"><form class="md" id="fm-tg">
   <h2>📲 Telegram-уведомления</h2>
-  <div class="sub">Настройки сохраняются в облаке Firestore — уведомления будут приходить и при отметках смен в <b>stafftime.html</b>, и при новых заявках с сайта.</div>
+  <div class="sub">Настройки сохраняются в Firestore — уведомления приходят при отметках смен в <b>stafftime.html</b>, заявках с сайта и сдаче объектов.</div>
 
   <div class="sec-box">
     <label class="chk-inline"><input type="checkbox" id="tg-enabled"> Включить уведомления в Telegram</label>
@@ -272,7 +459,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
     <textarea id="p-stages" rows="5" placeholder="Подготовка и защита поверхностей&#10;Шпаклёвка и шлифовка&#10;Покраска стен и потолков&#10;Сдача и уборка объекта"></textarea>
   </div>
   <div><label>Заметки по объекту</label><textarea id="p-notes" rows="2" placeholder="Ключи, доступ на объект, материалы..."></textarea></div>
-  <div class="r"><button type="button" class="b o" id="pcx">Отмена</button><button class="b g">💾 Сохранить объект</button></div>
+  <div class="r"><button type="button" class="b o" id="pcx">Отмена</button><button type="submit" class="b g">💾 Сохранить объект</button></div>
 </form></div>
 
 <!-- Модалка клиента -->
@@ -285,18 +472,18 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 <div><label>Следующий контакт</label><input id="fd" type="date"></div>
 <div><label>Детали сметы (из калькулятора)</label><textarea id="fb" rows="2" placeholder="Позиции работ из калькулятора..."></textarea></div>
 <div><label>Заметки</label><textarea id="fx" rows="3"></textarea></div>
-<div class="r"><button type="button" class="b o" id="cx">Отмена</button><button class="b">Сохранить</button></div></form></div>
+<div class="r"><button type="button" class="b o" id="cx">Отмена</button><button type="submit" class="b">Сохранить</button></div></form></div>
 
 <!-- Модалка импорта -->
 <div class="ov" id="ov2"><div class="md"><h2>Импорт заявки с сайта</h2><div class="sub">Вставьте текст письма, которое пришло с формы сайта. Данные заполнятся сами.</div><textarea id="it" rows="9" placeholder="Navn/Name: ..."></textarea><div class="r"><button type="button" class="b o" id="ic">Отмена</button><button type="button" class="b" id="ig">Разобрать</button></div></div></div>
 
-<!-- Модалка B2B Договора (Underentreprisekontrakt) -->
+<!-- Модалка B2B Договора -->
 <div class="ov" id="ov-b2b"><form class="md wide" id="fm-b2b">
   <div class="r">
     <h2>🇩🇰 B2B Договор подряда (Underentreprise)</h2>
     <span class="sub" id="b2b-num-badge">№ LR-2026-001</span>
   </div>
-  <div class="sub">Профессиональный контракт по стандарту AB Forenklet / AB 18 с автосохранением в бухгалтерию SKAT.</div>
+  <div class="sub">Контракт по стандарту AB Forenklet / AB 18 с автосохранением в бухгалтерию SKAT.</div>
 
   <div class="sec-box">
     <div class="sec-title">1. Заказчик (Hovedentreprenør / Bygherre)</div>
@@ -371,7 +558,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
           <option value="biweekly">Løbende aconto hver 14. dag (Каждые 2 недели)</option>
         </select>
       </div>
-      <div><label>Банковские реквизиты (Reg.nr. & Kontonr. — опционально)</label>
+      <div><label>Банковские реквизиты (Reg.nr. &amp; Kontonr. — опционально)</label>
         <input id="b-bank" placeholder="Напр. Lunar Bank: Reg. 6695 · Konto 100XXXXXXX">
       </div>
     </div>
@@ -440,18 +627,15 @@ if (shiftsMonthEl) {
   shiftsMonthEl.onchange = drawAdminShifts;
 }
 
-// ================= TELEGRAM УВЕДОМЛЕНИЯ (ПУНКТ 6) =================
 function getNotifiedSet() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem("luxe_tg_notified") || "[]"));
-  } catch { return new Set(); }
+  try { return new Set(JSON.parse(localStorage.getItem("luxe_tg_notified") || "[]")); }
+  catch { return new Set(); }
 }
 
 function markNotified(key) {
   const s = getNotifiedSet();
   s.add(key);
-  const arr = Array.from(s).slice(-400);
-  try { localStorage.setItem("luxe_tg_notified", JSON.stringify(arr)); } catch {}
+  try { localStorage.setItem("luxe_tg_notified", JSON.stringify(Array.from(s).slice(-400))); } catch {}
 }
 
 async function sendTelegramAlert(text, uniqueKey = "") {
@@ -462,11 +646,7 @@ async function sendTelegramAlert(text, uniqueKey = "") {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: tgConfig.chatId.trim(),
-        text,
-        disable_web_page_preview: true
-      })
+      body: JSON.stringify({ chat_id: tgConfig.chatId.trim(), text, disable_web_page_preview: true })
     });
     const data = await res.json();
     if (data && data.ok) {
@@ -505,7 +685,7 @@ $("#fm-tg").onsubmit = async e => {
   try { localStorage.setItem("luxe_tg_cfg", JSON.stringify(tgConfig)); } catch {}
   try {
     await setDoc(doc(db, "settings", "telegram"), tgConfig, { merge: true });
-    $("#tg-status").textContent = "✅ Настройки Telegram сохранены в облаке (работают и для смен).";
+    $("#tg-status").textContent = "✅ Настройки Telegram сохранены в облаке.";
   } catch (err) {
     $("#tg-status").textContent = "⚠️ Сохранено локально: " + (err.message || err.code);
   }
@@ -523,10 +703,7 @@ $("#tg-test").onclick = async () => {
     const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: "✅ Luxe Renovation (CVR 46769074): уведомления Telegram успешно подключены!"
-      })
+      body: JSON.stringify({ chat_id: chatId, text: "✅ Luxe Renovation (CVR 46769074): уведомления Telegram подключены!" })
     });
     const data = await res.json();
     $("#tg-status").textContent = data && data.ok
@@ -537,7 +714,6 @@ $("#tg-test").onclick = async () => {
   }
 };
 
-// ================= B2B-ПАКЕТ И APV (ПУНКТ 5) =================
 function openApvModal(proj = null) {
   const sel = $("#apv-proj-sel");
   sel.innerHTML = `<option value="">— Общий пакет фирмы (без привязки к объекту) —</option>` +
@@ -595,23 +771,23 @@ function openApvPrintWindow() {
   const workersList = cfg.workers.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
 
   const html = `<!DOCTYPE html><html lang="da" translate="no"><head><meta charset="utf-8">
-<title>B2B Entreprise- & APV-pakke — Luxe Renovation (CVR 46769074)</title>
+<title>B2B Entreprise- &amp; APV-pakke — Luxe Renovation (CVR 46769074)</title>
 <style>
   body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:30px 42px;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:12px;margin-bottom:16px}
-  .brand{font-size:20px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0E241F;padding-bottom:12px;margin-bottom:16px}
+  .brand{font-size:20px;font-weight:700;letter-spacing:2px;color:#0E241F}
   .meta{text-align:right;font-family:Arial,sans-serif;font-size:11.5px;color:#444}
-  h1{font-size:18px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 12px;color:#12302a}
-  h2{font-size:13.5px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a;border-bottom:1px solid #ddd;padding-bottom:3px;margin:15px 0 7px}
+  h1{font-size:18px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 12px;color:#0E241F}
+  h2{font-size:13.5px;font-family:Arial,sans-serif;text-transform:uppercase;color:#0E241F;border-bottom:1px solid #ddd;padding-bottom:3px;margin:15px 0 7px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-family:Arial,sans-serif;font-size:12.5px}
   .box{border:1px solid #ccc;padding:10px 12px;border-radius:6px;background:#faf9f6}
   table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-family:Arial,sans-serif;font-size:12.5px}
-  th{background:#12302a;color:#f4ecd9;text-align:left;padding:7px 10px}
+  th{background:#0E241F;color:#F4EFE6;text-align:left;padding:7px 10px}
   td{padding:7px 10px;border:1px solid #ccc}
   .signs{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px;page-break-inside:avoid}
   .sline{border-top:1px solid #222;margin-top:40px;padding-top:5px;font-family:Arial,sans-serif;font-size:11.5px}
-  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-30px -42px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
-  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
+  .print-bar{background:#0E241F;color:#fff;padding:10px 18px;margin:-30px -42px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
+  .print-bar button{background:#C89E54;color:#0A1512;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
   @media print{.print-bar{display:none}body{padding:14px 20px}}
 </style></head><body>
 <div class="print-bar">
@@ -630,9 +806,7 @@ function openApvPrintWindow() {
     <strong>Momsstatus:</strong> Registreret (CVR 46769074)
   </div>
 </div>
-
-<h1>Underentreprenør- & Arbejdsmiljøpakke (APV)</h1>
-
+<h1>Underentreprenør- &amp; Arbejdsmiljøpakke (APV)</h1>
 <div class="grid2">
   <div class="box">
     <strong>Virksomhedsoplysninger (Leverandør):</strong><br>
@@ -641,22 +815,18 @@ function openApvPrintWindow() {
     Ansvarlig / Arbejdsmiljø: ${esc(cfg.leader)}
   </div>
   <div class="box">
-    <strong>Forsikring & Registrering:</strong><br>
+    <strong>Forsikring &amp; Registrering:</strong><br>
     Erhvervsansvarsforsikring: ${esc(cfg.insurance || "Aktiv erhvervs- og produktansvarsforsikring")}<br>
     RUT / Registrering: ${esc(cfg.rut)}<br>
     ${proj ? `Byggeplads: <strong>${esc(proj.address)}</strong> (${esc(proj.client)})` : "Gældende for alle entrepriseopgaver"}
   </div>
 </div>
-
-<h2>1. Arbejdspladsvurdering (APV) & Sikkerhedsforanstaltninger</h2>
+<h2>1. Arbejdspladsvurdering (APV) &amp; Sikkerhedsforanstaltninger</h2>
 <div class="box" style="font-family:Arial,sans-serif;font-size:12.5px;white-space:pre-wrap">${esc(cfg.risks)}</div>
-
-<h2>2. Kemi, MAL-koder & Sikkerhedsdatablade (SDS)</h2>
+<h2>2. Kemi, MAL-koder &amp; Sikkerhedsdatablade (SDS)</h2>
 <div class="box" style="font-family:Arial,sans-serif;font-size:12.5px;white-space:pre-wrap">${esc(cfg.chem)}</div>
-
 <h2>3. Personlige Værnemidler (PPE)</h2>
 <div class="box" style="font-family:Arial,sans-serif;font-size:12.5px;white-space:pre-wrap">${esc(cfg.ppe)}</div>
-
 <h2>4. Tjekliste ved opstart på byggeplads (Arbejdstilsynet)</h2>
 <table>
   <thead><tr><th style="width:45px">#</th><th>Kontrolpunkt</th><th style="width:140px;text-align:center">Status</th></tr></thead>
@@ -667,7 +837,6 @@ function openApvPrintWindow() {
     <tr><td>4</td><td>Sikkerhedsdatablade (SDS) og værnemidler er tilgængelige for alle medarbejdere</td><td style="text-align:center">✅ Bekræftet</td></tr>
   </tbody>
 </table>
-
 <h2>5. Godkendt mandskab på pladsen</h2>
 <table>
   <thead><tr><th style="width:45px">#</th><th>Navn / Rolle</th><th style="width:180px">Instrueret i APV</th></tr></thead>
@@ -677,7 +846,6 @@ function openApvPrintWindow() {
     `).join("")}
   </tbody>
 </table>
-
 <div class="signs">
   <div><strong>For Underentreprenør:</strong><br>Luxe Renovation (CVR 46769074)<div class="sline">Dato og underskrift — Stanislav Kupriienko</div></div>
   <div><strong>Modtaget af Hovedentreprenør / Byggeledelse:</strong><br>${proj ? esc(proj.client) : "Hovedentreprenør"}<div class="sline">Dato og underskrift</div></div>
@@ -695,7 +863,6 @@ $("#apv-open-pdf").onclick = () => {
   openApvPrintWindow();
 };
 
-// ================= УНИВЕРСАЛЬНАЯ НОРМАЛИЗАЦИЯ СМЕН =================
 function toTimestamp(val) {
   if (!val) return 0;
   if (typeof val === "number") return val > 1e12 ? val : val * 1000;
@@ -738,14 +905,10 @@ function parseDurationHours(item) {
   if (hrs > 0) return hrs;
   const durStr = String(item.duration ?? item.elapsed ?? item.totalTime ?? "").trim();
   const hms = durStr.match(/^(\d+):(\d{2})(?::(\d{2}))?$/);
-  if (hms) {
-    return Number(hms[1]) + Number(hms[2]) / 60 + Number(hms[3] || 0) / 3600;
-  }
+  if (hms) return Number(hms[1]) + Number(hms[2]) / 60 + Number(hms[3] || 0) / 3600;
   const startTs = toTimestamp(item.startTime ?? item.startedAt ?? item.start);
   const endTs = toTimestamp(item.endTime ?? item.endedAt ?? item.end ?? item.finishedAt);
-  if (startTs > 0 && endTs > startTs) {
-    return (endTs - startTs) / 3600000;
-  }
+  if (startTs > 0 && endTs > startTs) return (endTs - startTs) / 3600000;
   return 0;
 }
 
@@ -853,7 +1016,7 @@ function parseItem(d, id, defaultCol) {
     breakdown = d.items.map(it => `${it.service}: ${it.qty} ${it.unit} (${it.subtotal} DKK)`).join("; ");
   }
   return {
-    id: id,
+    id,
     col: d._col || defaultCol,
     name: d.name || d.navn || "Без имени",
     phone: d.phone || d.telefon || "",
@@ -861,7 +1024,7 @@ function parseItem(d, id, defaultCol) {
     address: d.address || d.adresse || "",
     service: normalizeService(d.service || d.type),
     amount: +d.amount || +d.price || 0,
-    breakdown: breakdown,
+    breakdown,
     status: ST.includes(d.status) ? d.status : "Новая заявка",
     source: SO.includes(d.source) ? d.source : (d.source || "Сайт"),
     next: d.next || "",
@@ -882,35 +1045,25 @@ function draw(){
   const q=$("#q").value.toLowerCase(),fs=$("#fs").value,today=new Date().toISOString().slice(0,10);
   const open=rows.filter(r=>!["Завершён","Отказ"].includes(r.status));
   updateStats();
-  
+
   const v=rows.filter(r=>(!fs||r.status==fs)&&(!q||[r.name,r.phone,r.email,r.address,r.service,r.breakdown,r.notes].join(" ").toLowerCase().includes(q)));
-  
+
   $("#list").innerHTML=v.length?v.map(r=>`<div class="c"><div class="r"><div><h3>${esc(r.name)}</h3><div class="m">${r.phone?`<a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>`:""}${r.email?` · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:""}</div>${r.address?`<div class="m">📍 ${esc(r.address)}</div>`:""}<div class="m">${esc(r.service)} · ${esc(r.source)}</div></div><div class="amt">${r.amount?fmt(r.amount)+" kr":""}</div></div>
   ${r.breakdown?`<div class="bk">📋 <b>Смета:</b> ${esc(r.breakdown)}</div>`:""}
   ${r.next?`<div class="m ${r.next<today&&open.includes(r)?"late":""}">📅 Связаться: ${esc(r.next)}${r.next<today&&open.includes(r)?" · просрочено":""}</div>`:""}${r.notes?`<p>${esc(r.notes)}</p>`:""}
   <div class="r" style="margin-top:12px"><select data-id="${esc(r.id)}" data-col="${esc(r.col)}" class="st-change">${ST.map(s=>`<option ${s==r.status?"selected":""}>${s}</option>`).join("")}</select><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="b g s btn-proj-client" data-id="${esc(r.id)}">🏗️ В объект</button> <button type="button" class="b g s btn-b2b-client" data-id="${esc(r.id)}">📄 B2B Договор</button> <button type="button" class="b o s btn-edit" data-id="${esc(r.id)}">Изменить</button> <button type="button" class="b o s btn-del" data-id="${esc(r.id)}" data-col="${esc(r.col)}">Удалить</button></div></div></div>`).join(""):`<div class="empty">${rows.length?"Ничего не найдено":"Пока нет клиентов. Нажмите «+ Клиент»."}</div>`;
 
-  document.querySelectorAll(".st-change").forEach(el=>{
-    el.onchange = e => setSt(e.target.dataset.id, e.target.dataset.col, e.target.value);
-  });
-  document.querySelectorAll(".btn-edit").forEach(el=>{
-    el.onclick = e => edit(e.target.dataset.id);
-  });
-  document.querySelectorAll(".btn-proj-client").forEach(el=>{
-    el.onclick = e => openProjModal(null, rows.find(r=>r.id===e.target.dataset.id));
-  });
-  document.querySelectorAll(".btn-b2b-client").forEach(el=>{
-    el.onclick = e => openB2BModal(rows.find(r=>r.id===e.target.dataset.id));
-  });
-  document.querySelectorAll(".btn-del").forEach(el=>{
-    el.onclick = e => del(e.target, e.target.dataset.id, e.target.dataset.col);
-  });
+  document.querySelectorAll(".st-change").forEach(el=>el.onchange = e => setSt(e.target.dataset.id, e.target.dataset.col, e.target.value));
+  document.querySelectorAll(".btn-edit").forEach(el=>el.onclick = e => edit(e.target.dataset.id));
+  document.querySelectorAll(".btn-proj-client").forEach(el=>el.onclick = e => openProjModal(null, rows.find(r=>r.id===e.target.dataset.id)));
+  document.querySelectorAll(".btn-b2b-client").forEach(el=>el.onclick = e => openB2BModal(rows.find(r=>r.id===e.target.dataset.id)));
+  document.querySelectorAll(".btn-del").forEach(el=>el.onclick = e => del(e.target, e.target.dataset.id, e.target.dataset.col));
 }
 
 function calcDayShiftHours(dayLogs) {
   const directItems = dayLogs.filter(x => Number(x.directHours || 0) > 0);
   const punchItems = dayLogs.filter(x => ["Приход", "Обед", "Уход"].includes(x.action));
-  let directHrs = directItems.reduce((sum, x) => sum + Number(x.directHours || 0), 0);
+  const directHrs = directItems.reduce((sum, x) => sum + Number(x.directHours || 0), 0);
 
   const sorted = [...punchItems].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
   let workStart = null, breakStart = null, breakMs = 0, totalMs = 0;
@@ -946,7 +1099,6 @@ function drawAdminShifts() {
 
   const m = shiftsMonthEl?.value || new Date().toISOString().slice(0, 7);
   const filtered = timeLogsList.filter(l => !m || (l.date || "").startsWith(m));
-
   sub.textContent = `Период: ${m} · Записей: ${filtered.length}`;
 
   const byEmpDate = {};
@@ -975,10 +1127,8 @@ function drawAdminShifts() {
     if (lastItems.length) {
       recentBox.style.display = "grid";
       recentBox.innerHTML = lastItems.map(l => {
-        const durLabel = l.directHours > 0
-          ? `${(Math.round(l.directHours * 10) / 10).toFixed(1)} ч`
-          : esc(l.action || "");
-        return `<div class="shift-recent-row"><span><b>${esc(l.employee)}</b> · ${esc(l.date)} ${esc(l.time || "")}${l.siteAddress ? ` · 📍 ${esc(l.siteAddress)}` : ""}</span><strong style="color:var(--gold)">${durLabel}</strong></div>`;
+        const durLabel = l.directHours > 0 ? `${(Math.round(l.directHours * 10) / 10).toFixed(1)} ч` : esc(l.action || "");
+        return `<div class="shift-recent-row"><span><b>${esc(l.employee)}</b> · ${esc(l.date)} ${esc(l.time || "")}${l.siteAddress ? ` · 📍 ${esc(l.siteAddress)}` : ""}</span><strong style="color:var(--gold-bright)">${durLabel}</strong></div>`;
       }).join("");
     } else {
       recentBox.style.display = "none";
@@ -987,12 +1137,10 @@ function drawAdminShifts() {
   }
 }
 
-// ================= ОБЪЕКТЫ И ЭКОНОМИКА =================
 function calcProjProgress(proj) {
   const stages = Array.isArray(proj.stages) ? proj.stages : [];
   if (!stages.length) return 0;
-  const done = stages.filter(s => s && s.done).length;
-  return Math.round((done / stages.length) * 100);
+  return Math.round((stages.filter(s => s && s.done).length / stages.length) * 100);
 }
 
 function getProjPaymentBadge(proj) {
@@ -1013,23 +1161,13 @@ async function toggleProjPayment(projId) {
   const incomeDocId = `proj_pay_${projId}`;
 
   try {
-    await updateDoc(doc(db, "projects", projId), {
-      paymentStatus: nextStatus,
-      paidAt: nextStatus === "paid" ? paidDate : "",
-      updated: Date.now()
-    });
-
+    await updateDoc(doc(db, "projects", projId), { paymentStatus: nextStatus, paidAt: nextStatus === "paid" ? paidDate : "", updated: Date.now() });
     if (nextStatus === "paid") {
       const grossBudget = Math.max(0, Number(proj.budget) || 0);
       const netAmount = Math.round((grossBudget / 1.25) * 100) / 100;
       await setDoc(doc(db, "incomes", incomeDocId), {
         title: `Объект: ${proj.address || "Без адреса"} (${proj.client || "Клиент"})`,
-        amount: netAmount,
-        grossSourceAmount: grossBudget,
-        date: paidDate,
-        source: "project_payment",
-        projectId: projId,
-        created: Date.now()
+        amount: netAmount, grossSourceAmount: grossBudget, date: paidDate, source: "project_payment", projectId: projId, created: Date.now()
       }, { merge: true });
     } else {
       await deleteDoc(doc(db, "incomes", incomeDocId));
@@ -1128,8 +1266,7 @@ function openProjModal(proj = null, fromClient = null) {
 
 $("#p-template").onchange = e => {
   const tpl = STAGE_TEMPLATES[e.target.value];
-  if (!tpl) return;
-  $("#p-stages").value = tpl.join("\n");
+  if (tpl) $("#p-stages").value = tpl.join("\n");
 };
 
 $("#new-proj").onclick = () => openProjModal(null, null);
@@ -1143,11 +1280,7 @@ $("#fm-proj").onsubmit = async e => {
 
   const stages = rawLines.map((title, idx) => {
     const match = prevStages.find((s, i) => (s.title === title && i === idx) || s.title === title);
-    return {
-      id: match?.id || ("st_" + idx + "_" + Date.now().toString(36)),
-      title,
-      done: Boolean(match?.done)
-    };
+    return { id: match?.id || ("st_" + idx + "_" + Date.now().toString(36)), title, done: Boolean(match?.done) };
   });
 
   const payload = {
@@ -1230,52 +1363,40 @@ function openHandoverProtocolPDF(proj) {
   const stages = Array.isArray(proj.stages) ? proj.stages : [];
   const pct = calcProjProgress(proj);
   const today = new Date().toISOString().slice(0, 10);
-
   const stageRows = stages.length
-    ? stages.map((s, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td>${esc(s.title)}</td>
-          <td style="text-align:center">${s.done ? "✅ Afleveret / Godkendt" : "⏳ Udestående"}</td>
-        </tr>
-      `).join("")
+    ? stages.map((s, idx) => `<tr><td>${idx + 1}</td><td>${esc(s.title)}</td><td style="text-align:center">${s.done ? "✅ Afleveret / Godkendt" : "⏳ Udestående"}</td></tr>`).join("")
     : `<tr><td colspan="3">Renoveringsarbejde iht. aftale</td></tr>`;
 
   const html = `<!DOCTYPE html><html lang="da" translate="no"><head><meta charset="utf-8">
 <title>Afleveringsprotokol - ${esc(proj.address)}</title>
 <style>
   body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:30px 42px;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:12px;margin-bottom:16px}
-  .brand{font-size:20px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0E241F;padding-bottom:12px;margin-bottom:16px}
+  .brand{font-size:20px;font-weight:700;letter-spacing:2px;color:#0E241F}
   .meta{text-align:right;font-family:Arial,sans-serif;font-size:11.5px;color:#444}
-  h1{font-size:18px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 12px;color:#12302a}
+  h1{font-size:18px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 12px;color:#0E241F}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;font-family:Arial,sans-serif;font-size:12.5px}
   .box{border:1px solid #ccc;padding:10px 13px;border-radius:6px;background:#faf9f6}
   table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-family:Arial,sans-serif;font-size:12.5px}
-  th{background:#12302a;color:#f4ecd9;text-align:left;padding:7px 10px}
+  th{background:#0E241F;color:#F4EFE6;text-align:left;padding:7px 10px}
   td{padding:7px 10px;border:1px solid #ccc}
   .notes-area{border:1px solid #ccc;border-radius:6px;padding:10px 12px;min-height:70px;background:#faf9f6;font-family:Arial,sans-serif;font-size:12.5px}
   .signs{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:28px;page-break-inside:avoid}
   .sline{border-top:1px solid #222;margin-top:42px;padding-top:5px;font-family:Arial,sans-serif;font-size:11.5px}
-  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-30px -42px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
-  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
+  .print-bar{background:#0E241F;color:#fff;padding:10px 18px;margin:-30px -42px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
+  .print-bar button{background:#C89E54;color:#0A1512;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
   @media print{.print-bar{display:none}body{padding:14px 20px}}
 </style></head><body>
 <div class="print-bar">
-  <span>📋 Afleveringsprotokol (Акт сдачи-приёмки работ — можно отредактировать замечания перед печатью)</span>
+  <span>📋 Afleveringsprotokol (Акт сдачи-приёмки работ)</span>
   <button onclick="window.print()">🖨️ Udskriv / Gem PDF</button>
 </div>
 <div class="hdr">
   <div>
     <div class="brand">LUXE RENOVATION</div>
-    <div style="font-family:Arial,sans-serif;font-size:11px;color:#444">
-      Lyngbyvej 83A, 2100 København Ø · CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70
-    </div>
+    <div style="font-family:Arial,sans-serif;font-size:11px;color:#444">Lyngbyvej 83A, 2100 København Ø · CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70</div>
   </div>
-  <div class="meta">
-    <strong>Dato:</strong> ${esc(today)}<br>
-    <strong>Status:</strong> ${esc(proj.status)} (${pct}%)
-  </div>
+  <div class="meta"><strong>Dato:</strong> ${esc(today)}<br><strong>Status:</strong> ${esc(proj.status)} (${pct}%)</div>
 </div>
 <h1>Afleveringsprotokol / Handover Protocol</h1>
 <div class="grid2">
@@ -1286,7 +1407,7 @@ function openHandoverProtocolPDF(proj) {
   <thead><tr><th style="width:45px">#</th><th>Arbejdstrin / Stage</th><th style="width:180px;text-align:center">Status</th></tr></thead>
   <tbody>${stageRows}</tbody>
 </table>
-<div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:4px">Eventuelle mangler / Bemærkninger (Remarks — klik for at redigere):</div>
+<div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:4px">Eventuelle mangler / Bemærkninger:</div>
 <div class="notes-area" contenteditable="true">${esc(proj.notes || "Ingen væsentlige mangler konstateret ved aflevering.")}</div>
 <div class="signs">
   <div><strong>For Kunde / Client:</strong><br>${esc(proj.client)}<div class="sline">Dato og underskrift</div></div>
@@ -1304,26 +1425,26 @@ function openClientStatusView(proj) {
   const pct = calcProjProgress(proj);
   const itemsHtml = stages.length
     ? stages.map(s => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid #e7e0d3;border-radius:10px;background:#fff;margin-bottom:8px">
-          <span style="${s.done ? "text-decoration:line-through;color:#757468" : "font-weight:500"}">${esc(s.title)}</span>
-          <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:${s.done ? "#e8f5e9;color:#1b5e20" : "#fff8e1;color:#8d6e00"}">${s.done ? "✅ Udført" : "⏳ I gang"}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid rgba(212,176,106,.22);border-radius:11px;background:#152B24;margin-bottom:8px">
+          <span style="${s.done ? "text-decoration:line-through;color:#9BA8A2" : "font-weight:500"}">${esc(s.title)}</span>
+          <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(200,158,84,.14);color:#E0BE7B">${s.done ? "✅ Udført" : "⏳ I gang"}</span>
         </div>
       `).join("")
-    : `<p style="color:#757468">Etaper opdateres løbende.</p>`;
+    : `<p style="color:#9BA8A2">Etaper opdateres løbende.</p>`;
 
   const html = `<!DOCTYPE html><html lang="da" translate="no"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projektstatus — ${esc(proj.address)}</title>
 <style>
-  body{margin:0;background:#f8f5ef;color:#1c2622;font:400 15px/1.5 system-ui,-apple-system,sans-serif;padding:20px}
-  .box{max-width:720px;margin:auto;background:#fff;border:1px solid #e7e0d3;border-radius:18px;padding:24px}
-  h1{margin:0 0 6px;font:600 24px Georgia,serif;color:#12302a}
-  .sub{color:#757468;font-size:13px;margin-bottom:16px}
-  .bar{background:#eee7da;height:12px;border-radius:99px;overflow:hidden;margin:10px 0 18px}
-  .fill{height:100%;background:#a8844a;width:${pct}%}
+  body{margin:0;background:#0B1915;color:#F4EFE6;font:400 15px/1.5 system-ui,-apple-system,sans-serif;padding:22px}
+  .box{max-width:720px;margin:auto;background:#11241E;border:1px solid rgba(212,176,106,.3);border-radius:20px;padding:24px}
+  h1{margin:0 0 6px;font:600 24px Georgia,serif}
+  .sub{color:#9BA8A2;font-size:13px;margin-bottom:16px}
+  .bar{background:#0B1915;height:12px;border-radius:999px;overflow:hidden;margin:10px 0 18px;border:1px solid rgba(212,176,106,.2)}
+  .fill{height:100%;background:linear-gradient(90deg,#C89E54,#E0BE7B);width:${pct}%}
 </style></head><body>
 <div class="box">
-  <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#a8844a">Luxe Renovation · CVR 46769074</div>
+  <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C89E54">Luxe Renovation · CVR 46769074</div>
   <h1>${esc(proj.address)}</h1>
   <div class="sub">Kunde: <b>${esc(proj.client)}</b> · Status: <b>${esc(proj.status)}</b>${proj.deadline ? ` · Forventet aflevering: <b>${esc(proj.deadline)}</b>` : ""}</div>
   <div style="display:flex;justify-content:space-between;font-size:13px"><span>Fremdrift / Progress</span><b>${pct}%</b></div>
@@ -1371,26 +1492,13 @@ function drawProjects() {
             <div class="m">Прогресс: <b>${pct}%</b> (${doneCount}/${stages.length})</div>
           </div>
         </div>
-
         <div class="prog-wrap"><div class="prog-fill" style="width:${pct}%"></div></div>
-
         <div class="cost-grid">
-          <div class="cost-box">
-            <span>Смены по объекту</span>
-            <b>${econ.hours.toFixed(1)} ч · ${fmt(econ.laborCost)} kr</b>
-          </div>
-          <div class="cost-box">
-            <span>Расходы / чеки / HR</span>
-            <b>${fmt(econ.expensesCost)} kr</b>
-          </div>
-          <div class="cost-box">
-            <span>Оценка маржи</span>
-            <b class="${marginCls}">${fmt(econ.margin)} kr</b>
-          </div>
+          <div class="cost-box"><span>Смены по объекту</span><b>${econ.hours.toFixed(1)} ч · ${fmt(econ.laborCost)} kr</b></div>
+          <div class="cost-box"><span>Расходы / чеки / HR</span><b>${fmt(econ.expensesCost)} kr</b></div>
+          <div class="cost-box"><span>Оценка маржи</span><b class="${marginCls}">${fmt(econ.margin)} kr</b></div>
         </div>
-
         ${p.notes ? `<p>${esc(p.notes)}</p>` : ""}
-
         <div class="stage-list">
           ${stages.length ? stages.map(s => `
             <div class="stage-row">
@@ -1402,12 +1510,10 @@ function drawProjects() {
             </div>
           `).join("") : `<div class="sub">Этапы ещё не добавлены.</div>`}
         </div>
-
         <div class="stage-add">
           <input type="text" class="inp-new-stage" data-pid="${esc(p.id)}" placeholder="Новый этап работ (напр. Укладка плитки)...">
           <button type="button" class="b g s btn-add-stage" data-pid="${esc(p.id)}">+ Этап</button>
         </div>
-
         <div class="r" style="margin-top:12px">
           <select class="p-st-change" data-id="${esc(p.id)}">
             ${["Планирование","В работе","Сдача объекта","Завершён"].map(st => `<option ${st === p.status ? "selected" : ""}>${st}</option>`).join("")}
@@ -1425,65 +1531,34 @@ function drawProjects() {
     `;
   }).join("") : `<div class="empty">${projectsList.length ? "Ничего не найдено" : "Объектов пока нет. Нажмите «🏗️ + Объект»."}</div>`;
 
-  document.querySelectorAll(".btn-proj-pay").forEach(el => {
-    el.onclick = () => toggleProjPayment(el.dataset.id);
-  });
-  document.querySelectorAll(".btn-proj-apv").forEach(el => {
-    el.onclick = () => {
-      const pr = projectsList.find(p => p.id === el.dataset.id);
-      openApvModal(pr || null);
-    };
-  });
-  document.querySelectorAll(".chk-stage").forEach(el => {
-    el.onchange = () => toggleStageDone(el.dataset.pid, el.dataset.sid);
-  });
-  document.querySelectorAll(".btn-del-stage").forEach(el => {
-    el.onclick = () => deleteStageFromProj(el.dataset.pid, el.dataset.sid);
-  });
+  document.querySelectorAll(".btn-proj-pay").forEach(el => el.onclick = () => toggleProjPayment(el.dataset.id));
+  document.querySelectorAll(".btn-proj-apv").forEach(el => el.onclick = () => openApvModal(projectsList.find(p => p.id === el.dataset.id) || null));
+  document.querySelectorAll(".chk-stage").forEach(el => el.onchange = () => toggleStageDone(el.dataset.pid, el.dataset.sid));
+  document.querySelectorAll(".btn-del-stage").forEach(el => el.onclick = () => deleteStageFromProj(el.dataset.pid, el.dataset.sid));
   document.querySelectorAll(".btn-add-stage").forEach(el => {
     el.onclick = () => {
       const inp = document.querySelector(`.inp-new-stage[data-pid="${CSS.escape(el.dataset.pid)}"]`);
-      if (inp && inp.value.trim()) {
-        addStageToProj(el.dataset.pid, inp.value);
-        inp.value = "";
-      }
+      if (inp && inp.value.trim()) { addStageToProj(el.dataset.pid, inp.value); inp.value = ""; }
     };
   });
   document.querySelectorAll(".inp-new-stage").forEach(inp => {
     inp.onkeydown = e => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (inp.value.trim()) {
-          addStageToProj(inp.dataset.pid, inp.value);
-          inp.value = "";
-        }
-      }
+      if (e.key === "Enter") { e.preventDefault(); if (inp.value.trim()) { addStageToProj(inp.dataset.pid, inp.value); inp.value = ""; } }
     };
   });
-  document.querySelectorAll(".p-st-change").forEach(el => {
-    el.onchange = () => changeProjStatus(el.dataset.id, el.value);
-  });
+  document.querySelectorAll(".p-st-change").forEach(el => el.onchange = () => changeProjStatus(el.dataset.id, el.value));
   document.querySelectorAll(".btn-proj-act").forEach(el => {
-    el.onclick = () => {
-      const pr = projectsList.find(p => p.id === el.dataset.id);
-      if (pr) openHandoverProtocolPDF(pr);
-    };
+    el.onclick = () => { const pr = projectsList.find(p => p.id === el.dataset.id); if (pr) openHandoverProtocolPDF(pr); };
   });
   document.querySelectorAll(".btn-proj-status").forEach(el => {
-    el.onclick = () => {
-      const pr = projectsList.find(p => p.id === el.dataset.id);
-      if (pr) openClientStatusView(pr);
-    };
+    el.onclick = () => { const pr = projectsList.find(p => p.id === el.dataset.id); if (pr) openClientStatusView(pr); };
   });
-  document.querySelectorAll(".btn-proj-edit").forEach(el => {
-    el.onclick = () => openProjModal(projectsList.find(p => p.id === el.dataset.id), null);
-  });
+  document.querySelectorAll(".btn-proj-edit").forEach(el => el.onclick = () => openProjModal(projectsList.find(p => p.id === el.dataset.id), null));
   document.querySelectorAll(".btn-proj-del").forEach(el => {
     el.onclick = async e => {
       const b = e.target;
       if (!b.dataset.s) {
-        b.dataset.s = "1";
-        b.textContent = "Точно?";
+        b.dataset.s = "1"; b.textContent = "Точно?";
         setTimeout(() => { if (b.isConnected) { b.dataset.s = ""; b.textContent = "Удалить"; } }, 3000);
         return;
       }
@@ -1501,10 +1576,7 @@ async function setSt(id, colName, s){
 }
 
 function del(b, id, colName){
-  if(b.dataset.s){
-    deleteDoc(doc(db, colName || "clients", id)).catch(e=>alert(e.message));
-    return;
-  }
+  if(b.dataset.s){ deleteDoc(doc(db, colName || "clients", id)).catch(e=>alert(e.message)); return; }
   b.dataset.s=1;b.textContent="Точно?";
   setTimeout(()=>{if(b.isConnected){b.dataset.s="";b.textContent="Удалить"}},3000);
 }
@@ -1518,7 +1590,6 @@ function open_(r){
 }
 
 function edit(id){ open_(rows.find(r=>r.id==id)) }
-
 $("#add").onclick=()=>open_();
 $("#cx").onclick=()=>$("#ov").classList.remove("on");
 
@@ -1526,33 +1597,18 @@ $("#fm").onsubmit=async e=>{
   e.preventDefault();
   const targetCol = editId ? (rows.find(r=>r.id==editId)?.col || "clients") : "clients";
   const d={
-    name:$("#fn").value.trim(),
-    phone:$("#fp").value.trim(),
-    email:$("#fe").value.trim(),
-    address:$("#fa").value.trim(),
-    service:$("#fv").value,
-    amount:+$("#fc").value||0,
-    status:$("#ft").value,
-    source:$("#fo").value,
-    next:$("#fd").value,
-    breakdown:$("#fb").value.trim(),
-    notes:$("#fx").value.trim()
+    name:$("#fn").value.trim(), phone:$("#fp").value.trim(), email:$("#fe").value.trim(),
+    address:$("#fa").value.trim(), service:$("#fv").value, amount:+$("#fc").value||0,
+    status:$("#ft").value, source:$("#fo").value, next:$("#fd").value,
+    breakdown:$("#fb").value.trim(), notes:$("#fx").value.trim()
   };
   try{
-    if(editId){
-      await updateDoc(doc(db, targetCol, editId), d);
-    } else {
-      d.created=Date.now();
-      const newId = "c"+d.created.toString(36)+Math.random().toString(36).slice(2,6);
-      await setDoc(doc(db, "clients", newId), d);
-    }
+    if(editId){ await updateDoc(doc(db, targetCol, editId), d); }
+    else { d.created=Date.now(); const newId = "c"+d.created.toString(36)+Math.random().toString(36).slice(2,6); await setDoc(doc(db, "clients", newId), d); }
     $("#ov").classList.remove("on");
-  } catch(err){
-    alert("Не удалось сохранить: "+(err.message||err.code));
-  }
+  } catch(err){ alert("Не удалось сохранить: "+(err.message||err.code)); }
 };
 
-// ================= B2B ДОГОВОРЫ =================
 function nextContractNumber() {
   const yr = new Date().getFullYear();
   const count = contractsList.filter(c => String(c.contractNumber || "").includes(`LR-${yr}`)).length + 1;
@@ -1565,11 +1621,7 @@ function updateB2BPreview() {
   const moms = mode === "standard" ? Math.round(net * 0.25 * 100) / 100 : 0;
   const gross = Math.round((net + moms) * 100) / 100;
   const momsLabel = mode === "standard" ? `${fmt(moms)} DKK (+25%)` : `0 DKK (Omvendt betalingspligt)`;
-  $("#b-sum-preview").innerHTML = `
-    <span>Без moms: <b>${fmt(net)} DKK</b></span>
-    <span>Moms: <b>${momsLabel}</b></span>
-    <span>Итого к оплате: <b>${fmt(gross)} DKK</b></span>
-  `;
+  $("#b-sum-preview").innerHTML = `<span>Без moms: <b>${fmt(net)} DKK</b></span><span>Moms: <b>${momsLabel}</b></span><span>Итого к оплате: <b>${fmt(gross)} DKK</b></span>`;
 }
 
 function openB2BModal(client = null) {
@@ -1577,9 +1629,7 @@ function openB2BModal(client = null) {
   const num = nextContractNumber();
   $("#b2b-num-badge").textContent = `№ ${num}`;
   $("#b2b-num-badge").dataset.num = num;
-  const savedBank = localStorage.getItem("luxe_b2b_bank") || "";
-  $("#b-bank").value = savedBank;
-
+  $("#b-bank").value = localStorage.getItem("luxe_b2b_bank") || "";
   const today = new Date().toISOString().slice(0, 10);
   const in14 = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
   $("#b-start").value = today;
@@ -1592,9 +1642,7 @@ function openB2BModal(client = null) {
     $("#b-site").value = client.address || "";
     $("#b-contact").value = [client.phone, client.email].filter(Boolean).join(" · ");
     $("#b-scope").value = client.breakdown ? `${client.service}: ${client.breakdown}` : (client.notes || client.service || "");
-    if (client.amount > 0) {
-      $("#b-net").value = Math.round(client.amount / 1.25);
-    }
+    if (client.amount > 0) $("#b-net").value = Math.round(client.amount / 1.25);
   }
   updateB2BPreview();
   $("#ov-b2b").classList.add("on");
@@ -1607,49 +1655,29 @@ $("#b-moms-mode").onchange = updateB2BPreview;
 
 $("#btn-cvr-lookup").onclick = async () => {
   const cvr = $("#b-cvr").value.replace(/\D/g, "");
-  if (cvr.length !== 8) {
-    alert("Введите ровно 8 цифр датского CVR-номера.");
-    return;
-  }
+  if (cvr.length !== 8) { alert("Введите ровно 8 цифр датского CVR-номера."); return; }
   const btn = $("#btn-cvr-lookup");
-  btn.disabled = true;
-  btn.textContent = "Поиск...";
-
+  btn.disabled = true; btn.textContent = "Поиск...";
   const targetUrl = `https://cvrapi.dk/api?search=${cvr}&country=dk`;
-  const endpoints = [
-    targetUrl,
-    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-    `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
-  ];
-
+  const endpoints = [targetUrl, `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`];
   let data = null;
   for (const url of endpoints) {
     try {
       const res = await fetch(url);
       if (!res.ok) continue;
       const json = await res.json();
-      if (json && !json.error && json.name) {
-        data = json;
-        break;
-      }
+      if (json && !json.error && json.name) { data = json; break; }
     } catch (e) {}
   }
-
   if (data) {
     $("#b-company").value = data.name;
     const addr = [data.address, [data.zipcode, data.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
     if (addr) $("#b-caddr").value = addr;
-    if (!$("#b-contact").value && (data.phone || data.email)) {
-      $("#b-contact").value = [data.phone, data.email].filter(Boolean).join(" · ");
-    }
-  } else {
-    if (confirm(`Автопоиск CVR ${cvr} заблокирован браузером.\n\nНажмите ОК, чтобы открыть официальную карточку фирмы на Virk.dk и скопировать данные, или Отмена — чтобы ввести вручную.`)) {
-      window.open(`https://datacvr.virk.dk/soegeresultater?fritekst=${cvr}`, "_blank");
-    }
+    if (!$("#b-contact").value && (data.phone || data.email)) $("#b-contact").value = [data.phone, data.email].filter(Boolean).join(" · ");
+  } else if (confirm(`Автопоиск CVR ${cvr} заблокирован браузером.\n\nОткрыть Virk.dk?`)) {
+    window.open(`https://datacvr.virk.dk/soegeresultater?fritekst=${cvr}`, "_blank");
   }
-
-  btn.disabled = false;
-  btn.textContent = "Найти по CVR";
+  btn.disabled = false; btn.textContent = "Найти по CVR";
 };
 
 function buildContractPayload() {
@@ -1672,17 +1700,11 @@ function buildContractPayload() {
     startDate: $("#b-start").value,
     endDate: $("#b-end").value,
     pricingType: $("#b-pricing-type").value,
-    netAmount: net,
-    momsMode: momsMode,
-    momsAmount: momsAmount,
-    grossAmount: grossAmount,
+    netAmount: net, momsMode, momsAmount, grossAmount,
     paymentTermsDays: Number($("#b-pay-terms").value) || 14,
     paymentPlan: $("#b-pay-plan").value,
-    bankDetails: bank,
-    status: "Создан",
-    invoiceNumber: "",
-    created: Date.now(),
-    date: new Date().toISOString().slice(0, 10)
+    bankDetails: bank, status: "Создан", invoiceNumber: "",
+    created: Date.now(), date: new Date().toISOString().slice(0, 10)
   };
 }
 
@@ -1696,7 +1718,6 @@ function openContractPrintWindow(c) {
   const isDa = c.lang !== "en";
   const dueDate = addDaysIso(c.date, c.paymentTermsDays);
   const invDefaultNum = String(c.contractNumber || "").replace(/^LR-/, "INV-");
-
   const payPlanText = {
     aflevering: isDa ? "100% faktureres ved godkendt aflevering af arbejdet." : "100% invoiced upon approved handover of the work.",
     aconto50: isDa ? "50% aconto ved opstart og 50% ved godkendt aflevering." : "50% advance upon start and 50% upon approved handover.",
@@ -1706,38 +1727,36 @@ function openContractPrintWindow(c) {
   const momsClause = c.momsMode === "omvendt"
     ? (isDa
         ? `<strong>Omvendt betalingspligt (0% moms):</strong> Kontraktsummen er ekskl. moms. Da der er tale om byggeydelser mellem to momsregistrerede virksomheder i Danmark, finder reglerne om omvendt betalingspligt anvendelse jf. <em>Momsloven § 46, stk. 1, nr. 3</em>. Hovedentreprenøren (Køber, CVR ${esc(c.clientCvr)}) afregner selv salgsmomsen over for Skattestyrelsen.`
-        : `<strong>Reverse Charge (0% VAT):</strong> The contract sum is excl. VAT. As this concerns construction services between two VAT-registered businesses in Denmark, reverse charge applies pursuant to the <em>Danish VAT Act (Momsloven) § 46(1)(3)</em>. The Main Contractor (Buyer, CVR ${esc(c.clientCvr)}) accounts for VAT directly to SKAT.`)
+        : `<strong>Reverse Charge (0% VAT):</strong> The contract sum is excl. VAT. Reverse charge applies pursuant to the <em>Danish VAT Act (Momsloven) § 46(1)(3)</em>. The Main Contractor (Buyer, CVR ${esc(c.clientCvr)}) accounts for VAT directly to SKAT.`)
     : (isDa
         ? `<strong>Standard moms (+25%):</strong> Til kontraktsummen tillægges 25% dansk moms (${fmt(c.momsAmount)} DKK), svarende til en samlet bruttosum på <strong>${fmt(c.grossAmount)} DKK inkl. moms</strong>.`
-        : `<strong>Standard VAT (+25%):</strong> 25% Danish VAT (${fmt(c.momsAmount)} DKK) is added to the contract sum, resulting in a total gross sum of <strong>${fmt(c.grossAmount)} DKK incl. VAT</strong>.`);
+        : `<strong>Standard VAT (+25%):</strong> 25% Danish VAT (${fmt(c.momsAmount)} DKK) is added, resulting in <strong>${fmt(c.grossAmount)} DKK incl. VAT</strong>.`);
 
   const html = `<!DOCTYPE html><html lang="${isDa ? "da" : "en"}" translate="no"><head><meta charset="utf-8">
 <title>${isDa ? "Underentreprisekontrakt" : "Subcontract Agreement"} ${esc(c.contractNumber)}</title>
 <style>
   body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:34px 44px;font-size:13.5px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:14px;margin-bottom:18px}
-  .brand-wrap{display:flex;align-items:center;gap:14px}
-  .brand{font-size:21px;font-weight:700;letter-spacing:2px;color:#12302a}
-  .brand-sub{font-family:Arial,sans-serif;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#a8844a;font-weight:700;margin-top:1px}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0E241F;padding-bottom:14px;margin-bottom:18px}
+  .brand{font-size:21px;font-weight:700;letter-spacing:2px;color:#0E241F}
   .meta{text-align:right;font-family:Arial,sans-serif;font-size:12px;color:#444}
-  h1{font-size:20px;text-transform:uppercase;letter-spacing:1px;margin:0 0 14px;color:#12302a}
+  h1{font-size:20px;text-transform:uppercase;letter-spacing:1px;margin:0 0 14px;color:#0E241F}
   .parties{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
   .pbox{border:1px solid #ccc;padding:12px 14px;border-radius:6px;background:#faf9f6}
-  .pbox h3{margin:0 0 6px;font-size:12px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a;letter-spacing:.5px}
-  h2{font-size:14px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a;border-bottom:1px solid #ddd;padding-bottom:3px;margin:16px 0 7px}
-  .scope{background:#f7f7f7;border-left:3px solid #12302a;padding:10px 14px;white-space:pre-wrap;font-family:Arial,sans-serif;font-size:13px}
+  .pbox h3{margin:0 0 6px;font-size:12px;font-family:Arial,sans-serif;text-transform:uppercase;color:#0E241F}
+  h2{font-size:14px;font-family:Arial,sans-serif;text-transform:uppercase;color:#0E241F;border-bottom:1px solid #ddd;padding-bottom:3px;margin:16px 0 7px}
+  .scope{background:#f7f7f7;border-left:3px solid #0E241F;padding:10px 14px;white-space:pre-wrap;font-family:Arial,sans-serif;font-size:13px}
   table.fin{width:100%;border-collapse:collapse;margin:10px 0;font-family:Arial,sans-serif;font-size:13px}
-  table.fin th{background:#12302a;color:#f4ecd9;text-align:left;padding:7px 10px;font-size:12px}
+  table.fin th{background:#0E241F;color:#F4EFE6;text-align:left;padding:7px 10px;font-size:12px}
   table.fin td{padding:7px 10px;border:1px solid #ccc}
   table.fin tr.tot td{font-weight:700;background:#f0ede4}
   .signs{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px;page-break-inside:avoid}
   .sline{border-top:1px solid #222;margin-top:46px;padding-top:6px;font-family:Arial,sans-serif;font-size:12px}
-  .pay-box{background:#faf9f6;border:1px solid #d7cfc0;border-left:4px solid #a8844a;padding:12px 14px;border-radius:6px;font-family:Arial,sans-serif;font-size:13px;margin-top:14px}
-  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-34px -44px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px}
+  .pay-box{background:#faf9f6;border:1px solid #d7cfc0;border-left:4px solid #C89E54;padding:12px 14px;border-radius:6px;font-family:Arial,sans-serif;font-size:13px;margin-top:14px}
+  .print-bar{background:#0E241F;color:#fff;padding:10px 18px;margin:-34px -44px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px}
   .print-bar .btns{display:flex;gap:8px;flex-wrap:wrap}
-  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:700}
-  .print-bar button.sec{background:#1f4a41;border:1px solid #a8844a;color:#f4ecd9}
-  .print-bar button.sec.active{background:#f4ecd9;color:#12302a}
+  .print-bar button{background:#C89E54;color:#0A1512;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:700}
+  .print-bar button.sec{background:#1B4338;border:1px solid #C89E54;color:#F4EFE6}
+  .print-bar button.sec.active{background:#F4EFE6;color:#0E241F}
   @media print{.print-bar{display:none}body{padding:16px 24px}}
 </style></head><body>
 <div class="print-bar">
@@ -1748,23 +1767,11 @@ function openContractPrintWindow(c) {
     <button type="button" onclick="window.print()">🖨️ ${isDa ? "Udskriv / Gem PDF" : "Print / Save PDF"}</button>
   </div>
 </div>
-
 <div class="hdr">
-  <div class="brand-wrap">
-    <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Luxe Renovation Logo">
-      <rect x="2" y="2" width="60" height="60" rx="12" fill="#12302a" stroke="#a8844a" stroke-width="2.5"/>
-      <rect x="7" y="7" width="50" height="50" rx="8" stroke="#a8844a" stroke-opacity="0.45" stroke-width="1"/>
-      <path d="M18 19V45H31" stroke="#f4ecd9" stroke-width="3.2" stroke-linecap="square"/>
-      <path d="M33 45V19H42.5C46.5 19 49 21.3 49 24.8C49 28.2 46.6 30.3 42.8 30.6L49.5 45" stroke="#a8844a" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
-      <line x1="33" y1="30.6" x2="43" y2="30.6" stroke="#a8844a" stroke-width="3.2"/>
-    </svg>
-    <div>
-      <div class="brand">LUXE RENOVATION</div>
-      <div class="brand-sub">B2B Entreprise & Renovering · København</div>
-      <div style="font-family:Arial,sans-serif;font-size:11.5px;color:#444;margin-top:4px">
-        Lyngbyvej 83A, 2100 København Ø · Danmark<br>
-        CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70 · luxerenovationrealestate@gmail.com
-      </div>
+  <div>
+    <div class="brand">LUXE RENOVATION</div>
+    <div style="font-family:Arial,sans-serif;font-size:11.5px;color:#444;margin-top:4px">
+      Lyngbyvej 83A, 2100 København Ø · CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70 · luxerenovationrealestate@gmail.com
     </div>
   </div>
   <div class="meta" id="meta-contract">
@@ -1779,139 +1786,46 @@ function openContractPrintWindow(c) {
     <strong>${isDa ? "Ref. kontrakt:" : "Contract Ref.:"}</strong> ${esc(c.contractNumber)}
   </div>
 </div>
-
 <div id="view-contract">
   <h1>${isDa ? "Underentreprisekontrakt (B2B)" : "Subcontract Agreement (B2B)"}</h1>
-
   <div class="parties">
-    <div class="pbox">
-      <h3>${isDa ? "1. Hovedentreprenør / Ordregiver (Køber)" : "1. Main Contractor / Client (Buyer)"}</h3>
-      <strong>${esc(c.clientCompany)}</strong><br>
-      CVR-nr.: <strong>${esc(c.clientCvr)}</strong><br>
-      ${esc(c.clientAddress)}<br>
-      ${isDa ? "Kontakt:" : "Contact:"} ${esc(c.clientContact)}
-    </div>
-    <div class="pbox">
-      <h3>${isDa ? "2. Underentreprenør (Leverandør)" : "2. Subcontractor (Supplier)"}</h3>
-      <strong>Luxe Renovation</strong><br>
-      CVR-nr.: <strong>46769074</strong><br>
-      Lyngbyvej 83A, 2100 København Ø<br>
-      ${isDa ? "Kontakt:" : "Contact:"} Stanislav Kupriienko · +45 31 80 97 70
-    </div>
+    <div class="pbox"><h3>${isDa ? "1. Hovedentreprenør (Køber)" : "1. Main Contractor (Buyer)"}</h3><strong>${esc(c.clientCompany)}</strong><br>CVR-nr.: <strong>${esc(c.clientCvr)}</strong><br>${esc(c.clientAddress)}<br>${isDa ? "Kontakt:" : "Contact:"} ${esc(c.clientContact)}</div>
+    <div class="pbox"><h3>${isDa ? "2. Underentreprenør (Leverandør)" : "2. Subcontractor (Supplier)"}</h3><strong>Luxe Renovation</strong><br>CVR-nr.: <strong>46769074</strong><br>Lyngbyvej 83A, 2100 København Ø<br>${isDa ? "Kontakt:" : "Contact:"} Stanislav Kupriienko · +45 31 80 97 70</div>
   </div>
-
   <h2>${isDa ? "§ 1. Arbejdssted og Entreprisens Omfang" : "§ 1. Work Site and Scope of Works"}</h2>
   <p><strong>${isDa ? "Byggepladsens adresse:" : "Site address:"}</strong> ${esc(c.siteAddress)}</p>
   <div class="scope">${esc(c.scope)}</div>
-
   <h2>${isDa ? "§ 2. Tidsplan og Udførelse" : "§ 2. Schedule and Execution"}</h2>
-  <p>${isDa
-    ? `Arbejdet påbegyndes den <strong>${esc(c.startDate)}</strong> og afleveres færdiggjort senest den <strong>${esc(c.endDate)}</strong>. Underentreprenøren udfører arbejdet fagmæssigt korrekt i overensstemmelse med gældende dansk byggeskik og AB Forenklet.`
-    : `Work commences on <strong>${esc(c.startDate)}</strong> and shall be completed for handover no later than <strong>${esc(c.endDate)}</strong>. The Subcontractor shall execute the work in a professional manner in accordance with Danish building standards and AB Forenklet.`}</p>
-
+  <p>${isDa ? `Arbejdet påbegyndes den <strong>${esc(c.startDate)}</strong> og afleveres færdiggjort senest den <strong>${esc(c.endDate)}</strong> iht. AB Forenklet.` : `Work commences on <strong>${esc(c.startDate)}</strong> and completes no later than <strong>${esc(c.endDate)}</strong> per AB Forenklet.`}</p>
   <h2>${isDa ? "§ 3. Entreprisesum, Moms (SKAT) og Betalingsbetingelser" : "§ 3. Contract Sum, VAT (SKAT) and Payment Terms"}</h2>
   <table class="fin">
-    <tr><td>${isDa ? "Entreprisesum ekskl. moms" : "Contract sum excl. VAT"} (${c.pricingType === "fixed" ? (isDa ? "Fast pris" : "Fixed price") : (isDa ? "Regningsarbejde" : "Time & materials")})</td><td style="text-align:right"><strong>${fmt(c.netAmount)} DKK</strong></td></tr>
-    <tr><td>${c.momsMode === "omvendt" ? (isDa ? "Moms (Omvendt betalingspligt jf. Momsloven § 46)" : "VAT (Reverse charge pursuant to Danish VAT Act § 46)") : (isDa ? "Dansk moms (+25%)" : "Danish VAT (+25%)")}</td><td style="text-align:right">${fmt(c.momsAmount)} DKK</td></tr>
+    <tr><td>${isDa ? "Entreprisesum ekskl. moms" : "Contract sum excl. VAT"}</td><td style="text-align:right"><strong>${fmt(c.netAmount)} DKK</strong></td></tr>
+    <tr><td>${c.momsMode === "omvendt" ? (isDa ? "Moms (Omvendt betalingspligt jf. Momsloven § 46)" : "VAT (Reverse charge per Momsloven § 46)") : (isDa ? "Dansk moms (+25%)" : "Danish VAT (+25%)")}</td><td style="text-align:right">${fmt(c.momsAmount)} DKK</td></tr>
     <tr class="tot"><td>${isDa ? "Samlet beløb til fakturering" : "Total amount to be invoiced"}</td><td style="text-align:right">${fmt(c.grossAmount)} DKK</td></tr>
   </table>
   <p>${momsClause}</p>
-  <p><strong>${isDa ? "Betalingsplan og frist:" : "Payment schedule and due date:"}</strong> ${payPlanText} ${isDa
-    ? `Betalingsbetingelser er <strong>Netto ${c.paymentTermsDays} dage</strong> fra fakturadato. Ved forsinket betaling beregnes morarente i henhold til den danske <em>Rentelov</em> (Nationalbankens udlånsrente + 8% p.a.) samt rykkergebyr på 100 DKK pr. rykker.${c.bankDetails ? " Betaling sker til: <strong>" + esc(c.bankDetails) + "</strong>." : ""}`
-    : `Payment terms are <strong>Net ${c.paymentTermsDays} days</strong> from invoice date. Late payments accrue statutory interest under the <em>Danish Interest Act (Renteloven)</em> plus a reminder fee of DKK 100 per reminder.${c.bankDetails ? " Payment to: <strong>" + esc(c.bankDetails) + "</strong>." : ""}`}</p>
-
-  <h2>${isDa ? "§ 4. Ekstraarbejde (Ændringer)" : "§ 4. Extra Work (Variations)"}</h2>
-  <p>${isDa
-    ? "Arbejder ud over det i § 1 beskrevne omfang udføres kun efter forudgående skriftlig aftale (e-mail eller tillægsaftale) mellem parterne med angivelse af fast pris eller timepris (472 DKK/time ekskl. moms)."
-    : "Work beyond the scope specified in § 1 shall only be carried out following prior written agreement (email or addendum) stating a fixed price or hourly rate (DKK 472/hour excl. VAT)."}</p>
-
-  <h2>${isDa ? "§ 5. Aflevering, Mangelansvar og Forsikring" : "§ 5. Handover, Liability for Defects and Insurance"}</h2>
-  <p>${isDa
-    ? "Ved arbejdets færdiggørelse afholdes afleveringsforretning, hvor parterne underskriver afleveringsprotokol. Underentreprenøren yder 5 års mangelansvar i henhold til AB Forenklet § 36 og opretholder erhvervs- og produktansvarsforsikring under hele byggeperioden. Underentreprenøren er en selvstændig erhvervsdrivende virksomhed (CVR 46769074) med egen ledelse, eget værktøj og eget økonomisk ansvar."
-    : "Upon completion, a formal handover inspection is conducted and signed by both parties. The Subcontractor provides a 5-year defect liability period pursuant to AB Forenklet § 36 and maintains commercial liability insurance throughout the construction period. The Subcontractor operates as an independent business entity (CVR 46769074) with its own management, tools and financial responsibility."}</p>
-
-  <h2>${isDa ? "§ 6. Lovvalg og Værneting" : "§ 6. Governing Law and Jurisdiction"}</h2>
-  <p>${isDa
-    ? "Denne kontrakt er underlagt dansk ret. Enhver tvist, som ikke kan løses i mindelighed, afgøres ved Byretten i København."
-    : "This agreement is governed by Danish law. Any dispute that cannot be resolved amicably shall be settled by the District Court of Copenhagen (Byretten i København)."}</p>
-
+  <p><strong>${isDa ? "Betalingsplan og frist:" : "Payment schedule and due date:"}</strong> ${payPlanText} Netto ${c.paymentTermsDays} dage. Rykkergebyr 100 DKK + rente jf. Renteloven.${c.bankDetails ? ` Bank: <strong>${esc(c.bankDetails)}</strong>.` : ""}</p>
   <div class="signs">
-    <div>
-      <strong>${isDa ? "For Hovedentreprenør (Køber):" : "For Main Contractor (Buyer):"}</strong><br>
-      ${esc(c.clientCompany)} (CVR ${esc(c.clientCvr)})
-      <div class="sline">${isDa ? "Dato, underskrift og stempel" : "Date, signature and stamp"}</div>
-    </div>
-    <div>
-      <strong>${isDa ? "For Underentreprenør (Leverandør):" : "For Subcontractor (Supplier):"}</strong><br>
-      Luxe Renovation (CVR 46769074)
-      <div class="sline">${isDa ? "Dato og underskrift — Stanislav Kupriienko" : "Date and signature — Stanislav Kupriienko"}</div>
-    </div>
+    <div><strong>${isDa ? "For Hovedentreprenør (Køber):" : "For Main Contractor (Buyer):"}</strong><br>${esc(c.clientCompany)} (CVR ${esc(c.clientCvr)})<div class="sline">${isDa ? "Dato, underskrift og stempel" : "Date, signature and stamp"}</div></div>
+    <div><strong>${isDa ? "For Underentreprenør (Leverandør):" : "For Subcontractor (Supplier):"}</strong><br>Luxe Renovation (CVR 46769074)<div class="sline">${isDa ? "Dato og underskrift — Stanislav Kupriienko" : "Date and signature — Stanislav Kupriienko"}</div></div>
   </div>
 </div>
-
 <div id="view-faktura" style="display:none">
   <h1>${isDa ? "Faktura" : "Invoice"}</h1>
-
   <div class="parties">
-    <div class="pbox">
-      <h3>${isDa ? "Køber (Debitor)" : "Bill To (Buyer)"}</h3>
-      <strong>${esc(c.clientCompany)}</strong><br>
-      CVR-nr.: <strong>${esc(c.clientCvr)}</strong><br>
-      ${esc(c.clientAddress)}<br>
-      ${isDa ? "Att.:" : "Attn.:"} ${esc(c.clientContact)}
-    </div>
-    <div class="pbox">
-      <h3>${isDa ? "Leverandør (Kreditor)" : "Supplier (Creditor)"}</h3>
-      <strong>Luxe Renovation</strong><br>
-      CVR-nr.: <strong>46769074</strong><br>
-      Lyngbyvej 83A, 2100 København Ø<br>
-      ${isDa ? "Byggeplads:" : "Work site:"} ${esc(c.siteAddress)}
-    </div>
+    <div class="pbox"><h3>${isDa ? "Køber (Debitor)" : "Bill To (Buyer)"}</h3><strong>${esc(c.clientCompany)}</strong><br>CVR-nr.: <strong>${esc(c.clientCvr)}</strong><br>${esc(c.clientAddress)}</div>
+    <div class="pbox"><h3>${isDa ? "Leverandør (Kreditor)" : "Supplier (Creditor)"}</h3><strong>Luxe Renovation</strong><br>CVR-nr.: <strong>46769074</strong><br>Lyngbyvej 83A, 2100 København Ø</div>
   </div>
-
   <table class="fin">
-    <thead>
-      <tr>
-        <th style="width:65%">${isDa ? "Beskrivelse af ydelse" : "Description of Services"}</th>
-        <th style="width:15%;text-align:right">${isDa ? "Moms" : "VAT"}</th>
-        <th style="width:20%;text-align:right">${isDa ? "Beløb (DKK)" : "Amount (DKK)"}</th>
-      </tr>
-    </thead>
+    <thead><tr><th>${isDa ? "Beskrivelse af ydelse" : "Description"}</th><th style="text-align:right">${isDa ? "Moms" : "VAT"}</th><th style="text-align:right">${isDa ? "Beløb (DKK)" : "Amount (DKK)"}</th></tr></thead>
     <tbody>
-      <tr>
-        <td>
-          <strong>${isDa ? "Entreprise- og renoveringsarbejde iht. kontrakt" : "Construction & renovation works per contract"} ${esc(c.contractNumber)}</strong><br>
-          <span style="color:#444;white-space:pre-wrap">${esc(c.scope)}</span><br>
-          <span style="font-size:11.5px;color:#666">${isDa ? "Periode:" : "Period:"} ${esc(c.startDate)} – ${esc(c.endDate)} · ${esc(c.siteAddress)}</span>
-        </td>
-        <td style="text-align:right;vertical-align:top">${c.momsMode === "omvendt" ? "0% (Omvendt)" : "25%"}</td>
-        <td style="text-align:right;vertical-align:top"><strong>${fmt(c.netAmount)} DKK</strong></td>
-      </tr>
-      <tr>
-        <td colspan="2" style="text-align:right">${isDa ? "Subtotal ekskl. moms" : "Subtotal excl. VAT"}</td>
-        <td style="text-align:right">${fmt(c.netAmount)} DKK</td>
-      </tr>
-      <tr>
-        <td colspan="2" style="text-align:right">${c.momsMode === "omvendt" ? (isDa ? "Moms (0% — Omvendt betalingspligt)" : "VAT (0% — Reverse charge)") : (isDa ? "Moms (25%)" : "VAT (25%)")}</td>
-        <td style="text-align:right">${fmt(c.momsAmount)} DKK</td>
-      </tr>
-      <tr class="tot">
-        <td colspan="2" style="text-align:right">${isDa ? "I alt til betaling (DKK)" : "Total Due (DKK)"}</td>
-        <td style="text-align:right">${fmt(c.grossAmount)} DKK</td>
-      </tr>
+      <tr><td><strong>${esc(c.contractNumber)}</strong> · ${esc(c.scope)}</td><td style="text-align:right">${c.momsMode === "omvendt" ? "0%" : "25%"}</td><td style="text-align:right"><strong>${fmt(c.netAmount)} DKK</strong></td></tr>
+      <tr class="tot"><td colspan="2" style="text-align:right">${isDa ? "I alt til betaling" : "Total Due"}</td><td style="text-align:right">${fmt(c.grossAmount)} DKK</td></tr>
     </tbody>
   </table>
-
   <p>${momsClause}</p>
-
-  <div class="pay-box">
-    <strong>${isDa ? "Betalingsoplysninger:" : "Payment Instructions:"}</strong><br>
-    ${isDa ? "Betalingsbetingelser:" : "Payment terms:"} <strong>Netto ${c.paymentTermsDays} dage</strong> — ${isDa ? "Sidste rettidige betalingsdag:" : "Due date:"} <strong>${esc(dueDate)}</strong><br>
-    ${c.bankDetails ? `${isDa ? "Bankoverførsel til:" : "Bank transfer to:"} <strong>${esc(c.bankDetails)}</strong><br>` : `${isDa ? "Bankoverførsel til:" : "Bank transfer to:"} <em>[Indsæt Reg.nr. & Kontonr. i admin]</em><br>`}
-    ${isDa ? "Angiv venligst fakturanummer" : "Please quote invoice number"} <strong>${esc(invDefaultNum)}</strong> ${isDa ? "ved bankoverførsel. Ved forsinket betaling pålægges renter jf. Renteloven samt rykkergebyr på 100 DKK." : "on bank transfer. Late payments accrue statutory interest under the Danish Interest Act plus a DKK 100 reminder fee."}
-  </div>
+  <div class="pay-box"><strong>${isDa ? "Forfaldsdato:" : "Due Date:"}</strong> ${esc(dueDate)}${c.bankDetails ? ` · <strong>Bank:</strong> ${esc(c.bankDetails)}` : ""}</div>
 </div>
-
 <script>
 function switchDoc(type) {
   const isFaktura = type === 'faktura';
@@ -1921,19 +1835,13 @@ function switchDoc(type) {
   document.getElementById('meta-faktura').style.display = isFaktura ? 'block' : 'none';
   document.getElementById('tab-contract').classList.toggle('active', !isFaktura);
   document.getElementById('tab-faktura').classList.toggle('active', isFaktura);
-  document.title = (isFaktura ? 'Faktura ' + ${JSON.stringify(invDefaultNum)} : 'Underentreprisekontrakt ' + ${JSON.stringify(c.contractNumber)});
 }
 <\/script>
 </body></html>`;
 
   const w = window.open("", "_blank");
-  if (w) {
-    w.document.open();
-    w.document.write(html);
-    w.document.close();
-  } else {
-    alert("Разрешите всплывающие окна в браузере, чтобы открыть PDF-версию договора.");
-  }
+  if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+  else alert("Разрешите всплывающие окна в браузере.");
 }
 
 async function saveB2BContract(openPdfAfter = false) {
@@ -1944,25 +1852,18 @@ async function saveB2BContract(openPdfAfter = false) {
   try {
     await setDoc(doc(db, "b2b_contracts", docId), payload);
     $("#ov-b2b").classList.remove("on");
-    if (openPdfAfter) {
-      openContractPrintWindow(payload);
-    } else {
-      alert(`Договор ${payload.contractNumber} успешно сохранён в бухгалтерии (finance.html)!`);
-    }
+    if (openPdfAfter) openContractPrintWindow(payload);
+    else alert(`Договор ${payload.contractNumber} успешно сохранён в бухгалтерии (finance.html)!`);
   } catch (err) {
     alert("Ошибка сохранения договора в Firestore: " + (err.message || err.code));
   }
 }
 
-$("#fm-b2b").onsubmit = e => {
-  e.preventDefault();
-  saveB2BContract(false);
-};
+$("#fm-b2b").onsubmit = e => { e.preventDefault(); saveB2BContract(false); };
 $("#b2b-save-print").onclick = () => saveB2BContract(true);
 
 $("#imp").onclick=()=>{$("#it").value="";$("#ov2").classList.add("on")};
 $("#ic").onclick=()=>$("#ov2").classList.remove("on");
-
 $("#ig").onclick=()=>{
   const t=$("#it").value,g=k=>((t.match(new RegExp("^"+k+"[^:\\n]*:[ \\t]*(.*)$","mi"))||[])[1]||"").trim();
   const sv=normalizeService(g("Type"));
@@ -1983,39 +1884,22 @@ $("#exp").onclick=()=>{
   const blob = new Blob([t], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  link.href = url;
-  link.download = "luxe-clients.csv";
-  link.click();
+  link.href = url; link.download = "luxe-clients.csv"; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
 $("#btn-login").onclick = async () => {
   const provider = new GoogleAuthProvider();
   $("#auth-err").style.display = "none";
-  try {
-    await signInWithPopup(auth, provider);
-  } catch(e) {
-    $("#auth-err").textContent = "Ошибка входа: " + e.message;
-    $("#auth-err").style.display = "block";
-  }
+  try { await signInWithPopup(auth, provider); }
+  catch(e) { $("#auth-err").textContent = "Ошибка входа: " + e.message; $("#auth-err").style.display = "block"; }
 };
-
-$("#btn-logout").onclick = () => {
-  signOut(auth);
-};
+$("#btn-logout").onclick = () => signOut(auth);
 
 function clearSubscriptions() {
-  unsubs.forEach(fn => fn());
-  unsubs = [];
-  clientsData = {};
-  leadsData = {};
-  contractsList = [];
-  projectsList = [];
-  employeesList = [];
-  shiftBuckets = {};
-  timeLogsList = [];
-  expensesList = [];
-  payslipsList = [];
+  unsubs.forEach(fn => fn()); unsubs = [];
+  clientsData = {}; leadsData = {}; contractsList = []; projectsList = [];
+  employeesList = []; shiftBuckets = {}; timeLogsList = []; expensesList = []; payslipsList = [];
 }
 
 onAuthStateChanged(auth, user => {
@@ -2025,13 +1909,9 @@ onAuthStateChanged(auth, user => {
       if(unsubs.length === 0) {
         const u1 = onSnapshot(collection(db, "clients"), s => {
           clientsData = {};
-          s.docs.forEach(d => {
-            clientsData[d.id] = parseItem(d.data(), d.id, "clients");
-          });
+          s.docs.forEach(d => { clientsData[d.id] = parseItem(d.data(), d.id, "clients"); });
           updateRows();
-        }, e => {
-          $("#list").innerHTML = '<div class="empty">Ошибка доступа к базе (clients): ' + esc(e.message) + '</div>';
-        });
+        }, e => { $("#list").innerHTML = '<div class="empty">Ошибка доступа к базе (clients): ' + esc(e.message) + '</div>'; });
 
         const u2 = onSnapshot(collection(db, "leads"), s => {
           leadsData = {};
@@ -2039,21 +1919,17 @@ onAuthStateChanged(auth, user => {
             const item = parseItem(d.data(), d.id, "leads");
             leadsData[d.id] = item;
             if (tgConfig.notifyLeads && (Date.now() - Number(item.created || 0)) < 3600000) {
-              const msg = `📥 Новая заявка с сайта!\n👤 ${item.name}${item.phone ? " · " + item.phone : ""}\n📍 ${item.address || "Без адреса"}\n🔧 ${item.service}${item.amount ? " · " + fmt(item.amount) + " kr" : ""}`;
-              sendTelegramAlert(msg, `lead_${d.id}`);
+              sendTelegramAlert(`📥 Новая заявка с сайта!\n👤 ${item.name}${item.phone ? " · " + item.phone : ""}\n📍 ${item.address || "Без адреса"}\n🔧 ${item.service}${item.amount ? " · " + fmt(item.amount) + " kr" : ""}`, `lead_${d.id}`);
             }
           });
           updateRows();
         }, e => console.log("Leads info:", e));
 
-        const u3 = onSnapshot(collection(db, "b2b_contracts"), s => {
-          contractsList = s.docs.map(d => ({ id: d.id, ...d.data() }));
-        }, e => console.log("B2B info:", e));
-
+        const u3 = onSnapshot(collection(db, "b2b_contracts"), s => { contractsList = s.docs.map(d => ({ id: d.id, ...d.data() })); });
         const u4 = onSnapshot(collection(db, "projects"), s => {
           projectsList = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b)=>(b.created||0)-(a.created||0));
           drawProjects();
-        }, e => console.log("Projects info:", e));
+        });
 
         const shiftCols = ["time_logs", "shifts", "work_logs", "work_shifts"];
         const shiftUnsubs = shiftCols.map(colName =>
@@ -2062,33 +1938,18 @@ onAuthStateChanged(auth, user => {
             rebuildAllTimeLogs();
             drawAdminShifts();
             if (activeTab === "projects") drawProjects();
-          }, e => console.log(`Shift col (${colName}) info:`, e))
+          })
         );
 
-        const u6 = onSnapshot(collection(db, "expenses"), s => {
-          expensesList = s.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (activeTab === "projects") drawProjects();
-        }, e => console.log("Expenses info:", e));
-
-        const u7 = onSnapshot(collection(db, "payslips"), s => {
-          payslipsList = s.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (activeTab === "projects") drawProjects();
-        }, e => console.log("Payslips info:", e));
-
-        const u8 = onSnapshot(collection(db, "employees"), s => {
-          employeesList = s.docs.map(d => ({ id: d.id, ...d.data() }));
-        }, e => console.log("Employees info:", e));
-
+        const u6 = onSnapshot(collection(db, "expenses"), s => { expensesList = s.docs.map(d => ({ id: d.id, ...d.data() })); if (activeTab === "projects") drawProjects(); });
+        const u7 = onSnapshot(collection(db, "payslips"), s => { payslipsList = s.docs.map(d => ({ id: d.id, ...d.data() })); if (activeTab === "projects") drawProjects(); });
+        const u8 = onSnapshot(collection(db, "employees"), s => { employeesList = s.docs.map(d => ({ id: d.id, ...d.data() })); });
         const u9 = onSnapshot(doc(db, "settings", "telegram"), snap => {
-          if (snap.exists()) {
-            tgConfig = { ...tgConfig, ...snap.data() };
-            try { localStorage.setItem("luxe_tg_cfg", JSON.stringify(tgConfig)); } catch {}
-          }
-        }, e => console.log("TG settings info:", e));
-
+          if (snap.exists()) { tgConfig = { ...tgConfig, ...snap.data() }; try { localStorage.setItem("luxe_tg_cfg", JSON.stringify(tgConfig)); } catch {} }
+        });
         const u10 = onSnapshot(doc(db, "settings", "b2b_compliance"), snap => {
           if (snap.exists()) apvConfig = { ...apvConfig, ...snap.data() };
-        }, e => console.log("APV settings info:", e));
+        });
 
         unsubs = [u1, u2, u3, u4, ...shiftUnsubs, u6, u7, u8, u9, u10];
       }
@@ -2100,10 +1961,7 @@ onAuthStateChanged(auth, user => {
   } else {
     $("#auth-block").style.display = "flex";
     clearSubscriptions();
-    rows = [];
-    draw();
-    drawProjects();
-    drawAdminShifts();
+    rows = []; draw(); drawProjects(); drawAdminShifts();
   }
 });
 
