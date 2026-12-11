@@ -23,6 +23,7 @@ header { display: flex; justify-content: space-between; align-items: center; fle
 h1 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--g); margin: 0; }
 .month-select { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; background: #fff; }
 .nav-pill { display:inline-block; padding:8px 14px; border-radius:10px; background:var(--g); color:#f4ecd9; text-decoration:none; font-size:13px; font-weight:500; }
+.nav-pill.o { background:#fff; color:var(--g); border:1px solid var(--line); }
 
 /* Financial Cards */
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
@@ -52,7 +53,8 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--g);
 .skat-box.safe { background: rgba(16,185,129,0.16); border-color: #34d399; }
 
 .skat-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 13px; color: #c9d4cc; }
-.copy-btn { background: #e3c585; color: #12302a; border: 0; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; }
+.copy-btn { background: #e3c585; color: #12302a; border: 0; padding: 9px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; }
+.copy-btn.sec { background: rgba(255,255,255,0.12); color: #f4ecd9; border: 1px solid rgba(255,255,255,0.22); }
 .copy-btn:hover { opacity: 0.92; }
 
 /* Forms & Tables */
@@ -102,8 +104,10 @@ th { color: var(--mu); font-weight: 600; font-size: 12px; }
       <h1>Финансовая аналитика & B2B Архив</h1>
       <small style="color:var(--mu)">Luxe Renovation · CVR 46769074 · Lyngbyvej 83A, 2100 København Ø</small>
     </div>
-    <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+    <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
       <a href="admin.html" class="nav-pill">← Админка / + B2B Договор</a>
+      <a href="hr.html" class="nav-pill o">👷 Персонал (HR)</a>
+      <a href="stafftime.html" class="nav-pill o">⏱️ Смены</a>
       <div>
         <small style="display:block; color:var(--mu); font-size:11px; margin-bottom:4px;">Текущий месяц (операции):</small>
         <input type="month" id="month-filter" class="month-select">
@@ -136,7 +140,7 @@ th { color: var(--mu); font-weight: 600; font-size: 12px; }
     <div class="skat-head">
       <div>
         <h2>🇩🇰 Авто-Бухгалтер SKAT (TastSelv Erhverv)</h2>
-        <small style="color:#b9c8bf">Учитывает стандартный 25% Moms и B2B Omvendt betalingspligt (Momsloven § 46)</small>
+        <small style="color:#b9c8bf">Учитывает стандартный 25% Moms, B2B Omvendt betalingspligt (§ 46) и расходы из HR/чеков</small>
       </div>
       <div class="skat-controls">
         <button type="button" class="seg-btn active" id="mode-quarter">Раз в квартал</button>
@@ -176,7 +180,10 @@ th { color: var(--mu); font-weight: 600; font-size: 12px; }
 
     <div class="skat-footer">
       <div id="sk-deadline">📅 Срок подачи и оплаты Moms в SKAT: —</div>
-      <button type="button" class="copy-btn" id="copy-skat-btn">📋 Скопировать отчёт для SKAT</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="copy-btn sec" id="export-period-csv-btn">📊 Выгрузить период CSV</button>
+        <button type="button" class="copy-btn" id="copy-skat-btn">📋 Скопировать отчёт для SKAT</button>
+      </div>
     </div>
   </div>
 
@@ -270,7 +277,7 @@ th { color: var(--mu); font-weight: 600; font-size: 12px; }
       </div>
 
       <div class="card">
-        <h3>История расходов за месяц</h3>
+        <h3>История расходов за месяц (чеки и зарплаты)</h3>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -313,6 +320,10 @@ document.getElementById('pin-btn').onclick = () => {
   }
 };
 
+document.getElementById('pin-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('pin-btn').click();
+});
+
 function val(v, def = '') {
   if (v === null || v === undefined) return def;
   if (typeof v === 'object') {
@@ -339,6 +350,7 @@ function updateIncomePreview() {
 let allExpenses = [], allIncomes = [], crmClients = [], b2bContracts = [];
 let skatMode = localStorage.getItem('luxe_skat_mode') || 'quarter';
 let lastSkatReportText = '';
+let lastPeriodRows = [];
 
 function populateSkatSelectors() {
   const today = new Date();
@@ -451,19 +463,36 @@ function initApp() {
     }
   };
 
+  document.getElementById('export-period-csv-btn').onclick = () => {
+    const year = document.getElementById('skat-year').value;
+    const period = document.getElementById('skat-period').value;
+    const sep = ';';
+    const headers = ['Дата', 'Тип', 'Категория / Источник', 'Чистая сумма / Расход (DKK)', 'Moms (DKK)'];
+    const csv = '\ufeff' + [
+      headers.map(h => `"${h}"`).join(sep),
+      ...lastPeriodRows.map(r => [r.date, r.type, r.title, r.net, r.moms].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(sep))
+    ].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `luxe-skat-${year}-${period}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   updateIncomePreview();
 
   onSnapshot(collection(db, "expenses"), (snap) => {
     allExpenses = snap.docs.map(d => {
       const data = d.data();
-      return {
-        id: d.id,
-        amount: Number(val(data.amount, 0)),
-        title: String(val(data.title, 'Расход')),
-        cat: String(val(data.cat, 'Прочее')),
-        date: String(val(data.date, new Date().toISOString().substring(0, 10))),
-        receipt: String(val(data.receipt, ''))
-      };
+      const rawAmt = val(data.amount, undefined);
+      const rawGross = val(data.amountGross, 0);
+      const amount = Number(rawAmt !== undefined ? rawAmt : rawGross) || 0;
+      const title = String(val(data.title, '') || val(data.supplier, '') || 'Расход');
+      const cat = String(val(data.cat, '') || val(data.category, '') || 'Прочее');
+      const date = String(val(data.date, new Date().toISOString().substring(0, 10))).substring(0, 10);
+      return { id: d.id, amount, title, cat, date };
     });
     renderData();
   });
@@ -635,19 +664,32 @@ function renderB2BTable() {
         <td><b>${esc(c.clientCompany)}</b> (CVR ${esc(c.clientCvr)})<br><small style="color:var(--mu)">📍 ${esc(c.siteAddress)}</small></td>
         <td><b>${fmt(c.netAmount)} DKK</b> <small style="color:var(--mu)">netto</small><br><small style="color:var(--gold)">Итого: ${fmt(c.grossAmount)} DKK</small></td>
         <td>${momsBadge}</td>
-        <td><input class="inv-input" placeholder="№ фактуры" value="${esc(c.invoiceNumber || "")}" onchange="updateB2BInvoice('${c.id}', this.value)"></td>
+        <td><input class="inv-input b2b-inv" data-id="${esc(c.id)}" placeholder="№ фактуры" value="${esc(c.invoiceNumber || "")}"></td>
         <td>
-          <select style="padding:5px 7px;font-size:12px;width:auto" onchange="updateB2BStatus('${c.id}', this.value)">
-            ${statuses.map(st => `<option ${st === c.status ? "selected" : ""}>${st}</option>`).join("")}
+          <select class="b2b-st" data-id="${esc(c.id)}" style="padding:5px 7px;font-size:12px;width:auto">
+            ${statuses.map(st => `<option ${st === c.status ? "selected" : ""}>${esc(st)}</option>`).join("")}
           </select>
         </td>
         <td style="white-space:nowrap">
-          <button class="btn-sm" onclick="printB2BById('${c.id}')">🖨️ PDF</button>
-          <button class="del-btn" onclick="deleteItem('b2b_contracts', '${c.id}')">🗑️</button>
+          <button type="button" class="btn-sm b2b-pdf" data-id="${esc(c.id)}">🖨️ PDF</button>
+          <button type="button" class="del-btn b2b-del" data-id="${esc(c.id)}">🗑️</button>
         </td>
       </tr>
     `;
   }).join('');
+
+  tbody.querySelectorAll('.b2b-inv').forEach(el => {
+    el.onchange = () => window.updateB2BInvoice(el.dataset.id, el.value);
+  });
+  tbody.querySelectorAll('.b2b-st').forEach(el => {
+    el.onchange = () => window.updateB2BStatus(el.dataset.id, el.value);
+  });
+  tbody.querySelectorAll('.b2b-pdf').forEach(el => {
+    el.onclick = () => window.printB2BById(el.dataset.id);
+  });
+  tbody.querySelectorAll('.b2b-del').forEach(el => {
+    el.onclick = () => window.deleteItem('b2b_contracts', el.dataset.id);
+  });
 }
 
 function getAllCombinedIncomes() {
@@ -707,6 +749,23 @@ function renderSkatReport() {
   const taxReserve = Math.round(taxableProfit * (pct / 100) * 100) / 100;
   const safeTakeHome = Math.round((profitBeforeTax - taxReserve) * 100) / 100;
 
+  lastPeriodRows = [
+    ...pIncomes.map(i => ({
+      date: i.date,
+      type: 'Доход',
+      title: i.title,
+      net: Number(i.amount || 0).toFixed(2),
+      moms: (Number(i.amount || 0) * (i.momsRate ?? 0.25)).toFixed(2)
+    })),
+    ...pExpenses.map(e => ({
+      date: e.date,
+      type: 'Расход',
+      title: `${e.cat}: ${e.title}`,
+      net: (-Number(e.amount || 0) * 0.8).toFixed(2),
+      moms: (-Number(e.amount || 0) * 0.2).toFixed(2)
+    }))
+  ].sort((a, b) => a.date.localeCompare(b.date));
+
   document.getElementById('sk-rev').textContent = `${fmt(revExclMoms)} DKK`;
   document.getElementById('sk-exp-sub').textContent = `Расходы без Moms: ${fmt(expExclMoms)} DKK${omvendtRev > 0 ? ` · Omvendt B2B: ${fmt(omvendtRev)} DKK` : ""}`;
   document.getElementById('sk-moms-due').textContent = `${fmt(momsDue)} DKK`;
@@ -760,16 +819,21 @@ function renderData() {
     netEl.style.color = "var(--red)";
   }
 
-  document.getElementById('expenses-list').innerHTML = expenses.map(e => `
+  const expTbody = document.getElementById('expenses-list');
+  expTbody.innerHTML = expenses.map(e => `
     <tr>
-      <td>${e.date}</td>
+      <td>${esc(e.date)}</td>
       <td><b>${esc(e.title)}</b><br><span class="badge">${esc(e.cat)}</span></td>
       <td style="color:var(--red); font-weight:600;">-${fmt(e.amount)} DKK</td>
-      <td><button class="del-btn" onclick="deleteItem('expenses', '${e.id}')">🗑️</button></td>
+      <td><button type="button" class="del-btn exp-del" data-id="${esc(e.id)}">🗑️</button></td>
     </tr>
   `).join('');
+  expTbody.querySelectorAll('.exp-del').forEach(el => {
+    el.onclick = () => window.deleteItem('expenses', el.dataset.id);
+  });
 
-  document.getElementById('income-list').innerHTML = combinedIncomes.map(i => {
+  const incTbody = document.getElementById('income-list');
+  incTbody.innerHTML = combinedIncomes.map(i => {
     const amt = Number(i.amount || 0);
     const rate = i.momsRate ?? 0.25;
     const moms = Math.round(amt * rate * 100) / 100;
@@ -777,15 +841,18 @@ function renderData() {
     const momsLabel = rate === 0 ? `<span class="badge omvendt">0% § 46</span>` : `+${fmt(moms)} DKK`;
     return `
       <tr>
-        <td>${i.date}</td>
+        <td>${esc(i.date)}</td>
         <td>${esc(i.title)}</td>
         <td style="color:var(--green); font-weight:600;">${fmt(amt)} DKK</td>
         <td style="color:var(--gold); font-weight:500;">${momsLabel}</td>
         <td style="font-weight:600;">${fmt(total)} DKK</td>
-        <td>${i.isAuto ? '—' : `<button class="del-btn" onclick="deleteItem('incomes', '${i.id}')">🗑️</button>`}</td>
+        <td>${i.isAuto ? '—' : `<button type="button" class="del-btn inc-del" data-id="${esc(i.id)}">🗑️</button>`}</td>
       </tr>
     `;
   }).join('');
+  incTbody.querySelectorAll('.inc-del').forEach(el => {
+    el.onclick = () => window.deleteItem('incomes', el.dataset.id);
+  });
 
   renderSkatReport();
 }
