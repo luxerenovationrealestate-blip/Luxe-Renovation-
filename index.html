@@ -115,11 +115,75 @@ nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);
 .sim-content b{display:block;font:600 24px 'Cormorant Garamond',Georgia,serif;margin-bottom:6px}
 .sim-content p{margin:0;font-size:14.5px;opacity:.92}
 
-/* Конструктор задачи и шпаргалка по правилам */
+/* Визуальные примеры (иллюстрации) на конструкторах */
+.mock-scene{
+  border-radius:16px;padding:16px 18px;margin-bottom:16px;
+  border:1px solid var(--line);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:132px;
+  transition:background .25s ease,border-color .25s ease;
+}
+.mock-scene.sc-paint{
+  background:linear-gradient(135deg,#f3efe6 0%,#e3dccb 100%);
+  border-bottom:6px solid #a8844a;
+}
+.mock-scene.sc-drywall{
+  background:
+    repeating-linear-gradient(90deg,rgba(18,48,42,.08) 0 1px,transparent 1px 44px),
+    linear-gradient(180deg,#f7f5ef,#ece6d8);
+  border-left:5px solid #12302a;
+}
+.mock-scene.sc-block{
+  background:
+    repeating-linear-gradient(0deg,rgba(168,132,74,.22) 0 1px,transparent 1px 22px),
+    repeating-linear-gradient(90deg,rgba(168,132,74,.18) 0 1px,transparent 1px 54px),
+    linear-gradient(145deg,#efe9dc,#dfd5c2);
+}
+.mock-scene.sc-facade{
+  background:linear-gradient(180deg,#244940 0%,#12302a 68%,#5e584e 68%,#49443d 100%);
+  color:#f4ecd9;
+}
+.mock-badge{
+  align-self:flex-start;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;
+  font-weight:500;padding:3px 10px;border-radius:99px;
+  background:rgba(18,48,42,.88);color:#e3c585;margin-bottom:8px;
+}
+.mock-scene b{font:600 20px 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:3px}
+.mock-scene small{display:block;font-size:13px;opacity:.85}
+
+/* Конструктор задачи, подготовка комнаты, риски и сравнение */
 .builder-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px #12302a0d}
 .builder-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .builder-out{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--tx)}
 .builder-out pre{margin:8px 0 0;white-space:pre-wrap;font:400 13.5px/1.55 Inter,sans-serif;color:var(--mu)}
+
+.prep-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.prep-modes{display:flex;gap:8px;flex-wrap:wrap}
+.p-mode{background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:7px 15px;border-radius:99px;font:400 13.5px Inter,sans-serif;cursor:pointer}
+.p-mode.on{background:var(--g);border-color:var(--g);color:#f4ecd9}
+.prog-bar{height:9px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),#d9b877);transition:width .25s ease}
+.chk-list{display:grid;gap:9px}
+.chk-item{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;font-size:14.5px}
+.chk-item input{width:17px;height:17px;accent-color:var(--gold);cursor:pointer;flex-shrink:0}
+.chk-item.done span{text-decoration:line-through;color:var(--mu)}
+
+.risk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.risk-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.2s;text-align:left}
+.risk-card.on{border-color:var(--gold);background:#fff;box-shadow:0 8px 20px #12302a0d}
+.risk-card b{display:block;font-size:15px;font-weight:500;color:var(--tx);margin-bottom:3px}
+.risk-card small{display:block;font-size:13px;color:var(--mu)}
+.risk-advice{margin-top:16px;background:var(--bg);border-left:3px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--tx)}
+
+.cmp-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.cmp-tab{background:var(--card);border:1px solid var(--line);color:var(--mu);padding:9px 20px;border-radius:99px;font:400 14px Inter,sans-serif;cursor:pointer}
+.cmp-tab.on{background:var(--g);border-color:var(--g);color:#f4ecd9}
+.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px #12302a0d}
+.cmp-card h3{font-size:28px;color:var(--gold);margin-bottom:8px}
+.cmp-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.cmp-cell{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cmp-cell span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mu);margin-bottom:4px}
+.cmp-cell b{font-size:14.5px;font-weight:500;color:var(--tx)}
+
 .rules-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
 .r-tab{background:var(--card);border:1px solid var(--line);color:var(--mu);padding:8px 18px;border-radius:99px;font:400 14px Inter,sans-serif;cursor:pointer}
 .r-tab.on{background:var(--g);border-color:var(--g);color:#f4ecd9}
@@ -153,7 +217,7 @@ input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);bo
 .cw{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}.ci p{margin:6px 0;color:var(--mu)}.ci a{color:var(--g);text-decoration:none;font-weight:500}
 form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}form .btn{width:100%;margin:0}
 .hp-field{position:absolute;left:-9999px;opacity:0;pointer-events:none}
-@media(max-width:800px){nav{display:none}.call{margin-left:auto}.cw,.xray-grid,.builder-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:68px 20px}.logo span{display:none}}
+@media(max-width:800px){nav{display:none}.call{margin-left:auto}.cw,.xray-grid,.builder-grid,.risk-grid,.cmp-rows{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:68px 20px}.logo span{display:none}}
 footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font-size:14px}footer a{color:#e3c585;text-decoration:none}
 .le{display:block;width:46px;height:40px;background:url(LOGO.jpg) -85.4px -27.7px/216.6px auto no-repeat;mix-blend-mode:multiply}.lf{display:block;width:220px;height:122px;background:url(LOGO.jpg) -103.9px -52px/430.2px auto no-repeat;mix-blend-mode:multiply}
 </style></head><body>
@@ -236,6 +300,13 @@ footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font
   <h2 data-t="bt"></h2>
   <p class="sub" data-t="bs"></p>
   <div class="builder-card">
+    <div class="mock-scene sc-paint" id="b-mock">
+      <span class="mock-badge" id="b-mock-badge"></span>
+      <div>
+        <b id="b-mock-title"></b>
+        <small id="b-mock-sub"></small>
+      </div>
+    </div>
     <div class="builder-grid">
       <div>
         <label id="bl-work"></label>
@@ -264,14 +335,56 @@ footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font
   </div>
 </div></section>
 
-<section id="dk-rules" class="alt"><div class="in" style="max-width:840px">
+<section id="prep-room" class="alt"><div class="in" style="max-width:840px">
+  <h2 data-t="prt"></h2>
+  <p class="sub" data-t="prs"></p>
+  <div class="builder-card">
+    <div class="prep-top">
+      <div class="prep-modes" id="prep-modes"></div>
+      <strong id="prep-pct" style="color:var(--gold)">0%</strong>
+    </div>
+    <div class="mock-scene sc-paint" id="prep-mock">
+      <span class="mock-badge" id="prep-mock-badge"></span>
+      <div>
+        <b id="prep-mock-title"></b>
+        <small id="prep-mock-sub"></small>
+      </div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="prep-fill" style="width:0%"></div></div>
+    <div class="chk-list" id="prep-list"></div>
+    <div style="margin-top:14px">
+      <button type="button" class="btn" id="prep-apply-btn"></button>
+    </div>
+  </div>
+</div></section>
+
+<section id="risk-detector"><div class="in" style="max-width:840px">
+  <h2 data-t="dkt"></h2>
+  <p class="sub" data-t="dks"></p>
+  <div class="builder-card">
+    <div class="risk-grid" id="risk-grid"></div>
+    <div class="risk-advice" id="risk-advice"></div>
+    <div style="margin-top:14px">
+      <button type="button" class="btn" id="risk-apply-btn"></button>
+    </div>
+  </div>
+</div></section>
+
+<section id="mode-compare" class="alt"><div class="in" style="max-width:840px">
+  <h2 data-t="cmt"></h2>
+  <p class="sub" data-t="cms"></p>
+  <div class="cmp-tabs" id="cmp-tabs"></div>
+  <div class="cmp-card" id="cmp-card"></div>
+</div></section>
+
+<section id="dk-rules"><div class="in" style="max-width:840px">
   <h2 data-t="rt"></h2>
   <p class="sub" data-t="rs"></p>
   <div class="rules-tabs" id="rules-tabs"></div>
   <div class="rules-box" id="rules-box"></div>
 </div></section>
 
-<section><div class="in"><h2 data-t="wt"></h2><p class="sub"></p><div class="sg" id="why"></div></div></section>
+<section class="alt"><div class="in"><h2 data-t="wt"></h2><p class="sub"></p><div class="sg" id="why"></div></div></section>
 <div class="band"><section id="sub"><div class="in"><h2 data-t="st"></h2><p class="sub" data-t="ss"></p><div class="grid"><div class="card"><h3 data-t="s1h"></h3><p data-t="s1p"></p></div><div class="card"><h3 data-t="s2h"></h3><p data-t="s2p"></p></div><div class="card"><h3 data-t="s3h"></h3><p data-t="s3p"></p></div></div><p style="text-align:center;margin-top:30px"><a class="btn" href="#kontakt" data-t="sb"></a></p></div></section></div>
 <section id="kontakt"><div class="in"><h2 data-t="kt"></h2><p class="sub" data-t="ks"></p><div class="cw"><div class="ci"><i class="lf" role="img" aria-label="Luxe Renovation"></i><p>Lyngbyvej 83A<br>2100 København Ø</p><p><a href="tel:+4531809770">+45 31 80 97 70</a><br><a href="mailto:luxerenovationrealestate@gmail.com">luxerenovationrealestate@gmail.com</a></p><p>CVR 46769074</p></div>
 <form id="f"><input class="hp-field" id="website" tabindex="-1" autocomplete="off"><div class="two"><input id="n" required data-p="fn"><input id="p" type="tel" required data-p="fp"></div><div class="two"><input id="e" type="email" required data-p="fe"><input id="a" data-p="fa"></div><select id="ty"></select><textarea id="m" rows="5" data-p="fm"></textarea><button class="btn" type="submit" data-t="fs"></button><p class="note" id="fnote" data-t="fnote"></p></form></div></div></section>
@@ -341,9 +454,15 @@ lightModes:[
   {id:"warm",cls:"sim-warm",btn:"Aften / varmt lys",title:"Varmt indendørslys",desc:"Varm belysning giver hygge og bløde skygger, men fremhæver farveforskelle og ujævn dækning, hvis forarbejdet har været for hurtigt."},
   {id:"rake",cls:"sim-rake",btn:"Skråt lys / lygte (kontrol)",title:"Skråt lys afslører underlaget",desc:"Når lyset falder skarpt fra siden, træder spartling, slibning og overgange tydeligt frem. Derfor er grundig forberedelse nøglen til et rent resultat."}
 ],
-bt:"Opgavebygger (uden fast pris før besigtigelse)",bs:"Sæt rammerne for opgaven – vi samler en klar beskrivelse til forespørgslen. Endelig pris aftales efter besigtigelse.",
+bt:"Opgavebygger med visuelt eksempel",bs:"Vælg opgave og underlag – se et eksempel på zonen og send en tydelig beskrivelse til forespørgslen.",
 blWork:"Hvad skal laves?",blBase:"Underlagets stand",blClient:"Kundetype",blTime:"Tidsramme",
-bWorkOpts:["Spartling & maling af vægge/lofter","Gipsvægge & skillevægge","Gasbetonvæg","Facadearbejde","Mester pr. time / mindre opgaver"],
+bWorkOpts:[
+  {val:"Spartling & maling af vægge/lofter",cls:"sc-paint",badge:"Eksempel · Væg & loft",title:"Glat flade med afdækkede kanter",sub:"Jævn spartling, slibning og ren maling uden stænk på gulv og fodlister."},
+  {val:"Gipsvægge & skillevægge",cls:"sc-drywall",badge:"Eksempel · Gips & skelet",title:"Opbygning af skillevæg og samlinger",sub:"Præcis opmåling, stål-/træskelet, plader og spartlede samlinger."},
+  {val:"Gasbetonvæg",cls:"sc-block",badge:"Eksempel · Gasbeton",title:"Muret skillevæg i porebeton",sub:"Plan opmuring med forbandt, armering og klar overflade til videre behandling."},
+  {val:"Facadearbejde",cls:"sc-facade",badge:"Eksempel · Facade",title:"Udvendig overflade og vejrbestandighed",sub:"Klargøring, puds/isolering og facadefinish tilpasset udendørs forhold."},
+  {val:"Mester pr. time / mindre opgaver",cls:"sc-paint",badge:"Eksempel · Mester pr. time",title:"Målrettede opgaver og tilpasninger",sub:"Montering, småreparationer og praktisk hjælp efter aftale."}
+],
 bBaseOpts:["Relativt jævn / tidligere malet","Kræver fuldspartling & udbedring","Nyopbygning / rå overflade","Ukendt – skal ses ved besigtigelse"],
 bClientOpts:["Privatkunde","Erhverv / B2B underentreprise"],
 bTimeOpts:["Hurtigst muligt","Inden for få uger","Fleksibel efter aftale"],
@@ -351,12 +470,48 @@ bOutLbl:"Klar opgavebeskrivelse til forespørgslen:",
 bApplyBtn:"Indsæt i forespørgslen nedenfor",
 bAppliedMsg:"Opgavebeskrivelsen er indsat i formularen.",
 bPriceDisclaimer:"Endelig pris fastlægges efter besigtigelse og konkret opmåling.",
+
+prt:"Klargøring af rum / byggeplads",prs:"Vælg opgavetype og se et eksempel på en velklargjort arbejdszone samt tjekliste før start.",
+prepApplyBtn:"Vedhæft tjekliste til forespørgsel",
+prepAppliedMsg:"Klargøringstjeklisten er indsat i formularen.",
+prepScenarios:[
+  {id:"room",btn:"Lejlighed / rum",cls:"sc-paint",badge:"Eksempel · Indendørs zone",title:"Afdækket gulv og fri adgang til vægge",sub:"Guldpap/afdækning langs fodpaneler og ryddede arbejdsflader før opstart.",items:["Gulve og faste møbler er afdækket","Fri adgang til vægge, lofter og kontakter","Strøm og vand er tilgængelige i boligen","Maling/materialer er aftalt eller afklaret"]},
+  {id:"wall",btn:"Gasbeton / skillevæg",cls:"sc-block",badge:"Eksempel · Skillevæg",title:"Afmærket linjeføring og fri arbejdsbredde",sub:"Tydelig streg på gulv/loft og plads til blokke, mørtel og skæring.",items:["Væggens placering og mål er markeret","Ingen ledninger eller rør i vejen uden aftale","Plads til materialer og affaldssække","Ventilation / udluftning er mulig"]},
+  {id:"facade",btn:"Facade / udvendig",cls:"sc-facade",badge:"Eksempel · Udvendig zone",title:"Fri adgang til facade og arbejdsareal",sub:"Ryddet areal langs mur og afklaring af stillads/adgang før start.",items:["Fri adgang langs facaden og soklen","Udendørs udtag / strøm aftalt","Plan for afdækning og oprydning","Vejr- og tidsplan er afstemt"]}
+],
+
+dkt:"Risiko- & forholdstjek før opstart",dks:"Klik på de punkter, der ligner din opgave – så ved vi, hvad vi skal være særligt opmærksomme på.",
+riskApplyBtn:"Tag valgte punkter med i forespørgslen",
+riskAppliedMsg:"Valgte forhold er tilføjet til forespørgslen.",
+riskNone:"Vælg ét eller flere punkter ovenfor – så samler vi en kort bemærkning til besigtigelsen.",
+riskItems:[
+  {id:"peel",title:"Gammel maling eller tapet slipper",hint:"Kan kræve afrensning eller pletspartling",note:"Mulig afrensning af løs maling/tapet"},
+  {id:"rake",title:"Mange vinduer / skråt lys på vægge",hint:"Skarp finish kræver ekstra forarbejde",note:"Vigtigt med plan overflade i skråt lys"},
+  {id:"newWall",title:"Ny væg, dør eller åbning",hint:"Kræver opmåling og konstruktionstjek",note:"Nye vægge/åbninger skal opmåles på stedet"},
+  {id:"b2bDocs",title:"B2B-faktura / aftale for firma",hint:"CVR, tidsplan eller særlig momsregel",note:"B2B-aftale / fakturadetaljer ønskes afklaret"}
+],
+
+cmt:"Privat vs. B2B / Underentreprise",cms:"Skift mellem privatkunde og erhverv/underentreprise for at se, hvordan vi typisk tilrettelægger forløbet.",
+cmpModes:[
+  {id:"privat",btn:"Privatkunde",title:"Renovering for private boligejere",lead:"Vi hjælper med lejligheder, huse og enkeltstående opgaver i København med én fast kontaktperson.",cells:[
+    {lbl:"Priser",val:"Viser overslag inkl. +25% moms"},
+    {lbl:"Opstart",val:"Efter besigtigelse og klar aftale"},
+    {lbl:"Fokus",val:"Rent hjem, pæn finish og aftalt tid"}
+  ]},
+  {id:"b2b",btn:"B2B / Underentreprise",title:"Samarbejde med entreprenører og byggefirmaer",lead:"Vi indgår som underentreprenør eller ekstra kapacitet på byggepladser under CVR 46769074.",cells:[
+    {lbl:"Aftaleform",val:"Skriftlig aftale, fast pris eller timepris"},
+    {lbl:"Moms (SKAT)",val:"25% moms eller omvendt betalingspligt (§ 46)"},
+    {lbl:"Udførelse",val:"Faglig indsats, tidsplan og orden på pladsen"}
+  ]}
+],
+
 rt:"Praktiske regler i Danmark & B2B",rs:"Kort og klart om aftaleform, moms og sikkerhed på byggepladsen.",
 rulesTabs:[
   {id:"b2b",btn:"B2B & Kontrakt",title:"B2B-aftaler & underentreprise",lead:"Vi arbejder både for private og som underentreprenør i Storkøbenhavn under CVR 46769074.",points:["Skriftlig aftale og tydelig opgavebeskrivelse før opstart","Mulighed for fast pris, stadeopdeling eller timepris","Fokus på aftalte tider, oprydning og ordentlig kommunikation"]},
   {id:"moms",btn:"Moms & § 46",title:"Moms (+25%) og omvendt betalingspligt",lead:"Privatkunder betaler altid priser inkl. 25% moms; ved B2B-byggeydelser kan særlige momsregler gælde.",points:["Standard 25% dansk moms på privatopgaver og almindelig fakturering","Ved byggeydelser mellem momsregistrerede virksomheder kan omvendt betalingspligt (Momsloven § 46) være relevant","Endelig momsbehandling følger gældende regler og konkret fakturagrundlag"]},
   {id:"apv",btn:"APV & Sikkerhed",title:"Arbejdsmiljø, APV & orden",lead:"Orden og sikkerhed på byggepladsen beskytter både medarbejdere, bygherre og naboer.",points:["Afdækning af gulve og inventar før arbejdet går i gang","Brug af relevante værnemidler og støvhåndtering ved slibning/skæring","Løbende oprydning og klar aflevering ved endt opgave"]}
 ]},
+
 en:{eb:"Copenhagen · Denmark",h1:"Your home,<br><span class='gold'>beautifully renovated.</span>",hp:"Interior renovation, facades and aerated blocks – from start to finish.",b1:"Calculate your price",b2:"Request a quote",pt:"Price list",ps:"All prices include +25% VAT (moms) – with a clear breakdown before VAT and +25% VAT.",pn:"Prices are updated to Copenhagen market rates (end of 2026) incl. +25% VAT (moms) and are indicative. Final price is agreed after a free site visit.",ct:"Price calculator",cs:"Choose services or pick a quick preset – see your price incl. +25% VAT instantly.",cb:"Send estimate as request",st:"B2B & Subcontracting",ss:"Luxe Renovation provides reliable skilled labour and formal subcontracts (AB Forenklet / AB 18) to contractors and construction companies.",s1h:"Team & capacity",s1p:"Experienced craftsmen for small and large construction sites in Greater Copenhagen.",s2h:"All interior trades",s2p:"Painting, skim coating, drywall, tiles, floors, facades and aerated blocks.",s3h:"Written B2B contract & SKAT-compliant",s3p:"Fixed price or hourly rate, CVR 46769074, invoicing with 25% VAT or reverse charge (Momsloven § 46).",sb:"Contact us about B2B cooperation",kt:"Request a quote",ks:"Fill in the form – we will get back to you as soon as possible.",fs:"Send request",fnote:"We will reply as soon as possible.",fn:"Name / Company (CVR)",fp:"Phone",fe:"Email",fa:"Project address",fm:"Describe the job",tabs:{int:"Interior",pk:"Full renovation",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},th:["Service","Unit","Labour","Materials","Price incl. +25% VAT"],nav:["Prices","Calculator","B2B / Subcontract","Contact"],sel:"Select type…",sub:"B2B / Subcontract",type:"Type",tot:["Total incl. +25% VAT","VAT (+25%)"],hin:"Hourly rate incl. +25% VAT",hl:"Handyman – services",hq:"Quick quote",cat:{int:"Interior renovation",pk:"Full renovations",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},kr:"DKK",per:"per",excl:"excl. VAT",plusMoms:"+25% VAT",clrBtn:"Clear",
 honestTitle:"Honest estimate breakdown",honestEmpty:"Enter quantities or pick a preset above – we will show how the budget breaks down into labour/materials, calculation allowance and +25% VAT.",
 honestNote:"Indicative estimate. Final price is confirmed after site inspection, substrate condition and written agreement (including reverse charge where applicable).",
@@ -373,9 +528,15 @@ lightModes:[
   {id:"warm",cls:"sim-warm",btn:"Warm evening light",title:"Warm interior lighting",desc:"Warm lighting creates a cosy tone, but uneven coverage or rushed prep shows up in softer shadows."},
   {id:"rake",cls:"sim-rake",btn:"Raking light (check)",title:"Raking light reveals the prep",desc:"Light coming at a sharp angle highlights skim coating, sanding and transitions. Proper prep is what makes the finish hold up."}
 ],
-bt:"Task scope builder (no fixed price before visit)",bs:"Pick the key parameters of your job – we format a clean brief for your request. Final pricing is confirmed after site inspection.",
+bt:"Task scope builder with visual example",bs:"Pick work and surface condition – preview a sample setup and send a clear brief to your request.",
 blWork:"Scope of work",blBase:"Current surface condition",blClient:"Client type",blTime:"Timeline",
-bWorkOpts:["Skim coating & painting walls/ceilings","Drywall & partition walls","Aerated concrete wall","Facade work","Handyman per hour / small tasks"],
+bWorkOpts:[
+  {val:"Skim coating & painting walls/ceilings",cls:"sc-paint",badge:"Example · Walls & ceiling",title:"Clean finish with protected edges",sub:"Even skim coating, sanding and neat painting without spills on floors or trim."},
+  {val:"Drywall & partition walls",cls:"sc-drywall",badge:"Example · Drywall & framing",title:"Partition framing and joint finishing",sub:"Accurate layout, framing, boards and taped/skimmed joints."},
+  {val:"Aerated concrete wall",cls:"sc-block",badge:"Example · Aerated block",title:"Masonry partition in aerated blocks",sub:"Level blockwork with staggered joints and a clean base for finishing."},
+  {val:"Facade work",cls:"sc-facade",badge:"Example · Facade",title:"Exterior surface and weather durability",sub:"Preparation, render/insulation and exterior coating suited to outdoor exposure."},
+  {val:"Handyman per hour / small tasks",cls:"sc-paint",badge:"Example · Handyman / hr",title:"Targeted tasks and adjustments",sub:"Mounting, minor repairs and practical site support by agreement."}
+],
 bBaseOpts:["Reasonably smooth / previously painted","Needs skim coating & repairs","Bare / raw surface","Unsure – needs site inspection"],
 bClientOpts:["Private homeowner","Business / B2B subcontract"],
 bTimeOpts:["As soon as possible","Within a few weeks","Flexible by agreement"],
@@ -383,14 +544,50 @@ bOutLbl:"Prepared job brief for your request:",
 bApplyBtn:"Insert brief into request form below",
 bAppliedMsg:"Job brief inserted into the form.",
 bPriceDisclaimer:"Final price is confirmed after site visit and measurement.",
+
+prt:"Room / site readiness checklist",prs:"Pick a setup to preview a prepared work area and check off readiness items before start.",
+prepApplyBtn:"Attach checklist to request",
+prepAppliedMsg:"Readiness checklist added to the form.",
+prepScenarios:[
+  {id:"room",btn:"Apartment / room",cls:"sc-paint",badge:"Example · Interior area",title:"Protected floors and clear access to walls",sub:"Floor protection along skirting and clear work zones before starting.",items:["Floors and fixed furniture are protected","Clear access to walls, ceilings and outlets","Power and water are accessible on site","Paint/materials are agreed or ready"]},
+  {id:"wall",btn:"Aerated block / partition",cls:"sc-block",badge:"Example · Partition wall",title:"Marked layout line and clear working width",sub:"Clear floor/ceiling reference line plus room for blocks and cutting.",items:["Wall position and dimensions are marked","No hidden cables/pipes in the way without notice","Space for materials and waste bags","Ventilation / airflow is possible"]},
+  {id:"facade",btn:"Facade / exterior",cls:"sc-facade",badge:"Example · Exterior area",title:"Clear access along facade and work space",sub:"Cleared ground along the wall and agreed access/scaffolding plan.",items:["Clear access along facade and plinth","Outdoor power/water arranged if needed","Protection and cleanup plan agreed","Weather and schedule aligned"]}
+],
+
+dkt:"On-site condition & risk check",dks:"Toggle any items that match your job – we will keep them in mind for the site visit.",
+riskApplyBtn:"Include selected notes in request",
+riskAppliedMsg:"Selected condition notes added to the form.",
+riskNone:"Select one or more items above to build a quick note for the site visit.",
+riskItems:[
+  {id:"peel",title:"Old paint or wallpaper peeling",hint:"May require scraping or spot skim coating",note:"Possible removal of peeling paint/wallpaper"},
+  {id:"rake",title:"Lots of windows / raking light on walls",hint:"Sharp finish requires thorough prep",note:"Important to check surface under raking light"},
+  {id:"newWall",title:"New wall, door or opening",hint:"Requires measurement and structure check",note:"New wall/opening needs on-site measurement"},
+  {id:"b2bDocs",title:"B2B invoice / company agreement",hint:"CVR, schedule or specific VAT handling",note:"B2B agreement / billing details to clarify"}
+],
+
+cmt:"Private vs. B2B / Subcontracting",cms:"Switch between private client and B2B subcontracting to see how we structure the workflow.",
+cmpModes:[
+  {id:"privat",btn:"Private client",title:"Renovation for private homeowners",lead:"We handle apartments, houses and focused jobs in Copenhagen with one direct point of contact.",cells:[
+    {lbl:"Pricing",val:"Estimates shown incl. +25% VAT"},
+    {lbl:"Start",val:"After site visit and clear agreement"},
+    {lbl:"Focus",val:"Tidy home, clean finish and agreed timing"}
+  ]},
+  {id:"b2b",btn:"B2B / Subcontracting",title:"Working with contractors and construction firms",lead:"We step in as subcontractor or extra capacity on site under CVR 46769074.",cells:[
+    {lbl:"Contract",val:"Written agreement, fixed price or hourly"},
+    {lbl:"VAT (SKAT)",val:"25% VAT or reverse charge (§ 46)"},
+    {lbl:"Execution",val:"Reliable labour, schedule and site order"}
+  ]}
+],
+
 rt:"Practical rules in Denmark & B2B",rs:"Clear overview of agreements, VAT and site safety.",
 rulesTabs:[
   {id:"b2b",btn:"B2B & Contract",title:"B2B agreements & subcontracting",lead:"We serve private clients and act as subcontractor in Greater Copenhagen under CVR 46769074.",points:["Written scope and clear agreement before work starts","Options for fixed price, milestone billing or hourly rate","Focus on agreed schedules, tidy sites and clear communication"]},
   {id:"moms",btn:"VAT & § 46",title:"VAT (+25%) and reverse charge",lead:"Private clients are quoted incl. 25% VAT; B2B construction services may follow specific VAT rules.",points:["Standard 25% Danish VAT applies to private jobs and standard billing","For construction services between VAT-registered businesses, reverse charge (Momsloven § 46) may apply","Final VAT treatment follows applicable rules and invoice details"]},
   {id:"apv",btn:"APV & Safety",title:"Workplace safety, APV & order",lead:"Site order and safety protect workers, clients and neighbouring areas alike.",points:["Floor and furniture protection before work begins","Use of appropriate PPE and dust control during sanding/cutting","Regular tidying and clean handover upon completion"]}
-]}};
+]};
 
-let lang="da",tab="int",xrRev=false,activePreset="",activeLight="day",activeRule="b2b";
+let lang="da",tab="int",xrRev=false,activePreset="",activeLight="day",activeRule="b2b",activePrep="room",activeCmp="privat";
+const checkedPrep={},selectedRisks={};
 const $=s=>document.querySelector(s),q={};
 const f=n=>Math.round(n).toLocaleString(lang=="da"?"da-DK":"en-GB");
 function basePrice(r,k){return (r[3]+r[4])*(k=="hr"?1:MARKUP)}
@@ -468,6 +665,10 @@ function renderLightSim(){
   $("#sim-desc").textContent=cur.desc;
   document.querySelectorAll("#light-btns [data-lm]").forEach(b=>b.onclick=()=>{activeLight=b.dataset.lm;renderLightSim()});
 }
+function getSelectedWorkObj(){
+  const t=L[lang],val=$("#b-work").value;
+  return t.bWorkOpts.find(o=>o.val===val)||t.bWorkOpts[0];
+}
 function buildBriefText(){
   const t=L[lang];
   const w=$("#b-work").value,b=$("#b-base").value,c=$("#b-client").value,tm=$("#b-time").value;
@@ -477,25 +678,95 @@ function renderTaskBuilder(){
   const t=L[lang];
   const prev={w:$("#b-work").value,b:$("#b-base").value,c:$("#b-client").value,tm:$("#b-time").value};
   $("#bl-work").textContent=t.blWork;$("#bl-base").textContent=t.blBase;$("#bl-client").textContent=t.blClient;$("#bl-time").textContent=t.blTime;
-  $("#b-work").innerHTML=t.bWorkOpts.map(x=>`<option>${x}</option>`).join("");
+  $("#b-work").innerHTML=t.bWorkOpts.map(o=>`<option value="${o.val}">${o.val}</option>`).join("");
   $("#b-base").innerHTML=t.bBaseOpts.map(x=>`<option>${x}</option>`).join("");
   $("#b-client").innerHTML=t.bClientOpts.map(x=>`<option>${x}</option>`).join("");
   $("#b-time").innerHTML=t.bTimeOpts.map(x=>`<option>${x}</option>`).join("");
-  if(prev.w&&t.bWorkOpts.includes(prev.w))$("#b-work").value=prev.w;
+  if(prev.w&&t.bWorkOpts.some(o=>o.val===prev.w))$("#b-work").value=prev.w;
   if(prev.b&&t.bBaseOpts.includes(prev.b))$("#b-base").value=prev.b;
   if(prev.c&&t.bClientOpts.includes(prev.c))$("#b-client").value=prev.c;
   if(prev.tm&&t.bTimeOpts.includes(prev.tm))$("#b-time").value=prev.tm;
   $("#b-out-lbl").textContent=t.bOutLbl;
   $("#b-apply-btn").textContent=t.bApplyBtn;
-  const syncOut=()=>{$("#b-out-txt").textContent=buildBriefText()};
-  ["#b-work","#b-base","#b-client","#b-time"].forEach(s=>{$(s).onchange=syncOut});
+
+  const syncAll=()=>{
+    const wObj=getSelectedWorkObj();
+    $("#b-mock").className="mock-scene "+wObj.cls;
+    $("#b-mock-badge").textContent=wObj.badge;
+    $("#b-mock-title").textContent=wObj.title;
+    $("#b-mock-sub").textContent=`${wObj.sub} · ${$("#b-base").value}`;
+    $("#b-out-txt").textContent=buildBriefText();
+  };
+  ["#b-work","#b-base","#b-client","#b-time"].forEach(s=>{$(s).onchange=syncAll});
   $("#b-apply-btn").onclick=()=>{
     const txt=buildBriefText();
     $("#m").value=$("#m").value?$("#m").value+"\n\n"+txt:txt;
     $("#fnote").textContent=t.bAppliedMsg;
     $("#kontakt").scrollIntoView({behavior:"smooth"});
   };
-  syncOut();
+  syncAll();
+}
+function renderPrepRoom(){
+  const t=L[lang],scens=t.prepScenarios;
+  const cur=scens.find(s=>s.id===activePrep)||scens[0];
+  $("#prep-modes").innerHTML=scens.map(s=>`<button type="button" class="p-mode ${s.id===cur.id?"on":""}" data-pm="${s.id}">${s.btn}</button>`).join("");
+  $("#prep-mock").className="mock-scene "+cur.cls;
+  $("#prep-mock-badge").textContent=cur.badge;
+  $("#prep-mock-title").textContent=cur.title;
+  $("#prep-mock-sub").textContent=cur.sub;
+  $("#prep-apply-btn").textContent=t.prepApplyBtn;
+
+  const doneCount=cur.items.filter((_,idx)=>Boolean(checkedPrep[cur.id+"_"+idx])).length;
+  const pct=cur.items.length?Math.round((doneCount/cur.items.length)*100):0;
+  $("#prep-pct").textContent=pct+"%";
+  $("#prep-fill").style.width=pct+"%";
+
+  $("#prep-list").innerHTML=cur.items.map((txt,idx)=>{
+    const key=cur.id+"_"+idx;
+    const isDone=Boolean(checkedPrep[key]);
+    return `<label class="chk-item ${isDone?"done":""}"><input type="checkbox" data-pk="${key}" ${isDone?"checked":""}><span>${txt}</span></label>`;
+  }).join("");
+
+  document.querySelectorAll("#prep-modes [data-pm]").forEach(b=>b.onclick=()=>{activePrep=b.dataset.pm;renderPrepRoom()});
+  document.querySelectorAll("#prep-list input[type='checkbox']").forEach(ch=>{
+    ch.onchange=()=>{checkedPrep[ch.dataset.pk]=ch.checked;renderPrepRoom()};
+  });
+  $("#prep-apply-btn").onclick=()=>{
+    const summary=cur.items.map((txt,idx)=>`[${checkedPrep[cur.id+"_"+idx]?"x":" "}] ${txt}`).join("\n");
+    const block=`${cur.btn} (${pct}%):\n${summary}`;
+    $("#m").value=$("#m").value?$("#m").value+"\n\n"+block:block;
+    $("#fnote").textContent=t.prepAppliedMsg;
+    $("#kontakt").scrollIntoView({behavior:"smooth"});
+  };
+}
+function renderRiskDetector(){
+  const t=L[lang];
+  $("#risk-apply-btn").textContent=t.riskApplyBtn;
+  $("#risk-grid").innerHTML=t.riskItems.map(r=>{
+    const on=Boolean(selectedRisks[r.id]);
+    return `<button type="button" class="risk-card ${on?"on":""}" data-rk="${r.id}"><b>${on?"✓ ":""}${r.title}</b><small>${r.hint}</small></button>`;
+  }).join("");
+  document.querySelectorAll("#risk-grid [data-rk]").forEach(b=>{
+    b.onclick=()=>{selectedRisks[b.dataset.rk]=!selectedRisks[b.dataset.rk];renderRiskDetector()};
+  });
+  const chosen=t.riskItems.filter(r=>selectedRisks[r.id]);
+  $("#risk-advice").textContent=chosen.length
+    ? chosen.map(r=>"• "+r.note).join(" · ")
+    : t.riskNone;
+  $("#risk-apply-btn").onclick=()=>{
+    if(!chosen.length)return;
+    const noteLine=chosen.map(r=>`- ${r.note}`).join("\n");
+    $("#m").value=$("#m").value?$("#m").value+"\n\n"+noteLine:noteLine;
+    $("#fnote").textContent=t.riskAppliedMsg;
+    $("#kontakt").scrollIntoView({behavior:"smooth"});
+  };
+}
+function renderModeCompare(){
+  const t=L[lang],modes=t.cmpModes;
+  const cur=modes.find(m=>m.id===activeCmp)||modes[0];
+  $("#cmp-tabs").innerHTML=modes.map(m=>`<button type="button" class="cmp-tab ${m.id===cur.id?"on":""}" data-cm="${m.id}">${m.btn}</button>`).join("");
+  $("#cmp-card").innerHTML=`<h3>${cur.title}</h3><p style="margin:0;color:var(--mu)">${cur.lead}</p><div class="cmp-rows">${cur.cells.map(c=>`<div class="cmp-cell"><span>${c.lbl}</span><b>${c.val}</b></div>`).join("")}</div>`;
+  document.querySelectorAll("#cmp-tabs [data-cm]").forEach(b=>b.onclick=()=>{activeCmp=b.dataset.cm;renderModeCompare()});
 }
 function renderRules(){
   const t=L[lang],tabs=t.rulesTabs;
@@ -520,7 +791,7 @@ renderPresets();
 let c="";for(const k in D){c+=`<details ${k=="int"?"open":""}><summary>${t.cat[k]}</summary>`;D[k].forEach((r,j)=>c+=`<div class="row"><div>${r[i]}<small>${f(P(r,k))} ${t.kr} / ${r[2]} (${t.plusMoms})</small></div><input type="number" inputmode="decimal" min="0" placeholder="${r[2]}" data-k="${k}${j}" value="${q[k+j]||""}"></div>`);c+="</details>"}
 $("#cl").innerHTML=c;document.querySelectorAll("#cl input").forEach(e=>e.oninput=()=>{activePreset="";q[e.dataset.k]=Math.max(0,+e.value||0);calc()});
 $("#ty").innerHTML=`<option value="">${t.sel}</option>`+Object.keys(t.cat).map(k=>`<option>${t.cat[k]}</option>`).join("")+`<option>${t.sub}</option>`;
-renderXray();renderLightSim();renderTaskBuilder();renderRules();calc()}
+renderXray();renderLightSim();renderTaskBuilder();renderPrepRoom();renderRiskDetector();renderModeCompare();renderRules();calc()}
 $("#xr-slider").oninput=renderXray;
 $("#xm-peel").onclick=()=>{xrRev=false;$("#xm-peel").classList.add("on");$("#xm-build").classList.remove("on");renderXray()};
 $("#xm-build").onclick=()=>{xrRev=true;$("#xm-build").classList.add("on");$("#xm-peel").classList.remove("on");renderXray()};
