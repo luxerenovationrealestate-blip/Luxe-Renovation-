@@ -18,11 +18,13 @@ button,select,input,textarea{font:inherit;color:var(--tx)}
 .tab{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:500;font-size:14px}
 .tab.on{background:var(--g);color:#f4ecd9;border-color:var(--g)}
 .shifts-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
-.shifts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.shifts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
 .shift-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .shift-card b{font-size:14px;display:block}
-.shift-card small{font-size:12px;color:var(--mu)}
+.shift-card small{font-size:12px;color:var(--mu);display:block}
 .shift-hrs{font-size:17px;font-weight:700;color:var(--gold);white-space:nowrap}
+.shift-recent{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:6px;font-size:12.5px}
+.shift-recent-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 10px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}.bar input{flex:1;min-width:180px;width:auto}.bar select{width:auto}
 .c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
@@ -74,7 +76,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 </div>
 
 <div class="w">
-<div class="top"><div><h1>Клиентская база & B2B</h1><div class="sub">Luxe Renovation · CVR 46769074 · видна только вам</div></div>
+<div class="top"><div><h1>Клиентская база & B2B</h1><div class="sub">Luxe Renovation · CVR 46769074 · синхронизировано с PWA и Сменами</div></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
   <a class="b o s" style="text-decoration:none;display:inline-block" href="index.html">← Сайт</a>
   <a class="b g s" style="text-decoration:none;display:inline-block" href="finance.html">💰 Бухгалтерия & Договоры</a>
@@ -102,7 +104,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 <div class="shifts-box" id="admin-shifts-box">
   <div class="r">
     <div>
-      <strong style="font-family:Georgia,serif;font-size:18px">⏱️ Смены со Стафа (time_logs)</strong>
+      <strong style="font-family:Georgia,serif;font-size:18px">⏱️ Смены сотрудников (синхронно: Стаф + PWA)</strong>
       <div class="sub" id="admin-shifts-sub">Загрузка смен...</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -111,6 +113,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
     </div>
   </div>
   <div class="shifts-grid" id="admin-shifts-grid"></div>
+  <div class="shift-recent" id="admin-shifts-recent" style="display:none"></div>
 </div>
 
 <div id="view-clients">
@@ -329,7 +332,7 @@ const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
 $("#fv").innerHTML=opt(SV);$("#ft").innerHTML=opt(ST);$("#fo").innerHTML=opt(SO);
 $("#fs").innerHTML=`<option value="">Все статусы</option>`+opt(ST);
 
-let clientsData={}, leadsData={}, contractsList=[], projectsList=[], timeLogsList=[], expensesList=[], payslipsList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
+let clientsData={}, leadsData={}, contractsList=[], projectsList=[], shiftBuckets={}, timeLogsList=[], expensesList=[], payslipsList=[], rows=[], editId=null, editProjId=null, activeTab="clients", unsubs = [];
 const fmt=n=>Math.round(n).toLocaleString("da-DK");
 
 const shiftsMonthEl = $("#shifts-month");
@@ -338,10 +341,103 @@ if (shiftsMonthEl) {
   shiftsMonthEl.onchange = drawAdminShifts;
 }
 
-try {
-  const backup = JSON.parse(localStorage.getItem("luxe_logs_backup") || "[]");
-  if (Array.isArray(backup) && backup.length) timeLogsList = backup;
-} catch {}
+// Универсальная нормализация записей смен из обоих сайтов (stafftime.html и PWA-приложения)
+function toTimestamp(val) {
+  if (!val) return 0;
+  if (typeof val === "number") return val > 1e12 ? val : val * 1000;
+  if (typeof val === "object") {
+    if (typeof val.toMillis === "function") return val.toMillis();
+    if (typeof val.seconds === "number") return val.seconds * 1000;
+  }
+  const s = String(val).trim();
+  const dm = s.match(/^(\d{2})\.(\d{2})\.(\d{4})(?:[\s,T]+(\d{2}):(\d{2})(?::(\d{2}))?)?/);
+  if (dm) {
+    return new Date(Number(dm[3]), Number(dm[2]) - 1, Number(dm[1]), Number(dm[4] || 0), Number(dm[5] || 0), Number(dm[6] || 0)).getTime();
+  }
+  const parsed = Date.parse(s);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function normalizeIsoDate(rawDate, fallbackTs) {
+  if (rawDate) {
+    const s = String(rawDate).trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    const dm = s.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+    if (dm) return `${dm[3]}-${dm[2]}-${dm[1]}`;
+  }
+  if (fallbackTs > 0) {
+    const d = new Date(fallbackTs);
+    if (!Number.isNaN(d.getTime())) {
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+  }
+  return "";
+}
+
+function parseDurationHours(item) {
+  const sec = Number(item.durationSec ?? item.seconds ?? item.elapsedSeconds ?? 0);
+  if (sec > 0) return sec / 3600;
+  const ms = Number(item.durationMs ?? item.elapsedMs ?? 0);
+  if (ms > 0) return ms / 3600000;
+  const hrs = Number(item.hours ?? item.totalHours ?? 0);
+  if (hrs > 0) return hrs;
+  const durStr = String(item.duration ?? item.elapsed ?? item.totalTime ?? "").trim();
+  const hms = durStr.match(/^(\d+):(\d{2})(?::(\d{2}))?$/);
+  if (hms) {
+    return Number(hms[1]) + Number(hms[2]) / 60 + Number(hms[3] || 0) / 3600;
+  }
+  const startTs = toTimestamp(item.startTime ?? item.startedAt ?? item.start);
+  const endTs = toTimestamp(item.endTime ?? item.endedAt ?? item.end ?? item.finishedAt);
+  if (startTs > 0 && endTs > startTs) {
+    return (endTs - startTs) / 3600000;
+  }
+  return 0;
+}
+
+function normalizeShiftRecord(raw, id, colName) {
+  const created = toTimestamp(raw.created ?? raw.createdAt ?? raw.timestamp ?? raw.startTime ?? raw.startedAt ?? raw.endTime ?? raw.date);
+  const date = normalizeIsoDate(raw.date ?? raw.day ?? raw.workDate ?? raw.startTime ?? raw.createdAt, created);
+  const employee = String(
+    raw.employee ?? raw.worker ?? raw.workerName ?? raw.userName ?? raw.staff ?? raw.name ?? raw.email ?? "Без имени"
+  ).trim();
+  const siteAddress = String(
+    raw.siteAddress ?? raw.address ?? raw.object ?? raw.objectName ?? raw.site ?? raw.location ?? ""
+  ).trim();
+  const directHours = parseDurationHours(raw);
+  return {
+    ...raw,
+    id: `${colName}_${id}`,
+    rawId: id,
+    _col: colName,
+    employee: employee || "Без имени",
+    date,
+    siteAddress,
+    projectId: raw.projectId || raw.objectId || "",
+    action: raw.action || (directHours > 0 ? "Смена" : ""),
+    directHours,
+    created: created || Date.now()
+  };
+}
+
+function rebuildAllTimeLogs() {
+  const merged = new Map();
+  Object.values(shiftBuckets).forEach(arr => {
+    arr.forEach(item => merged.set(item.id, item));
+  });
+  try {
+    const backup = JSON.parse(localStorage.getItem("luxe_logs_backup") || "[]");
+    if (Array.isArray(backup)) {
+      backup.forEach((raw, idx) => {
+        const norm = normalizeShiftRecord(raw, raw.id || `loc_${idx}`, "local");
+        if (!merged.has(norm.id)) merged.set(norm.id, norm);
+      });
+    }
+  } catch {}
+  timeLogsList = Array.from(merged.values()).sort((a, b) => (b.created || 0) - (a.created || 0));
+}
+
+rebuildAllTimeLogs();
 
 const savedRate = localStorage.getItem("luxe_proj_hour_rate");
 if (savedRate !== null && $("#hour-rate-inp")) $("#hour-rate-inp").value = savedRate;
@@ -458,7 +554,11 @@ function draw(){
 }
 
 function calcDayShiftHours(dayLogs) {
-  const sorted = [...dayLogs].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
+  const directItems = dayLogs.filter(x => Number(x.directHours || 0) > 0);
+  const punchItems = dayLogs.filter(x => ["Приход", "Обед", "Уход"].includes(x.action));
+  let directHrs = directItems.reduce((sum, x) => sum + Number(x.directHours || 0), 0);
+
+  const sorted = [...punchItems].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
   let workStart = null, breakStart = null, breakMs = 0, totalMs = 0;
   for (const item of sorted) {
     const t = Number(item.created || 0);
@@ -481,26 +581,24 @@ function calcDayShiftHours(dayLogs) {
     const endRef = breakStart !== null ? breakStart : Date.now();
     totalMs += Math.max(0, Math.min(Math.max(0, endRef - workStart) - breakMs, 14 * 3600000));
   }
-  return totalMs / 3600000;
+  return directHrs + (totalMs / 3600000);
 }
 
 function drawAdminShifts() {
   const grid = $("#admin-shifts-grid");
+  const recentBox = $("#admin-shifts-recent");
   const sub = $("#admin-shifts-sub");
   if (!grid || !sub) return;
 
   const m = shiftsMonthEl?.value || new Date().toISOString().slice(0, 7);
-  const filtered = timeLogsList.filter(l => {
-    const dStr = l.date || (l.created ? new Date(Number(l.created)).toISOString().slice(0, 10) : "");
-    return !m || dStr.startsWith(m);
-  });
+  const filtered = timeLogsList.filter(l => !m || (l.date || "").startsWith(m));
 
-  sub.textContent = `Период: ${m} · Отметок: ${filtered.length}`;
+  sub.textContent = `Период: ${m} · Записей: ${filtered.length}`;
 
   const byEmpDate = {};
   for (const l of filtered) {
     const emp = (l.employee || "Без имени").trim();
-    const dStr = l.date || (l.created ? new Date(Number(l.created)).toISOString().slice(0, 10) : "unknown");
+    const dStr = l.date || "unknown";
     byEmpDate[emp] = byEmpDate[emp] || {};
     byEmpDate[emp][dStr] = byEmpDate[emp][dStr] || [];
     byEmpDate[emp][dStr].push(l);
@@ -517,6 +615,22 @@ function drawAdminShifts() {
         return `<div class="shift-card"><div><b>${esc(emp)}</b><small>Смен: ${cnt}</small></div><div class="shift-hrs">${(Math.round(hrs * 10) / 10).toFixed(1)} ч</div></div>`;
       }).join("")
     : `<div class="sub">За ${esc(m)} отметок смен пока нет.</div>`;
+
+  if (recentBox) {
+    const lastItems = filtered.slice(0, 5);
+    if (lastItems.length) {
+      recentBox.style.display = "grid";
+      recentBox.innerHTML = lastItems.map(l => {
+        const durLabel = l.directHours > 0
+          ? `${(Math.round(l.directHours * 10) / 10).toFixed(1)} ч`
+          : esc(l.action || "");
+        return `<div class="shift-recent-row"><span><b>${esc(l.employee)}</b> · ${esc(l.date)} ${esc(l.time || "")}${l.siteAddress ? ` · 📍 ${esc(l.siteAddress)}` : ""}</span><strong style="color:var(--gold)">${durLabel}</strong></div>`;
+      }).join("");
+    } else {
+      recentBox.style.display = "none";
+      recentBox.innerHTML = "";
+    }
+  }
 }
 
 // ================= ЭТАП 3 + ЭТАП 5 + HR + ЭТАП 6 + ЭТАП 7 =================
@@ -583,7 +697,7 @@ function calcProjectEconomics(proj) {
 
   const byKey = {};
   for (const l of matchingLogs) {
-    const dKey = l.date || new Date(Number(l.created || 0)).toISOString().slice(0, 10);
+    const dKey = l.date || normalizeIsoDate("", l.created);
     const k = `${l.employee || "emp"}__${dKey}`;
     byKey[k] = byKey[k] || [];
     byKey[k].push(l);
@@ -610,7 +724,7 @@ function calcProjectEconomics(proj) {
     if (alreadyInExp) return sum;
     const workedOnProj = (ps.projectId && ps.projectId === proj.id) || matchingLogs.some(l => {
       const sameEmp = String(l.employee || "").trim().toLowerCase() === empName;
-      const dStr = l.date || new Date(Number(l.created || 0)).toISOString().slice(0, 10);
+      const dStr = l.date || normalizeIsoDate("", l.created);
       return sameEmp && (!period || dStr.startsWith(period));
     });
     return workedOnProj ? sum + Number(ps.totalEmployerCost || 0) : sum;
@@ -1529,6 +1643,7 @@ function clearSubscriptions() {
   leadsData = {};
   contractsList = [];
   projectsList = [];
+  shiftBuckets = {};
   timeLogsList = [];
   expensesList = [];
   payslipsList = [];
@@ -1566,15 +1681,16 @@ onAuthStateChanged(auth, user => {
           drawProjects();
         }, e => console.log("Projects info:", e));
 
-        const u5 = onSnapshot(collection(db, "time_logs"), s => {
-          const cloudLogs = s.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (cloudLogs.length > 0 || s.metadata.fromCache === false) {
-            timeLogsList = cloudLogs;
-            try { localStorage.setItem("luxe_logs_backup", JSON.stringify(timeLogsList)); } catch {}
-          }
-          drawAdminShifts();
-          if (activeTab === "projects") drawProjects();
-        }, e => console.log("Time logs info:", e));
+        // Подписываемся сразу на все коллекции смен (и из stafftime.html, и из PWA-приложения)
+        const shiftCols = ["time_logs", "shifts", "work_logs", "work_shifts"];
+        const shiftUnsubs = shiftCols.map(colName =>
+          onSnapshot(collection(db, colName), s => {
+            shiftBuckets[colName] = s.docs.map(d => normalizeShiftRecord(d.data(), d.id, colName));
+            rebuildAllTimeLogs();
+            drawAdminShifts();
+            if (activeTab === "projects") drawProjects();
+          }, e => console.log(`Shift col (${colName}) info:`, e))
+        );
 
         const u6 = onSnapshot(collection(db, "expenses"), s => {
           expensesList = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1586,7 +1702,7 @@ onAuthStateChanged(auth, user => {
           if (activeTab === "projects") drawProjects();
         }, e => console.log("Payslips info:", e));
 
-        unsubs = [u1, u2, u3, u4, u5, u6, u7];
+        unsubs = [u1, u2, u3, u4, ...shiftUnsubs, u6, u7];
       }
     } else {
       signOut(auth);
