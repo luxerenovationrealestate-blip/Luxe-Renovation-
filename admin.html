@@ -23,6 +23,10 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 .c h3{margin:0 0 2px;font:600 19px Georgia,serif}.c a{color:var(--gold);text-decoration:none}.c .m{color:var(--mu);font-size:13px;margin:2px 0}
 .r{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .c select{width:auto;padding:5px 8px;font-size:13px}.c p{margin:8px 0 0;white-space:pre-wrap}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--gold)}
+.badge.ok{color:#15803d;border-color:#15803d55;background:#15803d12}
+.badge.warn{color:#b9770e;border-color:#b9770e55;background:#b9770e12}
+.badge.late{color:#c0392b;border-color:#c0392b55;background:#c0392b12}
 .bk{margin:8px 0 0;padding:8px 12px;background:var(--bg);border-left:3px solid var(--gold);border-radius:6px;font-size:13px;color:var(--tx)}
 .cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .cost-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px}
@@ -132,6 +136,25 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
     </div>
     <div><label>Бюджет / Сумма, kr</label><input id="p-budget" type="number" min="0" step="any" placeholder="0"></div>
     <div><label>Дедлайн / Сдача</label><input id="p-deadline" type="date"></div>
+  </div>
+  <div class="three">
+    <div><label>Шаблон этапов работ</label>
+      <select id="p-template">
+        <option value="">— Без шаблона —</option>
+        <option value="paint">🎨 Шпаклёвка и покраска</option>
+        <option value="cosmetic">🏠 Косметический ремонт</option>
+        <option value="tile">🚿 Плитка и санузел</option>
+        <option value="drywall">🧱 Гипсокартон и перегородки</option>
+      </select>
+    </div>
+    <div><label>Срок оплаты (Forfaldsdato)</label><input id="p-due" type="date"></div>
+    <div><label>Статус оплаты</label>
+      <select id="p-pay-st">
+        <option value="unpaid">Ожидает оплаты</option>
+        <option value="partial">Частично оплачено</option>
+        <option value="paid">Оплачено</option>
+      </select>
+    </div>
   </div>
   <div>
     <label>Этапы работ (по одному на строку — можно отметить выполнение прямо в карточке)</label>
@@ -273,6 +296,13 @@ const ST=["Новая заявка","Осмотр назначен","Предл�
 SV=["Внутренняя отделка","Комплексный ремонт","Фасад","Газоблок","Мастер на час","Субподряд","Другое"],
 SO=["Сайт","Телефон","Рекомендация","Субподряд","Другое"];
 
+const STAGE_TEMPLATES = {
+  paint: ["Укрытие пола и мебели плёнкой", "Шпаклёвка и шлифовка стен/потолков", "Грунтовка и покраска в 2 слоя", "Уборка и сдача объекта"],
+  cosmetic: ["Демонтаж и подготовка поверхностей", "Шпаклёвка и покраска", "Укладка напольного покрытия и плинтусов", "Сдача объекта заказчику"],
+  tile: ["Подготовка и гидроизоляция", "Укладка плитки (стены/пол)", "Затирка швов и герметизация", "Финишная уборка"],
+  drywall: ["Разметка и монтаж каркаса", "Обшивка гипсокартоном", "Заделка швов и шпаклёвка", "Подготовка под отделку"]
+};
+
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
 
@@ -396,12 +426,37 @@ function draw(){
   });
 }
 
-// ================= ЭТАП 3 + ЭТАП 5 + HR + ЭТАП 6 =================
+// ================= ЭТАП 3 + ЭТАП 5 + HR + ЭТАП 6 + ЭТАП 7 =================
 function calcProjProgress(proj) {
   const stages = Array.isArray(proj.stages) ? proj.stages : [];
   if (!stages.length) return 0;
   const done = stages.filter(s => s && s.done).length;
   return Math.round((done / stages.length) * 100);
+}
+
+function getProjPaymentBadge(proj) {
+  const st = proj.paymentStatus || "unpaid";
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const isOverdue = st !== "paid" && proj.dueDate && String(proj.dueDate) < todayStr;
+  if (st === "paid") return `<span class="badge ok">💳 Оплачено</span>`;
+  if (isOverdue) return `<span class="badge late">⚠️ Просрочено (до ${esc(proj.dueDate)})</span>`;
+  if (st === "partial") return `<span class="badge warn">⏳ Частично оплачено${proj.dueDate ? ` · до ${esc(proj.dueDate)}` : ""}</span>`;
+  return `<span class="badge">${proj.dueDate ? `Оплата до ${esc(proj.dueDate)}` : "Ожидает оплаты"}</span>`;
+}
+
+async function toggleProjPayment(projId) {
+  const proj = projectsList.find(p => p.id === projId);
+  if (!proj) return;
+  const nextStatus = (proj.paymentStatus || "unpaid") === "paid" ? "unpaid" : "paid";
+  try {
+    await updateDoc(doc(db, "projects", projId), {
+      paymentStatus: nextStatus,
+      paidAt: nextStatus === "paid" ? new Date().toISOString().slice(0, 10) : "",
+      updated: Date.now()
+    });
+  } catch (err) {
+    alert("Ошибка смены статуса оплаты: " + (err.message || err.code));
+  }
 }
 
 function calcDayShiftHours(dayLogs) {
@@ -459,7 +514,6 @@ function calcProjectEconomics(proj) {
     return matched ? sum + Number(e.amount || e.amountGross || 0) : sum;
   }, 0));
 
-  // Учитываем зарплаты из hr.html (payslips), если они не дублируются в expenses
   const hrExtraCost = Math.round(payslipsList.reduce((sum, ps) => {
     const empName = String(ps.employeeName || "").trim().toLowerCase();
     const period = String(ps.period || "");
@@ -469,7 +523,7 @@ function calcProjectEconomics(proj) {
       return sup.includes("зарплата") && empName && sup.includes(empName) && (!period || dt.startsWith(period));
     });
     if (alreadyInExp) return sum;
-    const workedOnProj = matchingLogs.some(l => {
+    const workedOnProj = (ps.projectId && ps.projectId === proj.id) || matchingLogs.some(l => {
       const sameEmp = String(l.employee || "").trim().toLowerCase() === empName;
       const dStr = l.date || new Date(Number(l.created || 0)).toISOString().slice(0, 10);
       return sameEmp && (!period || dStr.startsWith(period));
@@ -494,6 +548,8 @@ function openProjModal(proj = null, fromClient = null) {
     $("#p-status").value = proj.status || "В работе";
     $("#p-budget").value = proj.budget ?? "";
     $("#p-deadline").value = proj.deadline || "";
+    $("#p-due").value = proj.dueDate || "";
+    $("#p-pay-st").value = proj.paymentStatus || "unpaid";
     $("#p-stages").value = (proj.stages || []).map(s => s.title).join("\n");
     $("#p-notes").value = proj.notes || "";
   } else if (fromClient) {
@@ -502,17 +558,26 @@ function openProjModal(proj = null, fromClient = null) {
     $("#p-status").value = "В работе";
     $("#p-budget").value = fromClient.amount || "";
     $("#p-deadline").value = fromClient.next || "";
+    $("#p-due").value = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+    $("#p-pay-st").value = "unpaid";
     const defaultStages = fromClient.breakdown
       ? fromClient.breakdown.split(";").map(x => x.trim()).filter(Boolean)
       : ["Подготовка объекта", "Основные работы", "Сдача и приёмка заказчиком"];
     $("#p-stages").value = defaultStages.join("\n");
     $("#p-notes").value = fromClient.notes || "";
   } else {
+    $("#p-due").value = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
     $("#p-stages").value = "Подготовка и защита поверхностей\nОсновные работы\nСдача и приёмка заказчиком";
   }
 
   $("#ov-proj").classList.add("on");
 }
+
+$("#p-template").onchange = e => {
+  const tpl = STAGE_TEMPLATES[e.target.value];
+  if (!tpl) return;
+  $("#p-stages").value = tpl.join("\n");
+};
 
 $("#new-proj").onclick = () => openProjModal(null, null);
 $("#pcx").onclick = () => $("#ov-proj").classList.remove("on");
@@ -538,6 +603,8 @@ $("#fm-proj").onsubmit = async e => {
     status: $("#p-status").value,
     budget: Number($("#p-budget").value) || 0,
     deadline: $("#p-deadline").value,
+    dueDate: $("#p-due").value || "",
+    paymentStatus: $("#p-pay-st").value || "unpaid",
     stages,
     notes: $("#p-notes").value.trim(),
     updated: Date.now()
@@ -732,11 +799,12 @@ function drawProjects() {
     const doneCount = stages.filter(s => s.done).length;
     const econ = calcProjectEconomics(p);
     const marginCls = econ.margin >= 0 ? "margin-pos" : "margin-neg";
+    const isPaid = (p.paymentStatus || "unpaid") === "paid";
     return `
       <div class="c">
         <div class="r">
           <div>
-            <h3>🏗️ ${esc(p.address)}</h3>
+            <h3>🏗️ ${esc(p.address)} ${getProjPaymentBadge(p)}</h3>
             <div class="m">Заказчик: <b>${esc(p.client)}</b>${p.deadline ? ` · Сдача: <b>${esc(p.deadline)}</b>` : ""}</div>
           </div>
           <div style="text-align:right">
@@ -786,6 +854,7 @@ function drawProjects() {
             ${["Планирование","В работе","Сдача объекта","Завершён"].map(st => `<option ${st === p.status ? "selected" : ""}>${st}</option>`).join("")}
           </select>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="b ${isPaid ? "o" : "g"} s btn-proj-pay" data-id="${esc(p.id)}">${isPaid ? "↩ Снять оплату" : "💳 Оплачено"}</button>
             <button type="button" class="b g s btn-proj-act" data-id="${esc(p.id)}">📋 Акт сдачи</button>
             <button type="button" class="b o s btn-proj-status" data-id="${esc(p.id)}">🔗 Заказчику</button>
             <button type="button" class="b o s btn-proj-edit" data-id="${esc(p.id)}">Изменить</button>
@@ -796,6 +865,9 @@ function drawProjects() {
     `;
   }).join("") : `<div class="empty">${projectsList.length ? "Ничего не найдено" : "Объектов пока нет. Нажмите «🏗️ + Объект»."}</div>`;
 
+  document.querySelectorAll(".btn-proj-pay").forEach(el => {
+    el.onclick = () => toggleProjPayment(el.dataset.id);
+  });
   document.querySelectorAll(".chk-stage").forEach(el => {
     el.onchange = () => toggleStageDone(el.dataset.pid, el.dataset.sid);
   });
