@@ -73,6 +73,33 @@ nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);
 .sc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;text-decoration:none;color:inherit;transition:.25s}.sc:hover{transform:translateY(-4px);box-shadow:0 18px 40px #12302a1a;border-color:var(--gold)}
 .sc span{color:var(--gold);font:600 15px 'Cormorant Garamond',serif;letter-spacing:2px}.sc h3{font-size:28px;margin:8px 0}.sc p{margin:0;color:var(--mu);font-size:15px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px}.st b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--g);color:#d9b877;font:600 20px 'Cormorant Garamond',serif;margin-bottom:12px}.st h3{font-size:23px}.st p{color:var(--mu);font-size:15px;margin:4px 0 0}
+
+/* Рентген стены */
+.xray-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.xray-stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 34px #12302a0d}
+.wall-vp{position:relative;height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:ew-resize;user-select:none}
+.w-layer{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:clip-path .06s linear}
+.w-base{background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 36px),repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 72px),linear-gradient(160deg,#68635b,#47433d);color:#f8f5ef}
+.w-primer{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 6px,transparent 6px 12px),linear-gradient(155deg,#2a5246,#18362e);color:#f4ecd9}
+.w-putty{background:linear-gradient(150deg,#e6e0d4,#c8c0b1);color:#1c2622}
+.w-finish{background:linear-gradient(145deg,#193d35,#12302a);color:#f4ecd9}
+.w-chip{align-self:flex-start;background:rgba(18,48,42,.86);color:#e3c585;border:1px solid rgba(227,197,133,.35);padding:4px 12px;border-radius:99px;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase}
+.w-cap b{display:block;font:600 22px 'Cormorant Garamond',Georgia,serif;margin-bottom:3px}
+.w-cap span{font-size:14px;opacity:.92}
+.xray-ctrl{margin-top:14px}
+.xray-ctrl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mu);margin-bottom:8px}
+.xray-ctrl input[type="range"]{width:100%;accent-color:var(--gold);cursor:pointer;padding:0;border:0;background:transparent}
+.xray-modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.xm-btn{background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:6px 14px;border-radius:99px;font:400 13px Inter,sans-serif;cursor:pointer}
+.xm-btn.on{background:var(--g);border-color:var(--g);color:#f4ecd9}
+.xray-list{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px}
+.xl-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:.2s}
+.xl-item.on{border-color:var(--gold);background:#fff}
+.xl-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
+.xl-top b{font-size:14.5px;font-weight:500;color:var(--tx)}
+.xl-top span{font-size:12px;color:var(--gold);font-weight:500}
+.xl-item p{margin:0;font-size:13px;color:var(--mu)}
+
 .alt{background:#fff;border-block:1px solid var(--line)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}.tabs button{background:none;border:1px solid var(--line);border-radius:99px;color:var(--mu);padding:8px 18px;cursor:pointer;font:400 14px Inter}.tabs .on{background:var(--g);border-color:var(--g);color:#f4ecd9}
 .pr{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 4px;border-bottom:1px solid var(--line)}.pr small{display:block;color:var(--mu);font-size:13px}.pr .pbox{text-align:right}.pr b{display:block;font-weight:500;white-space:nowrap;color:var(--gold)}.pr .moms-sub{display:block;color:var(--mu);font-size:12px;white-space:nowrap}
@@ -86,7 +113,7 @@ input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);bo
 .cw{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}.ci p{margin:6px 0;color:var(--mu)}.ci a{color:var(--g);text-decoration:none;font-weight:500}
 form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}form .btn{width:100%;margin:0}
 .hp-field{position:absolute;left:-9999px;opacity:0;pointer-events:none}
-@media(max-width:800px){nav{display:none}.call{margin-left:auto}.cw{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:68px 20px}.logo span{display:none}}
+@media(max-width:800px){nav{display:none}.call{margin-left:auto}.cw,.xray-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:68px 20px}.logo span{display:none}}
 footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font-size:14px}footer a{color:#e3c585;text-decoration:none}
 .le{display:block;width:46px;height:40px;background:url(LOGO.jpg) -85.4px -27.7px/216.6px auto no-repeat;mix-blend-mode:multiply}.lf{display:block;width:220px;height:122px;background:url(LOGO.jpg) -103.9px -52px/430.2px auto no-repeat;mix-blend-mode:multiply}
 </style></head><body>
@@ -94,9 +121,50 @@ footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font
 <div class="hero" id="home"><div class="in"><div class="ey" data-t="ey"></div><h1 data-t="h1"></h1><p data-t="hp"></p><a class="btn" href="#calc" data-t="b1"></a><a class="btn o" href="#kontakt" data-t="b2"></a><div class="chips"><span>København</span><span>DA · EN</span><span>CVR 46769074</span></div></div></div>
 <section><div class="in"><h2 data-t="svt"></h2><p class="sub" data-t="svs"></p><div class="sg" id="sv"></div></div></section>
 <section class="alt"><div class="in"><h2 data-t="pst"></h2><p class="sub" data-t="pss"></p><div class="steps" id="stp"></div></div></section>
-<section id="priser"><div class="in" style="max-width:800px"><h2 data-t="pt"></h2><p class="sub" data-t="ps"></p><div class="tabs" id="tabs"></div><div id="pl"></div><p class="note" data-t="pn"></p></div></section>
-<section id="calc" class="alt"><div class="in" style="max-width:800px"><h2 data-t="ct"></h2><p class="sub" data-t="cs"></p><div id="cl"></div><div class="res" id="res"></div><p style="text-align:center;margin-top:20px"><a class="btn" href="#kontakt" id="sendc" data-t="cb"></a></p></div></section>
-<section><div class="in"><h2 data-t="wt"></h2><p class="sub"></p><div class="sg" id="why"></div></div></section>
+
+<section id="xray"><div class="in">
+  <h2 data-t="xt"></h2>
+  <p class="sub" data-t="xs"></p>
+  <div class="xray-grid">
+    <div class="xray-stage">
+      <div class="wall-vp" id="wall-vp">
+        <div class="w-layer w-base" id="wl-base">
+          <span class="w-chip" id="wc-4"></span>
+          <div class="w-cap"><b id="wt-4"></b><span id="wd-4"></span></div>
+        </div>
+        <div class="w-layer w-primer" id="wl-primer">
+          <span class="w-chip" id="wc-3"></span>
+          <div class="w-cap"><b id="wt-3"></b><span id="wd-3"></span></div>
+        </div>
+        <div class="w-layer w-putty" id="wl-putty">
+          <span class="w-chip" id="wc-2"></span>
+          <div class="w-cap"><b id="wt-2"></b><span id="wd-2"></span></div>
+        </div>
+        <div class="w-layer w-finish" id="wl-finish">
+          <span class="w-chip" id="wc-1"></span>
+          <div class="w-cap"><b id="wt-1"></b><span id="wd-1"></span></div>
+        </div>
+      </div>
+      <div class="xray-ctrl">
+        <div class="xray-ctrl-top">
+          <span id="xl-left"></span>
+          <strong id="xl-pct" style="color:var(--gold)">0%</strong>
+          <span id="xl-right"></span>
+        </div>
+        <input type="range" id="xr-slider" min="0" max="100" value="0">
+        <div class="xray-modes">
+          <button type="button" class="xm-btn on" id="xm-peel"></button>
+          <button type="button" class="xm-btn" id="xm-build"></button>
+        </div>
+      </div>
+    </div>
+    <div class="xray-list" id="xr-list"></div>
+  </div>
+</div></section>
+
+<section id="priser" class="alt"><div class="in" style="max-width:800px"><h2 data-t="pt"></h2><p class="sub" data-t="ps"></p><div class="tabs" id="tabs"></div><div id="pl"></div><p class="note" data-t="pn"></p></div></section>
+<section id="calc"><div class="in" style="max-width:800px"><h2 data-t="ct"></h2><p class="sub" data-t="cs"></p><div id="cl"></div><div class="res" id="res"></div><p style="text-align:center;margin-top:20px"><a class="btn" href="#kontakt" id="sendc" data-t="cb"></a></p></div></section>
+<section class="alt"><div class="in"><h2 data-t="wt"></h2><p class="sub"></p><div class="sg" id="why"></div></div></section>
 <div class="band"><section id="sub"><div class="in"><h2 data-t="st"></h2><p class="sub" data-t="ss"></p><div class="grid"><div class="card"><h3 data-t="s1h"></h3><p data-t="s1p"></p></div><div class="card"><h3 data-t="s2h"></h3><p data-t="s2p"></p></div><div class="card"><h3 data-t="s3h"></h3><p data-t="s3p"></p></div></div><p style="text-align:center;margin-top:30px"><a class="btn" href="#kontakt" data-t="sb"></a></p></div></section></div>
 <section id="kontakt"><div class="in"><h2 data-t="kt"></h2><p class="sub" data-t="ks"></p><div class="cw"><div class="ci"><i class="lf" role="img" aria-label="Luxe Renovation"></i><p>Lyngbyvej 83A<br>2100 København Ø</p><p><a href="tel:+4531809770">+45 31 80 97 70</a><br><a href="mailto:luxerenovationrealestate@gmail.com">luxerenovationrealestate@gmail.com</a></p><p>CVR 46769074</p></div>
 <form id="f"><input class="hp-field" id="website" tabindex="-1" autocomplete="off"><div class="two"><input id="n" required data-p="fn"><input id="p" type="tel" required data-p="fp"></div><div class="two"><input id="e" type="email" required data-p="fe"><input id="a" data-p="fa"></div><select id="ty"></select><textarea id="m" rows="5" data-p="fm"></textarea><button class="btn" type="submit" data-t="fs"></button><p class="note" id="fnote" data-t="fnote"></p></form></div></div></section>
@@ -144,9 +212,23 @@ hr:[
   ["Mester pr. time","Handyman per hour","time",472,0]
 ]};
 const HT=[["Montering af hylder, skabe og køkkenelementer","Fitting shelves, cabinets, kitchen units"],["Samling af møbler","Furniture assembly"],["Ophængning af TV, billeder, spejle, gardiner","Hanging TVs, pictures, mirrors, curtains"],["Små malerreparationer og spartling","Small paint & filler repairs"],["Udskiftning af døre, håndtag og låse","Replacing doors, handles & locks"],["Montering af lamper og kontakter","Fitting lights & switches"],["Udskiftning af blandingsbatterier og toiletter","Replacing taps & toilets"],["Fugning af bad og køkken (silikone)","Silicone sealing bath & kitchen"],["Gulvlister og små gulvreparationer","Skirting & minor floor repairs"],["Bortkørsel af mindre affald","Removal of small waste"]];
-const L={da:{eb:"København · Danmark",h1:"Din bolig,<br><span class='gold'>smukt renoveret.</span>",hp:"Indvendig renovering, facader og gasbeton – fra start til slut.",b1:"Beregn din pris",b2:"Bestil tilbud",pt:"Prisliste",ps:"Alle priser er inkl. +25% moms – med tydelig opdeling før moms og moms (+25%).",pn:"Priserne er opdateret efter københavnsk markedsniveau (ultimo 2026) inkl. +25% moms og er vejledende. Endelig pris aftales efter en gratis besigtigelse.",ct:"Prisberegner",cs:"Vælg ydelser og angiv mængden – du ser prisen inkl. +25% moms med det samme.",cb:"Send beregning som forespørgsel",st:"B2B & Underentreprise",ss:"Luxe Renovation leverer pålidelig arbejdskraft og skriftlige underentreprisekontrakter (AB Forenklet / AB 18) til entreprenører og byggefirmaer.",s1h:"Hold & kapacitet",s1p:"Erfarne håndværkere til både små og store byggepladser i Storkøbenhavn.",s2h:"Alle indvendige fag",s2p:"Maling, fuldspartling, gips, fliser, gulve, facade og gasbeton.",s3h:"Skriftlig B2B-kontrakt & SKAT-klar",s3p:"Fast pris eller timepris, CVR 46769074, fakturering med 25% moms eller omvendt betalingspligt (Momsloven § 46).",sb:"Kontakt os om B2B-samarbejde",kt:"Bestil tilbud",ks:"Udfyld formularen – vi vender tilbage hurtigst muligt.",fs:"Send forespørgsel",fnote:"Vi svarer hurtigst muligt.",fn:"Navn / Firma (CVR)",fp:"Telefon",fe:"E-mail",fa:"Adresse på projektet",fm:"Beskriv opgaven",tabs:{int:"Indvendig",pk:"Totalrenovering",fa:"Facade",gb:"Gasbeton",hr:"Mester pr. time"},th:["Ydelse","Enhed","Løn","Materialer","Pris inkl. +25% moms"],nav:["Priser","Beregner","B2B / Underentreprise","Kontakt"],sel:"Vælg type…",sub:"B2B / Underentreprise",type:"Type",tot:["Samlet pris inkl. +25% moms","moms (+25%)"],hin:"Pris pr. time inkl. +25% moms",hl:"Mester pr. time – opgaver",hq:"Hurtigt tilbud",cat:{int:"Indvendig renovering",pk:"Totalrenoveringer",fa:"Facade",gb:"Gasbeton",hr:"Mester pr. time"},kr:"kr",per:"pr.",excl:"ekskl. moms",plusMoms:"+25% moms"},
-en:{eb:"Copenhagen · Denmark",h1:"Your home,<br><span class='gold'>beautifully renovated.</span>",hp:"Interior renovation, facades and aerated blocks – from start to finish.",b1:"Calculate your price",b2:"Request a quote",pt:"Price list",ps:"All prices include +25% VAT (moms) – with a clear breakdown before VAT and +25% VAT.",pn:"Prices are updated to Copenhagen market rates (end of 2026) incl. +25% VAT (moms) and are indicative. Final price is agreed after a free site visit.",ct:"Price calculator",cs:"Choose services and enter quantities – see your price incl. +25% VAT instantly.",cb:"Send estimate as request",st:"B2B & Subcontracting",ss:"Luxe Renovation provides reliable skilled labour and formal subcontracts (AB Forenklet / AB 18) to contractors and construction companies.",s1h:"Team & capacity",s1p:"Experienced craftsmen for small and large construction sites in Greater Copenhagen.",s2h:"All interior trades",s2p:"Painting, skim coating, drywall, tiles, floors, facades and aerated blocks.",s3h:"Written B2B contract & SKAT-compliant",s3p:"Fixed price or hourly rate, CVR 46769074, invoicing with 25% VAT or reverse charge (Momsloven § 46).",sb:"Contact us about B2B cooperation",kt:"Request a quote",ks:"Fill in the form – we will get back to you as soon as possible.",fs:"Send request",fnote:"We will reply as soon as possible.",fn:"Name / Company (CVR)",fp:"Phone",fe:"Email",fa:"Project address",fm:"Describe the job",tabs:{int:"Interior",pk:"Full renovation",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},th:["Service","Unit","Labour","Materials","Price incl. +25% VAT"],nav:["Prices","Calculator","B2B / Subcontract","Contact"],sel:"Select type…",sub:"B2B / Subcontract",type:"Type",tot:["Total incl. +25% VAT","VAT (+25%)"],hin:"Hourly rate incl. +25% VAT",hl:"Handyman – services",hq:"Quick quote",cat:{int:"Interior renovation",pk:"Full renovations",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},kr:"DKK",per:"per",excl:"excl. VAT",plusMoms:"+25% VAT"}};
-let lang="da",tab="int";const $=s=>document.querySelector(s),q={};
+const L={da:{eb:"København · Danmark",h1:"Din bolig,<br><span class='gold'>smukt renoveret.</span>",hp:"Indvendig renovering, facader og gasbeton – fra start til slut.",b1:"Beregn din pris",b2:"Bestil tilbud",pt:"Prisliste",ps:"Alle priser er inkl. +25% moms – med tydelig opdeling før moms og moms (+25%).",pn:"Priserne er opdateret efter københavnsk markedsniveau (ultimo 2026) inkl. +25% moms og er vejledende. Endelig pris aftales efter en gratis besigtigelse.",ct:"Prisberegner",cs:"Vælg ydelser og angiv mængden – du ser prisen inkl. +25% moms med det samme.",cb:"Send beregning som forespørgsel",st:"B2B & Underentreprise",ss:"Luxe Renovation leverer pålidelig arbejdskraft og skriftlige underentreprisekontrakter (AB Forenklet / AB 18) til entreprenører og byggefirmaer.",s1h:"Hold & kapacitet",s1p:"Erfarne håndværkere til både små og store byggepladser i Storkøbenhavn.",s2h:"Alle indvendige fag",s2p:"Maling, fuldspartling, gips, fliser, gulve, facade og gasbeton.",s3h:"Skriftlig B2B-kontrakt & SKAT-klar",s3p:"Fast pris eller timepris, CVR 46769074, fakturering med 25% moms eller omvendt betalingspligt (Momsloven § 46).",sb:"Kontakt os om B2B-samarbejde",kt:"Bestil tilbud",ks:"Udfyld formularen – vi vender tilbage hurtigst muligt.",fs:"Send forespørgsel",fnote:"Vi svarer hurtigst muligt.",fn:"Navn / Firma (CVR)",fp:"Telefon",fe:"E-mail",fa:"Adresse på projektet",fm:"Beskriv opgaven",tabs:{int:"Indvendig",pk:"Totalrenovering",fa:"Facade",gb:"Gasbeton",hr:"Mester pr. time"},th:["Ydelse","Enhed","Løn","Materialer","Pris inkl. +25% moms"],nav:["Priser","Beregner","B2B / Underentreprise","Kontakt"],sel:"Vælg type…",sub:"B2B / Underentreprise",type:"Type",tot:["Samlet pris inkl. +25% moms","moms (+25%)"],hin:"Pris pr. time inkl. +25% moms",hl:"Mester pr. time – opgaver",hq:"Hurtigt tilbud",cat:{int:"Indvendig renovering",pk:"Totalrenoveringer",fa:"Facade",gb:"Gasbeton",hr:"Mester pr. time"},kr:"kr",per:"pr.",excl:"ekskl. moms",plusMoms:"+25% moms",
+xt:"Vægrøntgen – lag for lag",xs:"Træk i skyderen eller klik på et lag for at se opbygningen bag overfladen.",xlLeft:"Slutlag",xlRight:"Bund / konstruktion",xmPeel:"Fjern lag →",xmBuild:"Opbyg lag ←",
+xLayers:[
+  {step:"Lag 1",name:"Slutmaling",range:"0–25%",desc:"Jævn farvegengivelse, god dækkeevne og pæne kanter.",from:0,to:25},
+  {step:"Lag 2",name:"Spartling & slibning",range:"25–55%",desc:"Plan flade og skarp finish i modlys.",from:25,to:55},
+  {step:"Lag 3",name:"Grunder & forbehandling",range:"55–80%",desc:"Ensartet sugeevne og stabil vedhæftning.",from:55,to:80},
+  {step:"Lag 4",name:"Grundmur / gips / gasbeton",range:"80–100%",desc:"Stabil og ren bund før opbygning.",from:80,to:100}
+]},
+en:{eb:"Copenhagen · Denmark",h1:"Your home,<br><span class='gold'>beautifully renovated.</span>",hp:"Interior renovation, facades and aerated blocks – from start to finish.",b1:"Calculate your price",b2:"Request a quote",pt:"Price list",ps:"All prices include +25% VAT (moms) – with a clear breakdown before VAT and +25% VAT.",pn:"Prices are updated to Copenhagen market rates (end of 2026) incl. +25% VAT (moms) and are indicative. Final price is agreed after a free site visit.",ct:"Price calculator",cs:"Choose services and enter quantities – see your price incl. +25% VAT instantly.",cb:"Send estimate as request",st:"B2B & Subcontracting",ss:"Luxe Renovation provides reliable skilled labour and formal subcontracts (AB Forenklet / AB 18) to contractors and construction companies.",s1h:"Team & capacity",s1p:"Experienced craftsmen for small and large construction sites in Greater Copenhagen.",s2h:"All interior trades",s2p:"Painting, skim coating, drywall, tiles, floors, facades and aerated blocks.",s3h:"Written B2B contract & SKAT-compliant",s3p:"Fixed price or hourly rate, CVR 46769074, invoicing with 25% VAT or reverse charge (Momsloven § 46).",sb:"Contact us about B2B cooperation",kt:"Request a quote",ks:"Fill in the form – we will get back to you as soon as possible.",fs:"Send request",fnote:"We will reply as soon as possible.",fn:"Name / Company (CVR)",fp:"Phone",fe:"Email",fa:"Project address",fm:"Describe the job",tabs:{int:"Interior",pk:"Full renovation",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},th:["Service","Unit","Labour","Materials","Price incl. +25% VAT"],nav:["Prices","Calculator","B2B / Subcontract","Contact"],sel:"Select type…",sub:"B2B / Subcontract",type:"Type",tot:["Total incl. +25% VAT","VAT (+25%)"],hin:"Hourly rate incl. +25% VAT",hl:"Handyman – services",hq:"Quick quote",cat:{int:"Interior renovation",pk:"Full renovations",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},kr:"DKK",per:"per",excl:"excl. VAT",plusMoms:"+25% VAT",
+xt:"Wall X-ray – layer by layer",xs:"Drag the slider or click a layer to inspect what sits beneath the finish.",xlLeft:"Finish coat",xlRight:"Base / structure",xmPeel:"Peel layers →",xmBuild:"Build layers ←",
+xLayers:[
+  {step:"Layer 1",name:"Finish paint",range:"0–25%",desc:"Even colour coverage and clean edges.",from:0,to:25},
+  {step:"Layer 2",name:"Skim coat & sanding",range:"25–55%",desc:"Smooth plane and clean finish in raking light.",from:25,to:55},
+  {step:"Layer 3",name:"Primer & prep",range:"55–80%",desc:"Controlled absorption and solid adhesion.",from:55,to:80},
+  {step:"Layer 4",name:"Masonry / drywall / block",range:"80–100%",desc:"Sound, clean substrate before finishing.",from:80,to:100}
+]}};
+let lang="da",tab="int",xrRev=false;const $=s=>document.querySelector(s),q={};
 const f=n=>Math.round(n).toLocaleString(lang=="da"?"da-DK":"en-GB");
 function basePrice(r,k){return (r[3]+r[4])*(k=="hr"?1:MARKUP)}
 function momsAmount(r,k){return basePrice(r,k)*(MOMS-1)}
@@ -160,6 +242,21 @@ function getSelectedItems(useLang=lang){
     });
   }
   return items;
+}
+function renderXray(){
+  const t=L[lang],sl=$("#xr-slider"),raw=Number(sl.value),eff=xrRev?100-raw:raw;
+  $("#xl-left").textContent=t.xlLeft;$("#xl-right").textContent=t.xlRight;
+  $("#xm-peel").textContent=t.xmPeel;$("#xm-build").textContent=t.xmBuild;
+  $("#xl-pct").textContent=(xrRev?(100-raw):raw)+"%";
+  t.xLayers.forEach((l,i)=>{const n=4-i;$(`#wc-${n}`).textContent=`${l.step} · ${l.name}`;$(`#wt-${n}`).textContent=l.name;$(`#wd-${n}`).textContent=l.desc});
+  $("#wl-finish").style.clipPath=`inset(0 0 0 ${Math.min(100,eff*1.35)}%)`;
+  $("#wl-putty").style.clipPath=`inset(0 0 0 ${Math.max(0,Math.min(100,(eff-22)*1.45))}%)`;
+  $("#wl-primer").style.clipPath=`inset(0 0 0 ${Math.max(0,Math.min(100,(eff-50)*1.75))}%)`;
+  $("#xr-list").innerHTML=t.xLayers.map((l,idx)=>{
+    const act=eff>=l.from&&(eff<l.to||idx===t.xLayers.length-1);
+    return `<div class="xl-item ${act?"on":""}" data-v="${Math.min(100,l.from+12)}"><div class="xl-top"><b>${l.step} · ${l.name}</b><span>${l.range}</span></div><p>${l.desc}</p></div>`;
+  }).join("");
+  document.querySelectorAll("#xr-list .xl-item").forEach(el=>el.onclick=()=>{const v=Number(el.dataset.v);sl.value=xrRev?100-v:v;renderXray()});
 }
 function render(){const t=L[lang],i=lang=="da"?0:1;document.documentElement.lang=lang;
 $("#bda").className=lang=="da"?"on":"";$("#ben").className=lang=="en"?"on":"";
@@ -176,7 +273,11 @@ $("#pl").innerHTML=h;
 let c="";for(const k in D){c+=`<details ${k=="int"?"open":""}><summary>${t.cat[k]}</summary>`;D[k].forEach((r,j)=>c+=`<div class="row"><div>${r[i]}<small>${f(P(r,k))} ${t.kr} / ${r[2]} (${t.plusMoms})</small></div><input type="number" inputmode="decimal" min="0" placeholder="${r[2]}" data-k="${k}${j}" value="${q[k+j]||""}"></div>`);c+="</details>"}
 $("#cl").innerHTML=c;document.querySelectorAll("#cl input").forEach(e=>e.oninput=()=>{q[e.dataset.k]=Math.max(0,+e.value||0);calc()});
 $("#ty").innerHTML=`<option value="">${t.sel}</option>`+Object.keys(t.cat).map(k=>`<option>${t.cat[k]}</option>`).join("")+`<option>${t.sub}</option>`;
-calc()}
+renderXray();calc()}
+$("#xr-slider").oninput=renderXray;
+$("#xm-peel").onclick=()=>{xrRev=false;$("#xm-peel").classList.add("on");$("#xm-build").classList.remove("on");renderXray()};
+$("#xm-build").onclick=()=>{xrRev=true;$("#xm-build").classList.add("on");$("#xm-peel").classList.remove("on");renderXray()};
+$("#wall-vp").addEventListener("pointermove",e=>{if(e.buttons!==1&&e.pointerType==="mouse")return;const r=$("#wall-vp").getBoundingClientRect();$("#xr-slider").value=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*100);renderXray()});
 function calc(){const t=L[lang];let s=0;for(const k in D)D[k].forEach((r,j)=>{s+=(q[k+j]||0)*P(r,k)});
 const tt=s,sr=tt/MOMS,mo=tt-sr;window.EST=tt;
 $("#res").innerHTML=`<small>${t.tot[0]}</small><div class="big">${f(tt)} ${t.kr}</div><small>${f(sr)} ${t.kr} ${t.excl} + ${f(mo)} ${t.kr} ${t.tot[1]}</small>`}
