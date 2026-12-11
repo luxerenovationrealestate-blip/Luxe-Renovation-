@@ -57,6 +57,13 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--g);
 .copy-btn.sec { background: rgba(255,255,255,0.12); color: #f4ecd9; border: 1px solid rgba(255,255,255,0.22); }
 .copy-btn:hover { opacity: 0.92; }
 
+/* Shifts Summary from Stafftime */
+.shifts-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.shift-emp-card { background: #faf8f5; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.shift-emp-card b { font-size: 14px; color: var(--tx); display: block; }
+.shift-emp-card small { font-size: 12px; color: var(--mu); }
+.shift-emp-hours { font-size: 18px; font-weight: 700; color: var(--g); white-space: nowrap; }
+
 /* Forms & Tables */
 .grid-2 { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; }
 @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -77,6 +84,9 @@ th { color: var(--mu); font-weight: 600; font-size: 12px; }
 .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; background: #eee; display: inline-block; }
 .badge.omvendt { background: #e0f2fe; color: #0369a1; font-weight: 600; }
 .badge.stdmoms { background: #fef3c7; color: #92400e; font-weight: 600; }
+.badge.shift-in { background: #dcfce7; color: #166534; font-weight: 600; }
+.badge.shift-break { background: #fef3c7; color: #92400e; font-weight: 600; }
+.badge.shift-out { background: #fee2e2; color: #991b1b; font-weight: 600; }
 .del-btn { background: none; border: 0; color: var(--red); cursor: pointer; font-size: 15px; padding: 4px 7px; border-radius: 4px; }
 .del-btn:hover { background: #fee2e2; }
 .preview-box { background: #faf8f5; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--mu); line-height: 1.5; }
@@ -184,6 +194,35 @@ th { color: var(--mu); font-weight: 600; font-size: 12px; }
         <button type="button" class="copy-btn sec" id="export-period-csv-btn">📊 Выгрузить период CSV</button>
         <button type="button" class="copy-btn" id="copy-skat-btn">📋 Скопировать отчёт для SKAT</button>
       </div>
+    </div>
+  </div>
+
+  <!-- СМЕНЫ СОТРУДНИКОВ ИЗ STAFFTIME (time_logs) -->
+  <div class="card" id="shifts-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div>
+        <h3 style="margin:0">⏱️ Смены сотрудников из Стафа (за выбранный месяц)</h3>
+        <small style="color:var(--mu)" id="shifts-month-caption">Отметки прихода, обеда и ухода подтягиваются из коллекции time_logs</small>
+      </div>
+      <a href="stafftime.html" class="btn-sm gold" style="text-decoration:none">+ Открыть экран смен</a>
+    </div>
+
+    <div class="shifts-summary-grid" id="shifts-summary-grid"></div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Дата / Время</th>
+            <th>Сотрудник</th>
+            <th>Действие</th>
+            <th>Объект / Геолокация</th>
+          </tr>
+        </thead>
+        <tbody id="shifts-list">
+          <tr><td colspan="4" style="color:var(--mu);text-align:center;padding:16px">Загрузка смен...</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
@@ -348,9 +387,132 @@ function updateIncomePreview() {
 }
 
 let allExpenses = [], allIncomes = [], crmClients = [], b2bContracts = [], paidProjects = [];
+let shiftLogs = (() => {
+  try {
+    const raw = localStorage.getItem('luxe_logs_backup');
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+})();
 let skatMode = localStorage.getItem('luxe_skat_mode') || 'quarter';
 let lastSkatReportText = '';
 let lastPeriodRows = [];
+
+function getShiftDateStr(log) {
+  if (log && log.date && /^\d{4}-\d{2}-\d{2}$/.test(log.date)) return log.date;
+  const ts = Number(log && log.created || 0);
+  if (ts > 0) {
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  return '';
+}
+
+function calcDayShiftHours(dayLogs) {
+  const sorted = [...dayLogs].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
+  let workStart = null, breakStart = null, breakMs = 0, totalMs = 0;
+
+  for (const item of sorted) {
+    const t = Number(item.created || 0);
+    if (!t) continue;
+    if (item.action === 'Приход') {
+      if (workStart === null) workStart = t;
+    } else if (item.action === 'Обед') {
+      if (workStart !== null && breakStart === null) {
+        breakStart = t;
+      } else if (workStart !== null && breakStart !== null) {
+        breakMs += Math.max(0, t - breakStart);
+        breakStart = null;
+      }
+    } else if (item.action === 'Уход') {
+      if (workStart !== null) {
+        if (breakStart !== null) {
+          breakMs += Math.max(0, t - breakStart);
+          breakStart = null;
+        }
+        totalMs += Math.max(0, t - workStart) - breakMs;
+        workStart = null;
+        breakMs = 0;
+      }
+    }
+  }
+
+  if (workStart !== null) {
+    const endRef = breakStart !== null ? breakStart : Date.now();
+    const openMs = Math.min(Math.max(0, endRef - workStart) - breakMs, 14 * 3600000);
+    totalMs += Math.max(0, openMs);
+  }
+
+  return Math.round((totalMs / 3600000) * 10) / 10;
+}
+
+function renderShiftsSection(selectedMonth) {
+  const monthLogs = shiftLogs
+    .filter(l => {
+      const dStr = getShiftDateStr(l);
+      return selectedMonth ? dStr.startsWith(selectedMonth) : true;
+    })
+    .sort((a, b) => Number(b.created || 0) - Number(a.created || 0));
+
+  document.getElementById('shifts-month-caption').textContent =
+    `Период: ${selectedMonth || 'все время'} · Отметок в базе: ${monthLogs.length}`;
+
+  const byEmpDate = {};
+  for (const l of monthLogs) {
+    const dStr = getShiftDateStr(l) || 'unknown';
+    const emp = l.employee || 'Без имени';
+    byEmpDate[emp] = byEmpDate[emp] || {};
+    byEmpDate[emp][dStr] = byEmpDate[emp][dStr] || [];
+    byEmpDate[emp][dStr].push(l);
+  }
+
+  const summaryGrid = document.getElementById('shifts-summary-grid');
+  const entries = Object.entries(byEmpDate);
+  summaryGrid.innerHTML = entries.length
+    ? entries.map(([emp, daysMap]) => {
+        let hours = 0, days = 0;
+        for (const dayList of Object.values(daysMap)) {
+          const h = calcDayShiftHours(dayList);
+          if (h > 0) { hours += h; days += 1; }
+        }
+        return `
+          <div class="shift-emp-card">
+            <div>
+              <b>${esc(emp)}</b>
+              <small>Смен с часами: ${days}</small>
+            </div>
+            <div class="shift-emp-hours">${(Math.round(hours * 10) / 10).toFixed(1)} ч</div>
+          </div>
+        `;
+      }).join('')
+    : `<div class="preview-box" style="grid-column:1/-1">За выбранный месяц (${esc(selectedMonth)}) отметок смен в <code>time_logs</code> пока нет.</div>`;
+
+  const tbody = document.getElementById('shifts-list');
+  tbody.innerHTML = monthLogs.length
+    ? monthLogs.map(l => {
+        const badgeClass = l.action === 'Приход'
+          ? 'badge shift-in'
+          : (l.action === 'Обед' ? 'badge shift-break' : 'badge shift-out');
+        const dStr = getShiftDateStr(l);
+        const timePart = l.time || '';
+        const dtLabel = `${dStr}${timePart ? ' ' + timePart : ''}` || l.timestamp || '—';
+        const geo = l.geo;
+        const geoLink = (geo && geo.mapsUrl && typeof geo.lat === 'number' && typeof geo.lng === 'number')
+          ? `<br><a href="${esc(geo.mapsUrl)}" target="_blank" rel="noopener" style="color:var(--gold);font-size:12px">📍 Карта (${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)})</a>`
+          : '';
+        return `
+          <tr>
+            <td style="white-space:nowrap">${esc(dtLabel)}</td>
+            <td><b>${esc(l.employee || 'Без имени')}</b></td>
+            <td><span class="${badgeClass}">${esc(l.action || 'Отметка')}</span></td>
+            <td>${esc(l.siteAddress || 'Без адреса')}${geoLink}</td>
+          </tr>
+        `;
+      }).join('')
+    : `<tr><td colspan="4" style="color:var(--mu);text-align:center;padding:16px">Нет отметок смен за ${esc(selectedMonth)}</td></tr>`;
+}
 
 function populateSkatSelectors() {
   const today = new Date();
@@ -426,6 +588,7 @@ function initApp() {
   if (savedPct !== null) document.getElementById('tax-reserve-pct').value = savedPct;
 
   populateSkatSelectors();
+  renderShiftsSection(document.getElementById('month-filter').value);
 
   document.getElementById('month-filter').onchange = renderData;
   document.getElementById('inc-amount').oninput = updateIncomePreview;
@@ -524,6 +687,15 @@ function initApp() {
   onSnapshot(collection(db, "projects"), (snap) => {
     paidProjects = snap.docs.map(d => ({id: d.id, ...d.data()}));
     renderData();
+  });
+
+  onSnapshot(collection(db, "time_logs"), (snap) => {
+    const cloudLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (cloudLogs.length > 0 || snap.metadata.fromCache === false) {
+      shiftLogs = cloudLogs;
+      try { localStorage.setItem('luxe_logs_backup', JSON.stringify(shiftLogs)); } catch {}
+    }
+    renderShiftsSection(document.getElementById('month-filter').value);
   });
 }
 
@@ -878,6 +1050,7 @@ function renderData() {
     el.onclick = () => window.deleteItem('incomes', el.dataset.id);
   });
 
+  renderShiftsSection(selectedMonth);
   renderSkatReport();
 }
 
