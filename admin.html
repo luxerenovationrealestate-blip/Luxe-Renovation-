@@ -411,9 +411,7 @@ $("#btn-cvr-lookup").onclick = async () => {
         data = json;
         break;
       }
-    } catch (e) {
-      // Переходим к следующему резервному каналу
-    }
+    } catch (e) {}
   }
 
   if (data) {
@@ -454,7 +452,7 @@ function buildContractPayload() {
     endDate: $("#b-end").value,
     pricingType: $("#b-pricing-type").value,
     netAmount: net,
-    momsMode: momsMode, // 'omvendt' | 'standard'
+    momsMode: momsMode,
     momsAmount: momsAmount,
     grossAmount: grossAmount,
     paymentTermsDays: Number($("#b-pay-terms").value) || 14,
@@ -467,8 +465,17 @@ function buildContractPayload() {
   };
 }
 
+function addDaysIso(isoDate, days) {
+  const d = new Date(isoDate || Date.now());
+  d.setDate(d.getDate() + (Number(days) || 14));
+  return d.toISOString().slice(0, 10);
+}
+
 function openContractPrintWindow(c) {
   const isDa = c.lang !== "en";
+  const dueDate = addDaysIso(c.date, c.paymentTermsDays);
+  const invDefaultNum = String(c.contractNumber || "").replace(/^LR-/, "INV-");
+
   const payPlanText = {
     aflevering: isDa ? "100% faktureres ved godkendt aflevering af arbejdet." : "100% invoiced upon approved handover of the work.",
     aconto50: isDa ? "50% aconto ved opstart og 50% ved godkendt aflevering." : "50% advance upon start and 50% upon approved handover.",
@@ -488,7 +495,9 @@ function openContractPrintWindow(c) {
 <style>
   body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:34px 44px;font-size:13.5px;line-height:1.55}
   .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:14px;margin-bottom:18px}
-  .brand{font-size:22px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .brand-wrap{display:flex;align-items:center;gap:14px}
+  .brand{font-size:21px;font-weight:700;letter-spacing:2px;color:#12302a}
+  .brand-sub{font-family:Arial,sans-serif;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#a8844a;font-weight:700;margin-top:1px}
   .meta{text-align:right;font-family:Arial,sans-serif;font-size:12px;color:#444}
   h1{font-size:20px;text-transform:uppercase;letter-spacing:1px;margin:0 0 14px;color:#12302a}
   .parties{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
@@ -497,99 +506,205 @@ function openContractPrintWindow(c) {
   h2{font-size:14px;font-family:Arial,sans-serif;text-transform:uppercase;color:#12302a;border-bottom:1px solid #ddd;padding-bottom:3px;margin:16px 0 7px}
   .scope{background:#f7f7f7;border-left:3px solid #12302a;padding:10px 14px;white-space:pre-wrap;font-family:Arial,sans-serif;font-size:13px}
   table.fin{width:100%;border-collapse:collapse;margin:10px 0;font-family:Arial,sans-serif;font-size:13px}
+  table.fin th{background:#12302a;color:#f4ecd9;text-align:left;padding:7px 10px;font-size:12px}
   table.fin td{padding:7px 10px;border:1px solid #ccc}
   table.fin tr.tot td{font-weight:700;background:#f0ede4}
   .signs{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px;page-break-inside:avoid}
   .sline{border-top:1px solid #222;margin-top:46px;padding-top:6px;font-family:Arial,sans-serif;font-size:12px}
-  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-34px -44px 24px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:13px}
-  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:700}
+  .pay-box{background:#faf9f6;border:1px solid #d7cfc0;border-left:4px solid #a8844a;padding:12px 14px;border-radius:6px;font-family:Arial,sans-serif;font-size:13px;margin-top:14px}
+  .print-bar{background:#12302a;color:#fff;padding:10px 18px;margin:-34px -44px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px}
+  .print-bar .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .print-bar button{background:#a8844a;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:700}
+  .print-bar button.sec{background:#1f4a41;border:1px solid #a8844a;color:#f4ecd9}
+  .print-bar button.sec.active{background:#f4ecd9;color:#12302a}
   @media print{.print-bar{display:none}body{padding:16px 24px}}
 </style></head><body>
 <div class="print-bar">
-  <span>📄 ${isDa ? "Klar til udskrift eller PDF (Vælg 'Gem som PDF')" : "Ready to print or save as PDF"}</span>
-  <button onclick="window.print()">🖨️ ${isDa ? "Udskriv / Gem som PDF" : "Print / Save PDF"}</button>
+  <span>📄 ${isDa ? "Vælg dokumenttype og tryk 'Gem som PDF'" : "Select document type and click 'Save PDF'"}</span>
+  <div class="btns">
+    <button type="button" class="sec active" id="tab-contract" onclick="switchDoc('contract')">📄 ${isDa ? "Kontrakt" : "Contract"}</button>
+    <button type="button" class="sec" id="tab-faktura" onclick="switchDoc('faktura')">🧾 ${isDa ? "Faktura (SKAT)" : "Invoice (SKAT)"}</button>
+    <button type="button" onclick="window.print()">🖨️ ${isDa ? "Udskriv / Gem PDF" : "Print / Save PDF"}</button>
+  </div>
 </div>
+
 <div class="hdr">
-  <div>
-    <div class="brand">LUXE RENOVATION</div>
-    <div style="font-family:Arial,sans-serif;font-size:12px;color:#444;margin-top:4px">
-      Lyngbyvej 83A, 2100 København Ø · Danmark<br>
-      CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70 · luxerenovationrealestate@gmail.com
+  <div class="brand-wrap">
+    <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Luxe Renovation Logo">
+      <rect x="2" y="2" width="60" height="60" rx="12" fill="#12302a" stroke="#a8844a" stroke-width="2.5"/>
+      <rect x="7" y="7" width="50" height="50" rx="8" stroke="#a8844a" stroke-opacity="0.45" stroke-width="1"/>
+      <path d="M18 19V45H31" stroke="#f4ecd9" stroke-width="3.2" stroke-linecap="square"/>
+      <path d="M33 45V19H42.5C46.5 19 49 21.3 49 24.8C49 28.2 46.6 30.3 42.8 30.6L49.5 45" stroke="#a8844a" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <line x1="33" y1="30.6" x2="43" y2="30.6" stroke="#a8844a" stroke-width="3.2"/>
+    </svg>
+    <div>
+      <div class="brand">LUXE RENOVATION</div>
+      <div class="brand-sub">B2B Entreprise & Renovering · København</div>
+      <div style="font-family:Arial,sans-serif;font-size:11.5px;color:#444;margin-top:4px">
+        Lyngbyvej 83A, 2100 København Ø · Danmark<br>
+        CVR-nr.: <strong>46769074</strong> · Tlf.: +45 31 80 97 70 · luxerenovationrealestate@gmail.com
+      </div>
     </div>
   </div>
-  <div class="meta">
+  <div class="meta" id="meta-contract">
     <strong>${isDa ? "Kontrakt nr.:" : "Contract No.:"}</strong> ${esc(c.contractNumber)}<br>
     <strong>${isDa ? "Dato:" : "Date:"}</strong> ${esc(c.date)}<br>
     <strong>${isDa ? "Retsgrundlag:" : "Standard:"}</strong> AB Forenklet / Dansk ret
   </div>
-</div>
-
-<h1>${isDa ? "Underentreprisekontrakt (B2B)" : "Subcontract Agreement (B2B)"}</h1>
-
-<div class="parties">
-  <div class="pbox">
-    <h3>${isDa ? "1. Hovedentreprenør / Ordregiver (Køber)" : "1. Main Contractor / Client (Buyer)"}</h3>
-    <strong>${esc(c.clientCompany)}</strong><br>
-    CVR-nr.: <strong>${esc(c.clientCvr)}</strong><br>
-    ${esc(c.clientAddress)}<br>
-    ${isDa ? "Kontakt:" : "Contact:"} ${esc(c.clientContact)}
-  </div>
-  <div class="pbox">
-    <h3>${isDa ? "2. Underentreprenør (Leverandør)" : "2. Subcontractor (Supplier)"}</h3>
-    <strong>Luxe Renovation</strong><br>
-    CVR-nr.: <strong>46769074</strong><br>
-    Lyngbyvej 83A, 2100 København Ø<br>
-    ${isDa ? "Kontakt:" : "Contact:"} Stanislav Kupriienko · +45 31 80 97 70
+  <div class="meta" id="meta-faktura" style="display:none">
+    <strong>${isDa ? "Faktura nr.:" : "Invoice No.:"}</strong> <span contenteditable="true" style="border-bottom:1px dashed #999;padding:0 3px">${esc(invDefaultNum)}</span><br>
+    <strong>${isDa ? "Fakturadato:" : "Invoice Date:"}</strong> ${esc(c.date)}<br>
+    <strong>${isDa ? "Forfaldsdato:" : "Due Date:"}</strong> <strong>${esc(dueDate)}</strong><br>
+    <strong>${isDa ? "Ref. kontrakt:" : "Contract Ref.:"}</strong> ${esc(c.contractNumber)}
   </div>
 </div>
 
-<h2>${isDa ? "§ 1. Arbejdssted og Entreprisens Omfang" : "§ 1. Work Site and Scope of Works"}</h2>
-<p><strong>${isDa ? "Byggepladsens adresse:" : "Site address:"}</strong> ${esc(c.siteAddress)}</p>
-<div class="scope">${esc(c.scope)}</div>
+<!-- ДОГОВОР -->
+<div id="view-contract">
+  <h1>${isDa ? "Underentreprisekontrakt (B2B)" : "Subcontract Agreement (B2B)"}</h1>
 
-<h2>${isDa ? "§ 2. Tidsplan og Udførelse" : "§ 2. Schedule and Execution"}</h2>
-<p>${isDa
-  ? `Arbejdet påbegyndes den <strong>${esc(c.startDate)}</strong> og afleveres færdiggjort senest den <strong>${esc(c.endDate)}</strong>. Underentreprenøren udfører arbejdet fagmæssigt korrekt i overensstemmelse med gældende dansk byggeskik og AB Forenklet.`
-  : `Work commences on <strong>${esc(c.startDate)}</strong> and shall be completed for handover no later than <strong>${esc(c.endDate)}</strong>. The Subcontractor shall execute the work in a professional manner in accordance with Danish building standards and AB Forenklet.`}</p>
-
-<h2>${isDa ? "§ 3. Entreprisesum, Moms (SKAT) og Betalingsbetingelser" : "§ 3. Contract Sum, VAT (SKAT) and Payment Terms"}</h2>
-<table class="fin">
-  <tr><td>${isDa ? "Entreprisesum ekskl. moms" : "Contract sum excl. VAT"} (${c.pricingType === "fixed" ? (isDa ? "Fast pris" : "Fixed price") : (isDa ? "Regningsarbejde" : "Time & materials")})</td><td style="text-align:right"><strong>${fmt(c.netAmount)} DKK</strong></td></tr>
-  <tr><td>${c.momsMode === "omvendt" ? (isDa ? "Moms (Omvendt betalingspligt jf. Momsloven § 46)" : "VAT (Reverse charge pursuant to Danish VAT Act § 46)") : (isDa ? "Dansk moms (+25%)" : "Danish VAT (+25%)")}</td><td style="text-align:right">${fmt(c.momsAmount)} DKK</td></tr>
-  <tr class="tot"><td>${isDa ? "Samlet beløb til fakturering" : "Total amount to be invoiced"}</td><td style="text-align:right">${fmt(c.grossAmount)} DKK</td></tr>
-</table>
-<p>${momsClause}</p>
-<p><strong>${isDa ? "Betalingsplan og frist:" : "Payment schedule and due date:"}</strong> ${payPlanText} ${isDa
-  ? `Betalingsbetingelser er <strong>Netto ${c.paymentTermsDays} dage</strong> fra fakturadato. Ved forsinket betaling beregnes morarente i henhold til den danske <em>Rentelov</em> (Nationalbankens udlånsrente + 8% p.a.) samt rykkergebyr på 100 DKK pr. rykker.${c.bankDetails ? " Betaling sker til: <strong>" + esc(c.bankDetails) + "</strong>." : ""}`
-  : `Payment terms are <strong>Net ${c.paymentTermsDays} days</strong> from invoice date. Late payments accrue statutory interest under the <em>Danish Interest Act (Renteloven)</em> plus a reminder fee of DKK 100 per reminder.${c.bankDetails ? " Payment to: <strong>" + esc(c.bankDetails) + "</strong>." : ""}`}</p>
-
-<h2>${isDa ? "§ 4. Ekstraarbejde (Ændringer)" : "§ 4. Extra Work (Variations)"}</h2>
-<p>${isDa
-  ? "Arbejder ud over det i § 1 beskrevne omfang udføres kun efter forudgående skriftlig aftale (e-mail eller tillægsaftale) mellem parterne med angivelse af fast pris eller timepris (472 DKK/time ekskl. moms)."
-  : "Work beyond the scope specified in § 1 shall only be carried out following prior written agreement (email or addendum) stating a fixed price or hourly rate (DKK 472/hour excl. VAT)."}</p>
-
-<h2>${isDa ? "§ 5. Aflevering, Mangelansvar og Forsikring" : "§ 5. Handover, Liability for Defects and Insurance"}</h2>
-<p>${isDa
-  ? "Ved arbejdets færdiggørelse afholdes afleveringsforretning, hvor parterne underskriver afleveringsprotokol. Underentreprenøren yder 5 års mangelansvar i henhold til AB Forenklet § 36 og opretholder erhvervs- og produktansvarsforsikring under hele byggeperioden. Underentreprenøren er en selvstændig erhvervsdrivende virksomhed (CVR 46769074) med egen ledelse, eget værktøj og eget økonomisk ansvar."
-  : "Upon completion, a formal handover inspection is conducted and signed by both parties. The Subcontractor provides a 5-year defect liability period pursuant to AB Forenklet § 36 and maintains commercial liability insurance throughout the construction period. The Subcontractor operates as an independent business entity (CVR 46769074) with its own management, tools and financial responsibility."}</p>
-
-<h2>${isDa ? "§ 6. Lovvalg og Værneting" : "§ 6. Governing Law and Jurisdiction"}</h2>
-<p>${isDa
-  ? "Denne kontrakt er underlagt dansk ret. Enhver tvist, som ikke kan løses i mindelighed, afgøres ved Byretten i København."
-  : "This agreement is governed by Danish law. Any dispute that cannot be resolved amicably shall be settled by the District Court of Copenhagen (Byretten i København)."}</p>
-
-<div class="signs">
-  <div>
-    <strong>${isDa ? "For Hovedentreprenør (Køber):" : "For Main Contractor (Buyer):"}</strong><br>
-    ${esc(c.clientCompany)} (CVR ${esc(c.clientCvr)})
-    <div class="sline">${isDa ? "Dato, underskrift og stempel" : "Date, signature and stamp"}</div>
+  <div class="parties">
+    <div class="pbox">
+      <h3>${isDa ? "1. Hovedentreprenør / Ordregiver (Køber)" : "1. Main Contractor / Client (Buyer)"}</h3>
+      <strong>${esc(c.clientCompany)}</strong><br>
+      CVR-nr.: <strong>${esc(c.clientCvr)}</strong><br>
+      ${esc(c.clientAddress)}<br>
+      ${isDa ? "Kontakt:" : "Contact:"} ${esc(c.clientContact)}
+    </div>
+    <div class="pbox">
+      <h3>${isDa ? "2. Underentreprenør (Leverandør)" : "2. Subcontractor (Supplier)"}</h3>
+      <strong>Luxe Renovation</strong><br>
+      CVR-nr.: <strong>46769074</strong><br>
+      Lyngbyvej 83A, 2100 København Ø<br>
+      ${isDa ? "Kontakt:" : "Contact:"} Stanislav Kupriienko · +45 31 80 97 70
+    </div>
   </div>
-  <div>
-    <strong>${isDa ? "For Underentreprenør (Leverandør):" : "For Subcontractor (Supplier):"}</strong><br>
-    Luxe Renovation (CVR 46769074)
-    <div class="sline">${isDa ? "Dato og underskrift — Stanislav Kupriienko" : "Date and signature — Stanislav Kupriienko"}</div>
+
+  <h2>${isDa ? "§ 1. Arbejdssted og Entreprisens Omfang" : "§ 1. Work Site and Scope of Works"}</h2>
+  <p><strong>${isDa ? "Byggepladsens adresse:" : "Site address:"}</strong> ${esc(c.siteAddress)}</p>
+  <div class="scope">${esc(c.scope)}</div>
+
+  <h2>${isDa ? "§ 2. Tidsplan og Udførelse" : "§ 2. Schedule and Execution"}</h2>
+  <p>${isDa
+    ? `Arbejdet påbegyndes den <strong>${esc(c.startDate)}</strong> og afleveres færdiggjort senest den <strong>${esc(c.endDate)}</strong>. Underentreprenøren udfører arbejdet fagmæssigt korrekt i overensstemmelse med gældende dansk byggeskik og AB Forenklet.`
+    : `Work commences on <strong>${esc(c.startDate)}</strong> and shall be completed for handover no later than <strong>${esc(c.endDate)}</strong>. The Subcontractor shall execute the work in a professional manner in accordance with Danish building standards and AB Forenklet.`}</p>
+
+  <h2>${isDa ? "§ 3. Entreprisesum, Moms (SKAT) og Betalingsbetingelser" : "§ 3. Contract Sum, VAT (SKAT) and Payment Terms"}</h2>
+  <table class="fin">
+    <tr><td>${isDa ? "Entreprisesum ekskl. moms" : "Contract sum excl. VAT"} (${c.pricingType === "fixed" ? (isDa ? "Fast pris" : "Fixed price") : (isDa ? "Regningsarbejde" : "Time & materials")})</td><td style="text-align:right"><strong>${fmt(c.netAmount)} DKK</strong></td></tr>
+    <tr><td>${c.momsMode === "omvendt" ? (isDa ? "Moms (Omvendt betalingspligt jf. Momsloven § 46)" : "VAT (Reverse charge pursuant to Danish VAT Act § 46)") : (isDa ? "Dansk moms (+25%)" : "Danish VAT (+25%)")}</td><td style="text-align:right">${fmt(c.momsAmount)} DKK</td></tr>
+    <tr class="tot"><td>${isDa ? "Samlet beløb til fakturering" : "Total amount to be invoiced"}</td><td style="text-align:right">${fmt(c.grossAmount)} DKK</td></tr>
+  </table>
+  <p>${momsClause}</p>
+  <p><strong>${isDa ? "Betalingsplan og frist:" : "Payment schedule and due date:"}</strong> ${payPlanText} ${isDa
+    ? `Betalingsbetingelser er <strong>Netto ${c.paymentTermsDays} dage</strong> fra fakturadato. Ved forsinket betaling beregnes morarente i henhold til den danske <em>Rentelov</em> (Nationalbankens udlånsrente + 8% p.a.) samt rykkergebyr på 100 DKK pr. rykker.${c.bankDetails ? " Betaling sker til: <strong>" + esc(c.bankDetails) + "</strong>." : ""}`
+    : `Payment terms are <strong>Net ${c.paymentTermsDays} days</strong> from invoice date. Late payments accrue statutory interest under the <em>Danish Interest Act (Renteloven)</em> plus a reminder fee of DKK 100 per reminder.${c.bankDetails ? " Payment to: <strong>" + esc(c.bankDetails) + "</strong>." : ""}`}</p>
+
+  <h2>${isDa ? "§ 4. Ekstraarbejde (Ændringer)" : "§ 4. Extra Work (Variations)"}</h2>
+  <p>${isDa
+    ? "Arbejder ud over det i § 1 beskrevne omfang udføres kun efter forudgående skriftlig aftale (e-mail eller tillægsaftale) mellem parterne med angivelse af fast pris eller timepris (472 DKK/time ekskl. moms)."
+    : "Work beyond the scope specified in § 1 shall only be carried out following prior written agreement (email or addendum) stating a fixed price or hourly rate (DKK 472/hour excl. VAT)."}</p>
+
+  <h2>${isDa ? "§ 5. Aflevering, Mangelansvar og Forsikring" : "§ 5. Handover, Liability for Defects and Insurance"}</h2>
+  <p>${isDa
+    ? "Ved arbejdets færdiggørelse afholdes afleveringsforretning, hvor parterne underskriver afleveringsprotokol. Underentreprenøren yder 5 års mangelansvar i henhold til AB Forenklet § 36 og opretholder erhvervs- og produktansvarsforsikring under hele byggeperioden. Underentreprenøren er en selvstændig erhvervsdrivende virksomhed (CVR 46769074) med egen ledelse, eget værktøj og eget økonomisk ansvar."
+    : "Upon completion, a formal handover inspection is conducted and signed by both parties. The Subcontractor provides a 5-year defect liability period pursuant to AB Forenklet § 36 and maintains commercial liability insurance throughout the construction period. The Subcontractor operates as an independent business entity (CVR 46769074) with its own management, tools and financial responsibility."}</p>
+
+  <h2>${isDa ? "§ 6. Lovvalg og Værneting" : "§ 6. Governing Law and Jurisdiction"}</h2>
+  <p>${isDa
+    ? "Denne kontrakt er underlagt dansk ret. Enhver tvist, som ikke kan løses i mindelighed, afgøres ved Byretten i København."
+    : "This agreement is governed by Danish law. Any dispute that cannot be resolved amicably shall be settled by the District Court of Copenhagen (Byretten i København)."}</p>
+
+  <div class="signs">
+    <div>
+      <strong>${isDa ? "For Hovedentreprenør (Køber):" : "For Main Contractor (Buyer):"}</strong><br>
+      ${esc(c.clientCompany)} (CVR ${esc(c.clientCvr)})
+      <div class="sline">${isDa ? "Dato, underskrift og stempel" : "Date, signature and stamp"}</div>
+    </div>
+    <div>
+      <strong>${isDa ? "For Underentreprenør (Leverandør):" : "For Subcontractor (Supplier):"}</strong><br>
+      Luxe Renovation (CVR 46769074)
+      <div class="sline">${isDa ? "Dato og underskrift — Stanislav Kupriienko" : "Date and signature — Stanislav Kupriienko"}</div>
+    </div>
   </div>
 </div>
+
+<!-- FAKTURA (СЧЁТ НА ОПЛАТУ) -->
+<div id="view-faktura" style="display:none">
+  <h1>${isDa ? "Faktura" : "Invoice"}</h1>
+
+  <div class="parties">
+    <div class="pbox">
+      <h3>${isDa ? "Køber (Debitor)" : "Bill To (Buyer)"}</h3>
+      <strong>${esc(c.clientCompany)}</strong><br>
+      CVR-nr.: <strong>${esc(c.clientCvr)}</strong><br>
+      ${esc(c.clientAddress)}<br>
+      ${isDa ? "Att.:" : "Attn.:"} ${esc(c.clientContact)}
+    </div>
+    <div class="pbox">
+      <h3>${isDa ? "Leverandør (Kreditor)" : "Supplier (Creditor)"}</h3>
+      <strong>Luxe Renovation</strong><br>
+      CVR-nr.: <strong>46769074</strong><br>
+      Lyngbyvej 83A, 2100 København Ø<br>
+      ${isDa ? "Byggeplads:" : "Work site:"} ${esc(c.siteAddress)}
+    </div>
+  </div>
+
+  <table class="fin">
+    <thead>
+      <tr>
+        <th style="width:65%">${isDa ? "Beskrivelse af ydelse" : "Description of Services"}</th>
+        <th style="width:15%;text-align:right">${isDa ? "Moms" : "VAT"}</th>
+        <th style="width:20%;text-align:right">${isDa ? "Beløb (DKK)" : "Amount (DKK)"}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>${isDa ? "Entreprise- og renoveringsarbejde iht. kontrakt" : "Construction & renovation works per contract"} ${esc(c.contractNumber)}</strong><br>
+          <span style="color:#444;white-space:pre-wrap">${esc(c.scope)}</span><br>
+          <span style="font-size:11.5px;color:#666">${isDa ? "Periode:" : "Period:"} ${esc(c.startDate)} – ${esc(c.endDate)} · ${esc(c.siteAddress)}</span>
+        </td>
+        <td style="text-align:right;vertical-align:top">${c.momsMode === "omvendt" ? "0% (Omvendt)" : "25%"}</td>
+        <td style="text-align:right;vertical-align:top"><strong>${fmt(c.netAmount)} DKK</strong></td>
+      </tr>
+      <tr>
+        <td colspan="2" style="text-align:right">${isDa ? "Subtotal ekskl. moms" : "Subtotal excl. VAT"}</td>
+        <td style="text-align:right">${fmt(c.netAmount)} DKK</td>
+      </tr>
+      <tr>
+        <td colspan="2" style="text-align:right">${c.momsMode === "omvendt" ? (isDa ? "Moms (0% — Omvendt betalingspligt)" : "VAT (0% — Reverse charge)") : (isDa ? "Moms (25%)" : "VAT (25%)")}</td>
+        <td style="text-align:right">${fmt(c.momsAmount)} DKK</td>
+      </tr>
+      <tr class="tot">
+        <td colspan="2" style="text-align:right">${isDa ? "I alt til betaling (DKK)" : "Total Due (DKK)"}</td>
+        <td style="text-align:right">${fmt(c.grossAmount)} DKK</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>${momsClause}</p>
+
+  <div class="pay-box">
+    <strong>${isDa ? "Betalingsoplysninger:" : "Payment Instructions:"}</strong><br>
+    ${isDa ? "Betalingsbetingelser:" : "Payment terms:"} <strong>Netto ${c.paymentTermsDays} dage</strong> — ${isDa ? "Sidste rettidige betalingsdag:" : "Due date:"} <strong>${esc(dueDate)}</strong><br>
+    ${c.bankDetails ? `${isDa ? "Bankoverførsel til:" : "Bank transfer to:"} <strong>${esc(c.bankDetails)}</strong><br>` : `${isDa ? "Bankoverførsel til:" : "Bank transfer to:"} <em>[Indsæt Reg.nr. & Kontonr. i admin]</em><br>`}
+    ${isDa ? "Angiv venligst fakturanummer" : "Please quote invoice number"} <strong>${esc(invDefaultNum)}</strong> ${isDa ? "ved bankoverførsel. Ved forsinket betaling pålægges renter jf. Renteloven samt rykkergebyr på 100 DKK." : "on bank transfer. Late payments accrue statutory interest under the Danish Interest Act plus a DKK 100 reminder fee."}
+  </div>
+</div>
+
+<script>
+function switchDoc(type) {
+  const isFaktura = type === 'faktura';
+  document.getElementById('view-contract').style.display = isFaktura ? 'none' : 'block';
+  document.getElementById('meta-contract').style.display = isFaktura ? 'none' : 'block';
+  document.getElementById('view-faktura').style.display = isFaktura ? 'block' : 'none';
+  document.getElementById('meta-faktura').style.display = isFaktura ? 'block' : 'none';
+  document.getElementById('tab-contract').classList.toggle('active', !isFaktura);
+  document.getElementById('tab-faktura').classList.toggle('active', isFaktura);
+  document.title = (isFaktura ? 'Faktura ' + ${JSON.stringify(invDefaultNum)} : 'Underentreprisekontrakt ' + ${JSON.stringify(c.contractNumber)});
+}
+<\/script>
 </body></html>`;
 
   const w = window.open("", "_blank");
