@@ -51,6 +51,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
   <a class="b o s" style="text-decoration:none;display:inline-block" href="index.html">← Сайт</a> 
   <a class="b g s" style="text-decoration:none;display:inline-block" href="finance.html">💰 Бухгалтерия & Договоры</a> 
+  <a class="b g s" style="text-decoration:none;display:inline-block" href="hr.html">👷 Персонал & Зарплата</a> 
   <button class="b g s" id="new-b2b">📄 + B2B Договор</button>
   <button class="b o s" id="imp">Импорт</button> 
   <button class="b o s" id="exp">CSV</button> 
@@ -490,10 +491,10 @@ function openContractPrintWindow(c) {
         ? `<strong>Standard moms (+25%):</strong> Til kontraktsummen tillægges 25% dansk moms (${fmt(c.momsAmount)} DKK), svarende til en samlet bruttosum på <strong>${fmt(c.grossAmount)} DKK inkl. moms</strong>.`
         : `<strong>Standard VAT (+25%):</strong> 25% Danish VAT (${fmt(c.momsAmount)} DKK) is added to the contract sum, resulting in a total gross sum of <strong>${fmt(c.grossAmount)} DKK incl. VAT</strong>.`);
 
-  const html = `<!DOCTYPE html><html lang="${isDa ? "da" : "en"}"><head><meta charset="utf-8">
+  const html = `<!DOCTYPE html><html lang="${isDa ? "da" : "en"}" translate="no"><head><meta charset="utf-8">
 <title>${isDa ? "Underentreprisekontrakt" : "Subcontract Agreement"} ${esc(c.contractNumber)}</title>
 <style>
-  body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:34px 44px;font-size:13.5px;line-height:1.55}
+  body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:34px 44px;font-size:13.5px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:14px;margin-bottom:18px}
   .brand-wrap{display:flex;align-items:center;gap:14px}
   .brand{font-size:21px;font-weight:700;letter-spacing:2px;color:#12302a}
