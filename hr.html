@@ -198,9 +198,10 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
     <span class="sub" id="pay-num-badge">LON-2026-001</span>
   </div>
 
-  <div class="two">
+  <div class="three">
     <div><label>Выберите сотрудника *</label><select id="p-emp" required></select></div>
     <div><label>Расчётный период (Месяц) *</label><input id="p-period" type="month" required></div>
+    <div><label>Объект (для маржи в admin.html)</label><select id="p-project"><option value="">— Без привязки к объекту —</option></select></div>
   </div>
 
   <div class="three">
@@ -261,7 +262,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>
 const fmt=n=>Number(n||0).toLocaleString("da-DK",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt0=n=>Math.round(n||0).toLocaleString("da-DK");
 
-let employees=[], payslips=[], shiftLogs=[], editEmpId=null, unsubs=[];
+let employees=[], payslips=[], shiftLogs=[], crmProjects=[], editEmpId=null, unsubs=[];
 
 const CTYPE_LABELS = {
   hourly: "Почасовой / Подсобник (Timelønnet)",
@@ -283,10 +284,7 @@ function getShiftDateStr(log) {
 
 function calcDayShiftHours(dayLogs) {
   const sorted = [...dayLogs].sort((a, b) => Number(a.created || 0) - Number(b.created || 0));
-  let workStart = null;
-  let breakStart = null;
-  let breakMs = 0;
-  let totalMs = 0;
+  let workStart = null, breakStart = null, breakMs = 0, totalMs = 0;
 
   for (const item of sorted) {
     const t = Number(item.created || 0);
@@ -358,6 +356,15 @@ function syncShiftHoursHint(autoFill = false) {
   }
 }
 
+function populateProjectsSelect() {
+  const sel = $("#p-project");
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">— Без привязки к объекту —</option>` +
+    crmProjects.map(p => `<option value="${esc(p.id)}">${esc(p.address || p.client || p.id)}</option>`).join("");
+  if (cur && crmProjects.some(p => p.id === cur)) sel.value = cur;
+}
+
 // Переключение вкладок
 $("#tab-emp").onclick = () => {
   $("#tab-emp").classList.add("on"); $("#tab-pay").classList.remove("on");
@@ -375,7 +382,6 @@ function renderAll() {
   $("#st-net").textContent = fmt0(payslips.reduce((a,p) => a + (+p.netPay||0), 0)) + " kr";
   $("#st-cost").textContent = fmt0(payslips.reduce((a,p) => a + (+p.totalEmployerCost||0), 0)) + " kr";
 
-  // Список сотрудников
   $("#view-emp").innerHTML = employees.length ? employees.map(e => `
     <div class="c">
       <div class="r">
@@ -403,13 +409,12 @@ function renderAll() {
     </div>
   `).join("") : `<div class="empty">Пока нет сотрудников. Нажмите «+ Сотрудник / Подсобник», чтобы оформить первого работника и распечатать официальный договор.</div>`;
 
-  // Список расчётных листов
   $("#view-pay").innerHTML = payslips.length ? payslips.map(p => `
     <div class="c">
       <div class="r">
         <div>
           <h3>${esc(p.slipNumber)} — ${esc(p.employeeName)}</h3>
-          <div class="m">Период: <b>${esc(p.period)}</b> · Выплата: ${esc(p.payDate)} · Отработано: <b>${esc(p.hours)} ч × ${fmt0(p.hourlyRate)} kr</b></div>
+          <div class="m">Период: <b>${esc(p.period)}</b> · Выплата: ${esc(p.payDate)} · Отработано: <b>${esc(p.hours)} ч × ${fmt0(p.hourlyRate)} kr</b>${p.projectAddress ? ` · 📍 <b>${esc(p.projectAddress)}</b>` : ""}</div>
           <div class="m">Brutto: ${fmt(p.grossPay)} kr · AM-bidrag (8%): -${fmt(p.amBidrag)} kr · A-skat: -${fmt(p.aSkat)} kr · ATP: -${fmt(p.atpEmployee)} kr</div>
           <div class="m">Feriepenge (12,5% в FerieKonto): <b>${fmt(p.feriepenge)} kr</b> · Общий расход компании: <b>${fmt(p.totalEmployerCost)} kr</b></div>
         </div>
@@ -585,6 +590,7 @@ function openPayslipModal(preselectEmpId = null) {
     return;
   }
   $("#fm-pay").reset();
+  populateProjectsSelect();
   const yr = new Date().getFullYear();
   const num = `LON-${yr}-${String(payslips.length + 1).padStart(3, "0")}`;
   $("#pay-num-badge").textContent = num;
@@ -632,6 +638,9 @@ async function savePayslip(openPdfAfter = false) {
   if (!emp) return;
   const calc = calcDanishPayroll(emp, $("#p-hours").value, $("#p-rate").value, $("#p-bonus").value);
   const slipNumber = $("#pay-num-badge").dataset.num || "LON-001";
+  const selectedProjId = $("#p-project")?.value || "";
+  const selectedProj = crmProjects.find(p => p.id === selectedProjId);
+  const projectAddress = selectedProj ? (selectedProj.address || selectedProj.client || "") : "";
 
   const payload = {
     slipNumber,
@@ -642,6 +651,8 @@ async function savePayslip(openPdfAfter = false) {
     employeeBank: emp.bank || "",
     employeeRole: emp.role,
     taxCard: emp.taxCard,
+    projectId: selectedProjId,
+    projectAddress,
     period: $("#p-period").value,
     payDate: $("#p-paydate").value,
     ...calc,
@@ -656,8 +667,9 @@ async function savePayslip(openPdfAfter = false) {
       const expId = "exp_lon_" + Date.now().toString(36);
       await setDoc(doc(db, "expenses", expId), {
         date: payload.payDate,
-        supplier: `Зарплата (${payload.slipNumber}): ${emp.name}`,
+        supplier: `Зарплата (${payload.slipNumber}): ${emp.name}${projectAddress ? " · " + projectAddress : ""}`,
         category: "Зарплата и налоги (Løn, ATP, Feriepenge)",
+        projectId: selectedProjId,
         amountGross: payload.totalEmployerCost,
         momsAmount: 0,
         netAmount: payload.totalEmployerCost,
@@ -886,7 +898,7 @@ function openPayslipPDF(p) {
     <strong>${esc(p.employeeName)}</strong><br>
     CPR-nr.: <strong>${esc(p.employeeCpr)}</strong><br>
     ${esc(p.employeeAddress)}<br>
-    Stilling: ${esc(p.employeeRole)}
+    Stilling: ${esc(p.employeeRole)}${p.projectAddress ? `<br>Projekt: ${esc(p.projectAddress)}` : ""}
   </div>
   <div class="pbox">
     <h3>Skatteoplysninger (SKAT)</h3>
@@ -977,7 +989,12 @@ onAuthStateChanged(auth, user => {
         syncShiftHoursHint(false);
       }, err => console.warn("time_logs sync:", err));
 
-      unsubs = [u1, u2, u3];
+      const u4 = onSnapshot(collection(db, "projects"), s => {
+        crmProjects = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b)=>(b.created||0)-(a.created||0));
+        populateProjectsSelect();
+      }, err => console.warn("projects sync:", err));
+
+      unsubs = [u1, u2, u3, u4];
     }
   } else if (user) {
     signOut(auth);
