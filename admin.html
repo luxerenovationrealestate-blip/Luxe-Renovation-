@@ -448,12 +448,31 @@ async function toggleProjPayment(projId) {
   const proj = projectsList.find(p => p.id === projId);
   if (!proj) return;
   const nextStatus = (proj.paymentStatus || "unpaid") === "paid" ? "unpaid" : "paid";
+  const paidDate = new Date().toISOString().slice(0, 10);
+  const incomeDocId = `proj_pay_${projId}`;
+
   try {
     await updateDoc(doc(db, "projects", projId), {
       paymentStatus: nextStatus,
-      paidAt: nextStatus === "paid" ? new Date().toISOString().slice(0, 10) : "",
+      paidAt: nextStatus === "paid" ? paidDate : "",
       updated: Date.now()
     });
+
+    if (nextStatus === "paid") {
+      const grossBudget = Math.max(0, Number(proj.budget) || 0);
+      const netAmount = Math.round((grossBudget / 1.25) * 100) / 100;
+      await setDoc(doc(db, "incomes", incomeDocId), {
+        title: `Объект: ${proj.address || "Без адреса"} (${proj.client || "Клиент"})`,
+        amount: netAmount,
+        grossSourceAmount: grossBudget,
+        date: paidDate,
+        source: "project_payment",
+        projectId: projId,
+        created: Date.now()
+      }, { merge: true });
+    } else {
+      await deleteDoc(doc(db, "incomes", incomeDocId));
+    }
   } catch (err) {
     alert("Ошибка смены статуса оплаты: " + (err.message || err.code));
   }
@@ -666,7 +685,6 @@ async function changeProjStatus(projId, status) {
   }
 }
 
-// ================= ЭТАП 6: АКТ СДАЧИ (AFLEVERINGSPROTOKOL) И ПРОСМОТР ДЛЯ ЗАКАЗЧИКА =================
 function openHandoverProtocolPDF(proj) {
   const stages = Array.isArray(proj.stages) ? proj.stages : [];
   const pct = calcProjProgress(proj);
