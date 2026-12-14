@@ -30,6 +30,9 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text-align:center;color:var(--mu);padding:40px 10px}
 .sec-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:9px}
 .sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gold)}
+.chk-inline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx);cursor:pointer;margin:0}
+.chk-inline input[type="checkbox"]{width:16px;height:16px;accent-color:var(--gold);margin:0}
+.hidden-box{display:none}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--g);color:#f4ecd9;border-radius:12px;padding:14px;font-size:13px}
 .calc-grid b{color:#e3c585}
 .calc-total{grid-column:1/-1;border-top:1px solid #ffffff29;padding-top:8px;margin-top:4px;display:flex;justify-content:space-between;font-size:15px}
@@ -128,6 +131,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
     <div class="two">
       <div><label>Тип официального контракта *</label>
         <select id="e-ctype">
+          <option value="zero_probation">0. Стартовый / Испытательный (3 mdr prøvetid)</option>
           <option value="hourly">1. Почасовой / Подсобник (Timelønnet / Hjælpearbejder)</option>
           <option value="oncall">2. Вызовной без фикс. часов (Tilkaldelsesvikar)</option>
           <option value="fixed_term">3. Срочный договор под объект (Tidsbegrænset)</option>
@@ -144,6 +148,13 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
           <option value="Formand / Byggeleder">Бригадир (Formand)</option>
         </select>
       </div>
+    </div>
+    <div id="e-exp-wrap">
+      <label>Вариант для стартового / испытательного контракта (3 мес., минимальная ставка) *</label>
+      <select id="e-exp">
+        <option value="with_exp">С опытом на стройке (минимальная ставка с опытом)</option>
+        <option value="no_exp">Без опыта на стройке (минимальная ставка без опыта / обучение)</option>
+      </select>
     </div>
     <div class="three">
       <div><label>Дата начала работы *</label><input id="e-start" type="date" required></div>
@@ -162,7 +173,15 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
   </div>
 
   <div class="sec-box">
-    <div class="sec-title">3. Налоговая карта работника (SKAT eIndkomst / Skattekort)</div>
+    <div class="sec-title">3. Техника безопасности (APV) и защита компании</div>
+    <label class="chk-inline"><input type="checkbox" id="e-safety-apv" checked> Техника безопасности и охрана труда (APV, СИЗ, запрет опьянения, остановка опасных работ)</label>
+    <label class="chk-inline"><input type="checkbox" id="e-guard-time" checked> Учёт времени, фотоотчёт и отметка геолокации на объекте</label>
+    <label class="chk-inline"><input type="checkbox" id="e-guard-prop" checked> Ответственность за инструмент, спецодежду, материалы и конфиденциальность</label>
+    <div><label>Дополнительные условия по объекту / безопасности</label><textarea id="e-terms" rows="2" placeholder="Особые требования к допуску, графику или инвентарю..."></textarea></div>
+  </div>
+
+  <div class="sec-box">
+    <div class="sec-title">4. Налоговая карта работника (SKAT eIndkomst / Skattekort)</div>
     <div class="three">
       <div><label>Тип налоговой карты</label>
         <select id="e-taxcard">
@@ -265,11 +284,28 @@ const fmt0=n=>Math.round(n||0).toLocaleString("da-DK");
 let employees=[], payslips=[], shiftLogs=[], crmProjects=[], editEmpId=null, unsubs=[];
 
 const CTYPE_LABELS = {
+  zero_probation: "Стартовый / Испытательный 3 мес. (3 mdr prøvetid)",
   hourly: "Почасовой / Подсобник (Timelønnet)",
   oncall: "Вызовной договор (Tilkaldelsesvikar)",
   fixed_term: "Срочный под объект (Tidsbegrænset)",
   fulltime: "Бессрочный 37 ч/нед (Tidsubegrænset)"
 };
+
+function syncContractTypeUI() {
+  const ctype = $("#e-ctype").value;
+  const expWrap = $("#e-exp-wrap");
+  if (ctype === "zero_probation") {
+    expWrap.classList.remove("hidden-box");
+    const exp = $("#e-exp").value;
+    $("#e-rate").value = exp === "with_exp" ? "155" : "138";
+    if (!$("#e-hours").value || Number($("#e-hours").value) <= 0) $("#e-hours").value = "30";
+  } else {
+    expWrap.classList.add("hidden-box");
+  }
+}
+
+$("#e-ctype").onchange = syncContractTypeUI;
+$("#e-exp").onchange = () => { if ($("#e-ctype").value === "zero_probation") syncContractTypeUI(); };
 
 // ================= ПОДСЧЁТ ЧАСОВ ИЗ TIME_LOGS =================
 function getShiftDateStr(log) {
@@ -382,12 +418,17 @@ function renderAll() {
   $("#st-net").textContent = fmt0(payslips.reduce((a,p) => a + (+p.netPay||0), 0)) + " kr";
   $("#st-cost").textContent = fmt0(payslips.reduce((a,p) => a + (+p.totalEmployerCost||0), 0)) + " kr";
 
-  $("#view-emp").innerHTML = employees.length ? employees.map(e => `
+  $("#view-emp").innerHTML = employees.length ? employees.map(e => {
+    const ctypeText = CTYPE_LABELS[e.ctype] || e.ctype;
+    const expBadge = e.ctype === "zero_probation"
+      ? ` · ${e.expLevel === "with_exp" ? "С опытом на стройке" : "Без опыта на стройке"}`
+      : "";
+    return `
     <div class="c">
       <div class="r">
         <div>
           <h3>${esc(e.name)} <span class="badge ${e.status==='Активен'?'ok':'warn'}">${esc(e.status)}</span></h3>
-          <div class="m"><strong>${esc(e.role)}</strong> · ${esc(CTYPE_LABELS[e.ctype] || e.ctype)}</div>
+          <div class="m"><strong>${esc(e.role)}</strong> · ${esc(ctypeText)}${esc(expBadge)}</div>
           <div class="m">CPR: <b>${esc(e.cpr)}</b> · Старт: ${esc(e.startDate)}${e.endDate ? ` → ${esc(e.endDate)}` : ""} · ${esc(e.hoursPerWeek)} ч/нед.</div>
           <div class="m">📍 ${esc(e.address)} · ${esc(e.contact)}</div>
           <div class="m">Налог: <b>${e.taxCard === "bikort" ? "Bikort (без вычета)" : `Hovedkort (вычет ${fmt0(e.fradrag)} kr)`}</b> · Trækprocent: <b>${esc(e.taxPct)}%</b></div>
@@ -398,7 +439,7 @@ function renderAll() {
         </div>
       </div>
       <div class="r" style="margin-top:12px">
-        <span class="badge ${e.permitStatus==='pending'?'warn':'ok'}">${e.permitStatus==='pending'?'⚠️ Проверить документы':'✅ Документы проверены'}</span>
+        <span class="badge ${e.permitStatus==='pending'?'warn':'ok'}">${e.permitStatus==='pending'?'⚠️ Проверить документы':'✅ Документы проверены'}${e.safetyApv !== false ? ' · 🛡️ APV' : ''}</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="b g s btn-emp-contract" data-id="${esc(e.id)}">📄 Контракт PDF</button>
           <button class="b s btn-emp-pay" data-id="${esc(e.id)}">🧾 Начислить зарплату</button>
@@ -407,7 +448,8 @@ function renderAll() {
         </div>
       </div>
     </div>
-  `).join("") : `<div class="empty">Пока нет сотрудников. Нажмите «+ Сотрудник / Подсобник», чтобы оформить первого работника и распечатать официальный договор.</div>`;
+  `;
+  }).join("") : `<div class="empty">Пока нет сотрудников. Нажмите «+ Сотрудник / Подсобник», чтобы оформить первого работника и распечатать официальный договор.</div>`;
 
   $("#view-pay").innerHTML = payslips.length ? payslips.map(p => `
     <div class="c">
@@ -478,19 +520,29 @@ function openEmpModal(emp = null) {
     $("#e-contact").value = emp.contact || "";
     $("#e-bank").value = emp.bank || "";
     $("#e-permit").value = emp.permitStatus || "verified";
-    $("#e-ctype").value = emp.ctype || "hourly";
+    $("#e-ctype").value = emp.ctype || "zero_probation";
+    $("#e-exp").value = emp.expLevel || "with_exp";
     $("#e-role").value = emp.role || "Hjælpearbejder / Bygningsarbejder";
     $("#e-start").value = emp.startDate || "";
     $("#e-end").value = emp.endDate || "";
     $("#e-hours").value = emp.hoursPerWeek ?? 20;
-    $("#e-rate").value = emp.hourlyRate ?? 165;
+    $("#e-rate").value = emp.hourlyRate ?? 155;
     $("#e-lang").value = emp.lang || "da";
+    $("#e-safety-apv").checked = emp.safetyApv !== false;
+    $("#e-guard-time").checked = emp.guardTime !== false;
+    $("#e-guard-prop").checked = emp.guardProp !== false;
+    $("#e-terms").value = emp.extraTerms || "";
     $("#e-taxcard").value = emp.taxCard || "hovedkort";
     $("#e-taxpct").value = emp.taxPct ?? 38;
     $("#e-fradrag").value = emp.fradrag ?? 4800;
     $("#e-status").value = emp.status || "Активен";
+    $("#e-exp-wrap").classList.toggle("hidden-box", $("#e-ctype").value !== "zero_probation");
   } else {
     $("#e-start").value = new Date().toISOString().slice(0, 10);
+    $("#e-safety-apv").checked = true;
+    $("#e-guard-time").checked = true;
+    $("#e-guard-prop").checked = true;
+    syncContractTypeUI();
   }
   $("#ov-emp").classList.add("on");
 }
@@ -508,12 +560,17 @@ function buildEmpPayload() {
     bank: $("#e-bank").value.trim(),
     permitStatus: $("#e-permit").value,
     ctype: $("#e-ctype").value,
+    expLevel: $("#e-exp").value,
     role: $("#e-role").value,
     startDate: $("#e-start").value,
     endDate: $("#e-end").value,
     hoursPerWeek: Number($("#e-hours").value) || 0,
     hourlyRate: Number($("#e-rate").value) || 0,
     lang: $("#e-lang").value,
+    safetyApv: $("#e-safety-apv").checked,
+    guardTime: $("#e-guard-time").checked,
+    guardProp: $("#e-guard-prop").checked,
+    extraTerms: $("#e-terms").value.trim(),
     taxCard: $("#e-taxcard").value,
     taxPct: Number($("#e-taxpct").value) || 38,
     fradrag: $("#e-taxcard").value === "bikort" ? 0 : (Number($("#e-fradrag").value) || 0),
@@ -691,14 +748,30 @@ $("#pay-save-print").onclick = () => savePayslip(true);
 // ================= ПЕЧАТНЫЙ PDF ТРУДОВОГО ДОГОВОРА (ANSÆTTELSESKONTRAKT) =================
 function openEmploymentContractPDF(e) {
   const isDa = e.lang !== "en";
-  const typeTitle = {
-    hourly: isDa ? "Timelønnet ansættelse (Hjælpearbejder / Bygningsarbejder)" : "Hourly Employment Contract (Construction Assistant)",
-    oncall: isDa ? "Tilkaldelsesvikar (Ansættelse uden garanteret timetal)" : "On-Call / Zero-Hours Employment Contract",
-    fixed_term: isDa ? "Tidsbegrænset ansættelseskontrakt" : "Fixed-Term Employment Contract",
-    fulltime: isDa ? "Tidsubegrænset ansættelseskontrakt (Fuldtid 37 timer/uge)" : "Permanent Full-Time Employment Contract (37 hrs/week)"
-  }[e.ctype] || "";
+  const expSuffix = e.ctype === "zero_probation"
+    ? (e.expLevel === "with_exp"
+        ? (isDa ? " — Med byggeerfaring (minimumsløn)" : " — With construction experience (min. rate)")
+        : (isDa ? " — Uden byggeerfaring (minimumsløn)" : " — Without construction experience (min. rate)"))
+    : "";
+
+  const typeTitle = (isDa ? {
+    zero_probation: "Prøve- / Startkontrakt (3 måneders prøvetid)",
+    hourly: "Timelønnet ansættelse (Hjælpearbejder / Bygningsarbejder)",
+    oncall: "Tilkaldelsesvikar (Ansættelse uden garanteret timetal)",
+    fixed_term: "Tidsbegrænset ansættelseskontrakt",
+    fulltime: "Tidsubegrænset ansættelseskontrakt (Fuldtid 37 timer/uge)"
+  } : {
+    zero_probation: "Probationary / Starter Contract (3-Month Trial)",
+    hourly: "Hourly Employment Contract (Construction Assistant)",
+    oncall: "On-Call / Zero-Hours Employment Contract",
+    fixed_term: "Fixed-Term Employment Contract",
+    fulltime: "Permanent Full-Time Employment Contract (37 hrs/week)"
+  })[e.ctype] + expSuffix;
 
   const workHoursClause = {
+    zero_probation: isDa
+      ? `Den første <strong>3 måneders</strong> periode regnes som prøvetid og startperiode med aftalt minimumsløn på <strong>${fmt(e.hourlyRate)} DKK brutto/time</strong> (${e.expLevel === "with_exp" ? "med erfaring fra byggeri" : "uden erfaring fra byggeri — oplæring og grundlæggende opgaver"}). Vejledende arbejdstid: ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong>.`
+      : `The first <strong>3 months</strong> serve as probationary/starter period at the agreed minimum rate of <strong>${fmt(e.hourlyRate)} DKK gross/hour</strong> (${e.expLevel === "with_exp" ? "with construction experience" : "without construction experience — training & basic tasks"}). Planned hours: approx. <strong>${esc(e.hoursPerWeek)} hours/week</strong>.`,
     hourly: isDa
       ? `Den gennemsnitlige ugentlige arbejdstid er aftalt til ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong> efter konkret arbejdsplan på byggepladserne. Arbejdstiden placeres normalt mandag–fredag kl. 07:00–16:00. Overarbejde udføres kun efter forudgående godkendelse af arbejdsgiver.`
       : `Average weekly working hours are agreed at approx. <strong>${esc(e.hoursPerWeek)} hours/week</strong> according to site schedules, normally Monday–Friday 07:00–16:00. Overtime requires prior employer approval.`,
@@ -712,6 +785,28 @@ function openEmploymentContractPDF(e) {
       ? `Den normale ugentlige arbejdstid udgør <strong>37 timer</strong> ekskl. 30 minutters daglig selvbetalt frokostpause, placeret mandag–fredag mellem kl. 07:00 og 16:00.`
       : `Normal weekly working time is <strong>37 hours</strong> excluding a 30-minute daily unpaid lunch break, scheduled Monday–Friday between 07:00 and 16:00.`
   }[e.ctype] || "";
+
+  const safetySection = e.safetyApv !== false
+    ? `<h2>${isDa ? "§ 7. Sikkerhed, APV, Tidsregistrering & Virksomhedsbeskyttelse" : "§ 7. Safety, APV, Time Logging & Company Protection"}</h2>
+<p>${isDa
+  ? "Ansættelsesforholdet er <strong>ikke</strong> omfattet af nogen kollektiv overenskomst. Arbejdsgiver har tegnet lovpligtig arbejdsskadeforsikring. Medarbejderen skal følge gældende arbejdsmiljøregler og byggepladsens APV, bære påbudte værnemidler (sikkerhedssko, øjen-/høreværn, handsker, støvmaske ved behov), overholde nultolerance over for alkohol/rusmidler og straks standse farligt arbejde ved utrygge forhold."
+  : "This employment is <strong>not</strong> covered by any collective bargaining agreement. The Employer maintains statutory workers' compensation insurance. The Employee must follow site APV and safety rules, wear required PPE, observe zero tolerance for alcohol/intoxicants and pause hazardous work immediately if unsafe."}</p>`
+    : "";
+
+  const guardLines = [];
+  if (e.guardTime !== false) {
+    guardLines.push(isDa
+      ? "Medarbejderen skal registrere arbejdstid korrekt samt aflevere fotodokumentation og lokationsbekræftelse efter anvisning."
+      : "Employee must log working hours accurately and submit photo proof and location confirmation as instructed.");
+  }
+  if (e.guardProp !== false) {
+    guardLines.push(isDa
+      ? "Udleveret værktøj, materiel og arbejdstøj forbliver Luxe Renovations ejendom; uagtsom bortkomst/skade kan medføre erstatningsansvar. Fuld tavshedspligt om kunder, priser og forretningsforhold gælder."
+      : "Supplied tools, equipment and workwear remain Luxe Renovation property; negligent loss/damage may carry liability. Strict confidentiality regarding clients, pricing and business operations applies.");
+  }
+  if (e.extraTerms) {
+    guardLines.push(e.extraTerms);
+  }
 
   const html = `<!DOCTYPE html><html lang="${isDa ? "da" : "en"}" translate="no"><head><meta charset="utf-8">
 <title>Ansættelseskontrakt - ${esc(e.name)}</title>
@@ -763,7 +858,7 @@ function openEmploymentContractPDF(e) {
 </div>
 
 <h1>${isDa ? "Ansættelseskontrakt" : "Employment Contract"}</h1>
-<div class="sub-h1">${typeTitle}</div>
+<div class="sub-h1">${esc(typeTitle)}</div>
 
 <div class="parties">
   <div class="pbox">
@@ -803,17 +898,15 @@ function openEmploymentContractPDF(e) {
 <h2>${isDa ? "§ 5. Ferie og ATP" : "§ 5. Holiday Pay and ATP Pension"}</h2>
 <p>${isDa
   ? "Medarbejderen er omfattet af den danske <em>Ferielov</em> og optjener <strong>12,5% feriegodtgørelse (feriepenge)</strong> af den ferieberettigede løn, som indberettes og indbetales til FerieKonto. Der indbetales lovpligtigt ATP-bidrag efter gældende regler."
-  : "The Employee is covered by the Danish <em>Holiday Act (Ferieloven)</em> and accrues <strong>12.5% holiday pay (feriepenge)</strong> paid into FerieKonto. Statutory ATP pension contributions are paid according to Danish law."}</p>
+  : "The Employee is covered by the Danish <em>Holiday Act (Ferieloven)</em> and accrues <strong>12,5% holiday pay (feriepenge)</strong> paid into FerieKonto. Statutory ATP pension contributions are paid according to Danish law."}</p>
 
 <h2>${isDa ? "§ 6. Prøvetid og Opsigelsesvarsler" : "§ 6. Probation and Termination Notice"}</h2>
 <p>${isDa
   ? "De første <strong>3 måneder</strong> af ansættelsen er prøvetid. I prøvetiden kan ansættelsesforholdet opsiges skriftligt af begge parter med <strong>14 dages varsel</strong> til fratræden. Efter prøvetidens udløb kan arbejdsgiver opsige medarbejderen med 1 måneds varsel (inden 6 mdr.) / 3 måneders varsel (efter 6 mdr.), og medarbejderen kan opsige sin stilling med 1 måneds varsel til udgangen af en kalendermåned. Ved grov misligholdelse kan ophævelse ske uden varsel."
   : "The first <strong>3 months</strong> constitute a probationary period during which either party may terminate the contract in writing with <strong>14 days' notice</strong>. Thereafter, the Employer may terminate with 1 month's notice (within 6 months) / 3 months' notice (after 6 months), and the Employee may resign with 1 month's notice to the end of a calendar month."}</p>
 
-<h2>${isDa ? "§ 7. Overenskomst, Forsikring og Arbejdsmiljø" : "§ 7. Collective Agreement, Insurance and Safety"}</h2>
-<p>${isDa
-  ? "Ansættelsesforholdet er <strong>ikke</strong> omfattet af nogen kollektiv overenskomst. Arbejdsgiver har tegnet lovpligtig arbejdsskadeforsikring. Medarbejderen er forpligtet til at overholde gældende arbejdsmiljø- og sikkerhedsregler (herunder brug af udleverede værnemidler), behandle virksomhedens værktøj og materialer forsvarligt samt iagttage fuld tavshedspligt om virksomhedens kunder, priser og forretningsforhold."
-  : "This employment is <strong>not</strong> covered by any collective bargaining agreement. The Employer maintains statutory workers' compensation insurance (Arbejdsskadeforsikring). The Employee must comply with health and safety regulations (including PPE), handle tools/materials responsibly and maintain strict confidentiality regarding clients and business affairs."}</p>
+${safetySection}
+${guardLines.length ? `<p>${guardLines.map(esc).join(" ")}</p>` : ""}
 
 <h2>${isDa ? "§ 8. Gyldig Arbejds- og Opholdstilladelse" : "§ 8. Valid Work and Residence Permit"}</h2>
 <p>${isDa
