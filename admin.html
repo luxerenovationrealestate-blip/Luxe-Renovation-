@@ -52,7 +52,7 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 .stage-add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .stage-add input{flex:1;min-width:200px;width:auto;padding:8px 11px;font-size:13px}
 .ov{position:fixed;inset:0;background:#000b;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:20}.ov.on{display:flex}
-.md{background:var(--bg);border-radius:18px;padding:22px;width:100%;max-width:560px;display:grid;gap:11px;box-shadow:0 24px 60px #0006}.md.wide{max-width:740px}.md h2{margin:0;font:600 23px Georgia,serif}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.md{background:var(--bg);border-radius:18px;padding:22px;width:100%;max-width:560px;display:grid;gap:11px;box-shadow:0 24px 60px #0006}.md.wide{max-width:740px}.md.xl{max-width:920px}.md h2{margin:0;font:600 23px Georgia,serif}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text-align:center;color:var(--mu);padding:40px 10px}
 .sec-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:9px}
 .sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gold)}
@@ -61,8 +61,13 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
 .sum-strip b{color:#e3c585;font-size:17px}
 .chk-inline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx);cursor:pointer;margin:0}
 .chk-inline input[type="checkbox"]{width:16px;height:16px;accent-color:var(--gold);margin:0}
+.emp-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
+.emp-preview{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:12.5px;line-height:1.58;max-height:62vh;overflow:auto}
+.emp-hint{background:var(--bg);border-left:3px solid var(--gold);padding:9px 12px;border-radius:8px;font-size:12.5px}
+.hidden-box{display:none}
 #auth-block{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;text-align:center}
 #auth-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:400px;width:100%;box-shadow:0 10px 30px #0002}
+@media(max-width:800px){.emp-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.two,.three,.cost-grid{grid-template-columns:1fr}h1{font-size:24px}}
 </style>
 </head>
@@ -84,6 +89,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
   <a class="b g s" style="text-decoration:none;display:inline-block" href="finance.html">💰 Бухгалтерия & Договоры</a>
   <a class="b g s" style="text-decoration:none;display:inline-block" href="hr.html">👷 Персонал & Зарплата</a>
   <a class="b g s" style="text-decoration:none;display:inline-block" href="stafftime.html">⏱️ Смены</a>
+  <button class="b g s" id="btn-emp-contracts">📝 Контракты</button>
   <button class="b g s" id="btn-apv-pack">🛡️ B2B-пакет & APV</button>
   <button class="b o s" id="btn-tg-cfg">📲 Telegram</button>
   <button class="b g s" id="new-b2b">📄 + B2B Договор</button>
@@ -144,6 +150,99 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
   <div id="proj-list"><div class="empty">Объектов пока нет. Нажмите «🏗️ + Объект» или «🏗️ В объект» у клиента.</div></div>
 </div>
 </div>
+
+<!-- Модалка генератора контрактов по типам занятости -->
+<div class="ov" id="ov-emp-contract"><div class="md xl">
+  <div class="r">
+    <h2>📝 Контракты по типам занятости</h2>
+    <span class="badge ok">Luxe Renovation · CVR 46769074</span>
+  </div>
+  <div class="sub">Отдельные правила под каждый формат занятости, нулевой контракт на 3 месяца испытательного срока (с опытом / без опыта) и обязательный блок техники безопасности.</div>
+
+  <div class="emp-grid">
+    <div class="sec-box">
+      <div class="sec-title">Параметры контракта</div>
+
+      <div>
+        <label for="ec-type">Тип официального контракта (Ansættelsesbevisloven) *</label>
+        <select id="ec-type">
+          <option value="zero">0. Стартовый / Испытательный (3 mdr prøvetid)</option>
+          <option value="hourly">1. Почасовой / Подсобник (Timelønnet / Hjælpearbejder)</option>
+          <option value="oncall">2. Вызовной без фикс. часов (Tilkaldelsesvikar)</option>
+          <option value="fixed">3. Срочный договор под объект (Tidsbegrænset)</option>
+          <option value="fulltime">4. Бессрочный на полную ставку (Tidsubegrænset 37 t/uge)</option>
+        </select>
+      </div>
+
+      <div id="ec-exp-wrap">
+        <label for="ec-exp">Вариант для нулевого контракта (3 мес.) *</label>
+        <select id="ec-exp">
+          <option value="with_exp">Вариант А: С опытом на стройке (минимальная ставка с опытом)</option>
+          <option value="no_exp">Вариант Б: Без опыта на стройке (базовая минимальная ставка / обучение)</option>
+        </select>
+      </div>
+
+      <div class="emp-hint" id="ec-hint"></div>
+
+      <div>
+        <label for="ec-lang">Язык текста контракта</label>
+        <select id="ec-lang">
+          <option value="da">Dansk (Официальный датский)</option>
+          <option value="ru">Русский (Рабочий текст)</option>
+          <option value="en">English (Working draft)</option>
+        </select>
+      </div>
+
+      <div class="two">
+        <div><label>ФИО сотрудника</label><input id="ec-name" placeholder="Anders Jensen / Имя Фамилия"></div>
+        <div><label>CPR / Дата рождения</label><input id="ec-cpr" placeholder="DDMMYY-XXXX"></div>
+      </div>
+
+      <div><label>Адрес сотрудника</label><input id="ec-addr" placeholder="Gade og nr., postnr. og by"></div>
+
+      <div class="two">
+        <div><label>Банк (Reg.nr. &amp; Kontonr. / NemKonto)</label><input id="ec-bank" placeholder="Reg. 1234 · Konto 1234567890"></div>
+        <div><label>Должность</label><input id="ec-role" value="Prøvemedarbejder (med erfaring / с опытом)"></div>
+      </div>
+
+      <div class="two">
+        <div><label>Дата начала</label><input id="ec-start" type="date"></div>
+        <div><label>Дата окончания (для срочного / опц.)</label><input id="ec-end" type="date"></div>
+      </div>
+
+      <div class="two">
+        <div><label>Норма часов в неделю</label><input id="ec-hours" type="number" min="0" max="60" value="30"></div>
+        <div><label>Ставка Brutto (DKK/час) *</label><input id="ec-rate" type="number" min="0" step="1" value="155"></div>
+      </div>
+
+      <div><label>Объект / Рабочая зона</label><input id="ec-site" value="Storkøbenhavn / skiftende arbejdssteder"></div>
+      <div><label>Дополнительные условия</label><textarea id="ec-note" rows="2" placeholder="Смены, график, доп. соглашения..."></textarea></div>
+
+      <div class="sec-box" style="padding:10px;background:var(--bg)">
+        <label class="chk-inline"><input type="checkbox" id="ec-apv" checked> Обязательный блок техники безопасности (APV, СИЗ, трезвость, остановка опасных работ)</label>
+        <label class="chk-inline"><input type="checkbox" id="ec-photo" checked> Обязательный фотоотчёт и отметка времени/геолокации</label>
+        <label class="chk-inline"><input type="checkbox" id="ec-tool" checked> Материальная ответственность за инструмент, спецодежду и имущество</label>
+      </div>
+    </div>
+
+    <div class="sec-box">
+      <div class="r">
+        <div class="sec-title">Сформированный контракт</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="b g s" id="ec-copy">Копировать</button>
+          <button type="button" class="b o s" id="ec-dl">.TXT</button>
+          <button type="button" class="b s" id="ec-pdf">🖨️ Печать / PDF</button>
+        </div>
+      </div>
+      <div class="emp-preview" id="ec-out"></div>
+      <div class="sub">Рабочий шаблон для структурирования условий. Перед подписанием сверьте редакцию с датским юристом или бухгалтером.</div>
+    </div>
+  </div>
+
+  <div class="r">
+    <button type="button" class="b o" id="ec-close">Закрыть</button>
+  </div>
+</div></div>
 
 <!-- Модалка B2B-пакета и APV (Arbejdstilsynet / Генподрядчик) -->
 <div class="ov" id="ov-apv"><form class="md wide" id="fm-apv">
@@ -439,6 +538,200 @@ if (shiftsMonthEl) {
   shiftsMonthEl.value = new Date().toISOString().slice(0, 7);
   shiftsMonthEl.onchange = drawAdminShifts;
 }
+
+// ================= ГЕНЕРАТОР КОНТРАКТОВ ПО ТИПАМ ЗАНЯТОСТИ =================
+const EC_HINTS = {
+  zero: "<b>0. Стартовый / Испытательный (3 mdr prøvetid):</b> 3 месяца испытательного срока с минимальной ставкой в 2 вариантах — с опытом на стройке или без опыта.",
+  hourly: "<b>1. Почасовой / Подсобник:</b> оплата за фактически отработанные и подтверждённые часы по ставке Brutto, работа по заданиям и табелю.",
+  oncall: "<b>2. Вызовной без фикс. часов:</b> без гарантированной недельной нормы часов; вызовы по потребности и правила уведомлений по Ansættelsesbevisloven.",
+  fixed: "<b>3. Срочный договор под объект:</b> привязан к конкретному объекту/этапу и дате завершения; прекращается по завершении срока/объёма.",
+  fulltime: "<b>4. Бессрочный на полную ставку:</b> постоянная занятость (по умолчанию 37 t/uge), регулярный график, безопасность и отпускные правила."
+};
+
+function ecSyncDefaults() {
+  const t = $("#ec-type").value;
+  const exp = $("#ec-exp").value;
+  const expWrap = $("#ec-exp-wrap");
+  const hrs = $("#ec-hours");
+  const rate = $("#ec-rate");
+  const role = $("#ec-role");
+
+  if (t === "zero") {
+    expWrap.classList.remove("hidden-box");
+    rate.value = exp === "with_exp" ? "155" : "138";
+    role.value = exp === "with_exp"
+      ? "Prøvemedarbejder (med erfaring / с опытом)"
+      : "Prøvemedarbejder (uden erfaring / без опыта)";
+    if (!hrs.value || Number(hrs.value) <= 0) hrs.value = "30";
+  } else {
+    expWrap.classList.add("hidden-box");
+    if (t === "fulltime") {
+      if (!hrs.value || Number(hrs.value) < 37) hrs.value = "37";
+      if (role.value.includes("Prøvemedarbejder") || role.value.startsWith("Hjælpearbejder")) {
+        role.value = "Bygningsmedarbejder / Håndværker";
+      }
+      if (Number(rate.value) < 165) rate.value = "175";
+    } else if (t === "oncall") {
+      hrs.value = "0";
+      if (Number(rate.value) < 150) rate.value = "155";
+    } else if (t === "hourly") {
+      if (!hrs.value || Number(hrs.value) <= 0) hrs.value = "20";
+      if (Number(rate.value) < 150) rate.value = "165";
+    } else if (t === "fixed") {
+      if (!hrs.value || Number(hrs.value) <= 0) hrs.value = "30";
+      if (Number(rate.value) < 150) rate.value = "165";
+    }
+  }
+}
+
+function ecSafetyBlock(lang, enabled) {
+  if (!enabled) return "";
+  if (lang === "da") {
+    return `SIKKERHED & ARBEJDSMILJØ (APV / ARBEJDSMILJØLOVEN)\n- Medarbejderen skal til enhver tid følge gældende arbejdsmiljøregler, byggepladsens APV og sikkerhedsinstrukser.\n- Brug af påbudte personlige værnemidler (sikkerhedssko, hjelm, øjen-/høreværn, handsker, støvmaske/åndedrætsværn efter opgave) er obligatorisk.\n- Nultolerance over for alkohol og euforiserende stoffer før og under arbejde.\n- Farlige forhold eller manglende sikkerhed skal straks indberettes, og farligt arbejde standses indtil sikre forhold er etableret. Orden og sikker brug af værktøj/maskiner/stilladser er påbudt.`;
+  }
+  if (lang === "en") {
+    return `HEALTH, SAFETY & SITE COMPLIANCE (APV / WORKPLACE SAFETY)\n- Employee must strictly follow Danish workplace safety rules, site APV and safety instructions at all times.\n- Mandatory PPE (safety footwear, hard hat, eye/hearing protection, gloves, dust/respiratory protection per task) must be worn.\n- Zero tolerance for alcohol, drugs or impairing substances before or during work.\n- Unsafe conditions must be reported immediately and hazardous work paused until safe. Tools, machines and work zones must be kept safe and orderly.`;
+  }
+  return `ТЕХНИКА БЕЗОПАСНОСТИ И ОХРАНА ТРУДА (APV / ПРАВИЛА ОБЪЕКТА)\n- Сотрудник обязан соблюдать охрану труда, технику безопасности, требования APV и инструктажи на объекте.\n- Обязательны средства индивидуальной защиты (СИЗ: спецобувь, каска, защита глаз/слуха, перчатки, респиратор/защита от пыли по виду работ).\n- Действует строгий запрет на работу в состоянии алкогольного, наркотического или иного опьянения.\n- При угрозе безопасности или неисправности инвентаря необходимо немедленно остановить опасные работы и сообщить руководству; поддерживать порядок на объекте.`;
+}
+
+function buildEmpContractText() {
+  const t = $("#ec-type").value;
+  const exp = $("#ec-exp").value;
+  const lang = $("#ec-lang").value;
+  const name = $("#ec-name").value.trim() || "[Navn / ФИО]";
+  const cpr = $("#ec-cpr").value.trim() || "[CPR / Fødselsdato]";
+  const addr = $("#ec-addr").value.trim() || "[Adresse]";
+  const bank = $("#ec-bank").value.trim() || "[Reg.nr. & Kontonr. / NemKonto]";
+  const role = $("#ec-role").value.trim() || "[Stilling / Должность]";
+  const start = $("#ec-start").value || "[Startdato]";
+  const end = $("#ec-end").value || "[Slutdato]";
+  const hrs = $("#ec-hours").value || "0";
+  const rate = $("#ec-rate").value || "0";
+  const site = $("#ec-site").value.trim() || "Storkøbenhavn";
+  const note = $("#ec-note").value.trim();
+  const apv = $("#ec-apv").checked;
+  const photo = $("#ec-photo").checked;
+  const tool = $("#ec-tool").checked;
+  const today = new Date().toISOString().slice(0, 10);
+  const safety = ecSafetyBlock(lang, apv);
+
+  if (lang === "da") {
+    const hdr = `ANSÆTTELSESKONTRAKT (UDSTEDT: ${today})\nARBEJDSGIVER: Luxe Renovation · CVR 46769074 · Lyngbyvej 83A, 2100 København Ø\nMEDARBEJDER: ${name} · CPR/Fødselsdato: ${cpr} · Adresse: ${addr} · Bank/NemKonto: ${bank}\nSTILLING: ${role} · STARTDATO: ${start} · ARBEJDSSTED: ${site}\n`;
+    let main = "";
+    if (t === "zero") {
+      const expLine = exp === "with_exp"
+        ? `VARIANTE A (MED ERFARING FRA BYGGERI): Medarbejderen har erfaring fra bygge-/renoveringsarbejde og aflønnes med aftalt minimumsløn på prøvetid på ${rate} kr. brutto/time med forventning om hurtig indkøring og høj arbejdsmoral.`
+        : `VARIANTE B (UDEN ERFARING FRA BYGGERI): Medarbejderen ansættes uden forudgående brancheerfaring med oplæring og grundlæggende opgaver til aftalt minimumsløn på prøvetid på ${rate} kr. brutto/time under tættere instruktion.`;
+      main = `1. PRØVETID (3 MÅNEDER) & MINIMUMSLØN\n- Der aftales 3 måneders prøvetid fra startdato (${start}).\n- ${expLine}\n- Aftalt/vejledende timetal: ${hrs} timer/uge. Løn udbetales alene for dokumenterede og godkendte timer.\n- Under prøvetiden vurderes faglig indsats, punktlighed, kvalitet og sikkerhedsefterlevelse.`;
+    } else if (t === "hourly") {
+      main = `1. TIMELØNNET ANSÆTTELSE (TIMELØNNET / HJÆLPEARBEJDER)\n- Aftalt arbejdstid ca. ${hrs} timer/uge. Løn: ${rate} kr. brutto/time for godkendte timer til bank/NemKonto.\n- Arbejdet udføres efter ledelse/formands anvisning med korrekt tidsregistrering.`;
+    } else if (t === "oncall") {
+      main = `1. TILKALDEANSÆTTELSE UDEN FAST TIMETAL (TILKALDELSESVIKAR)\n- Ingen garanteret fast ugentlig arbejdstid (0 garanterede timer, medmindre andet aftales skriftligt). Indkald sker efter behov i ${site}.\n- Løn: ${rate} kr. brutto/time for faktisk udførte og godkendte timer. Regler i ansættelsesbevisloven følges.`;
+    } else if (t === "fixed") {
+      main = `1. TIDSBEGRÆNSET ANSÆTTELSE TIL OPGAVE / PROJEKT\n- Gælder fra ${start} til ${end} eller til aftalt opgave/projekt på ${site} er afsluttet. Timetal: ${hrs} t/uge, sats: ${rate} kr. brutto/time.`;
+    } else {
+      main = `1. TIDSUBEGRÆNSET FULDTIDSANSÆTTELSE\n- Startdato: ${start}. Normal arbejdstid: ${hrs} timer/uge (standard 37 t/uge). Løn: ${rate} kr. brutto/time samt ferieret/feriepenge efter ferieloven.`;
+    }
+    const sec = [main];
+    if (safety) sec.push(safety);
+    if (photo) sec.push(`TIDREGISTRERING & FOTODOKUMENTATION\n- Medarbejderen registrerer arbejdstid korrekt og indsender fotos og lokationsbekræftelse ved start og slut efter anvisning.`);
+    if (tool) sec.push(`VÆRKTØJ, MATERIEL & ERSTATNINGSANSVAR\n- Udleveret værktøj, materiel og arbejdstøj tilhører Luxe Renovation. Bortkomst, skade eller unødigt spild ved uagtsomhed kan medføre erstatningsansvar efter gældende regler.`);
+    if (note) sec.push(`SÆRLIGE VILKÅR\n- ${note}`);
+    sec.push(`FORTROLIGHED & UNDERSKRIFT\n- Kunde-, pris- og projektforhold er fortrolige.\n\nLuxe Renovation (CVR 46769074): ___________________   Medarbejder (${name}): ___________________`);
+    return `${hdr}\n${sec.join("\n\n")}`;
+  }
+
+  if (lang === "en") {
+    const hdr = `EMPLOYMENT CONTRACT (ISSUED: ${today})\nEMPLOYER: Luxe Renovation · CVR 46769074 · Lyngbyvej 83A, 2100 København Ø\nEMPLOYEE: ${name} · CPR/DOB: ${cpr} · Address: ${addr} · Bank/NemKonto: ${bank}\nROLE: ${role} · START: ${start} · SITE: ${site}\n`;
+    let main = "";
+    if (t === "zero") {
+      const expLine = exp === "with_exp"
+        ? `OPTION A (WITH CONSTRUCTION EXPERIENCE): Employee has prior construction/renovation experience and receives the agreed minimum probationary rate of ${rate} DKK gross/hour, with expected prompt onboarding and reliable execution.`
+        : `OPTION B (NO CONSTRUCTION EXPERIENCE): Employee joins without prior trade experience under training/supervision at the agreed minimum probationary rate of ${rate} DKK gross/hour.`;
+      main = `1. 3-MONTH PROBATIONARY PERIOD & MINIMUM RATE\n- Probationary period of 3 months from start date (${start}).\n- ${expLine}\n- Planned hours: ${hrs} hrs/week. Pay applies strictly to worked and approved hours.\n- Performance, punctuality, work quality and safety compliance are evaluated during probation.`;
+    } else if (t === "hourly") {
+      main = `1. HOURLY EMPLOYMENT\n- Planned hours approx. ${hrs}/week. Rate: ${rate} DKK gross/hour for approved hours paid to bank/NemKonto.\n- Performed under management/foreman direction with accurate time logging.`;
+    } else if (t === "oncall") {
+      main = `1. ON-CALL WITHOUT GUARANTEED HOURS\n- No guaranteed weekly hours (0 guaranteed hours unless agreed in writing); shifts offered as needed in ${site}.\n- Rate: ${rate} DKK gross/hour for worked and approved hours under Ansættelsesbevisloven.`;
+    } else if (t === "fixed") {
+      main = `1. FIXED-TERM PROJECT / SITE CONTRACT\n- Runs from ${start} to ${end} or completion of agreed scope at ${site}. Planned hours: ${hrs}/week, rate: ${rate} DKK gross/hour.`;
+    } else {
+      main = `1. PERMANENT FULL-TIME CONTRACT\n- Start date: ${start}. Normal hours: ${hrs}/week (37 hrs/week standard). Rate: ${rate} DKK gross/hour plus holiday rights under Danish law.`;
+    }
+    const sec = [main];
+    if (safety) sec.push(safety);
+    if (photo) sec.push(`TIME TRACKING & PHOTO PROOF\n- Employee records hours accurately and provides photo proof and location confirmation at shift start and end as instructed.`);
+    if (tool) sec.push(`TOOLS, EQUIPMENT & LIABILITY\n- Tools, gear and workwear supplied by Luxe Renovation remain company property; loss, damage or waste from negligence may carry liability under applicable law.`);
+    if (note) sec.push(`ADDITIONAL TERMS\n- ${note}`);
+    sec.push(`CONFIDENTIALITY & SIGNATURES\n- Client, pricing and project details remain confidential.\n\nLuxe Renovation (CVR 46769074): ___________________   Employee (${name}): ___________________`);
+    return `${hdr}\n${sec.join("\n\n")}`;
+  }
+
+  const hdr = `КОНТРАКТ О ТРУДОУСТРОЙСТВЕ (ДАТА: ${today})\nРАБОТОДАТЕЛЬ: Luxe Renovation · CVR 46769074 · Lyngbyvej 83A, 2100 København Ø\nСОТРУДНИК: ${name} · CPR/Дата рожд.: ${cpr} · Адрес: ${addr} · Банк/NemKonto: ${bank}\nДОЛЖНОСТЬ: ${role} · НАЧАЛО: ${start} · ОБЪЕКТ: ${site}\n`;
+  let main = "";
+  if (t === "zero") {
+    const expLine = exp === "with_exp"
+      ? `ВАРИАНТ А (С ОПЫТОМ НА СТРОЙКЕ): сотрудник имеет опыт строительно-ремонтных работ; устанавливается минимальная оплата на испытательный срок в размере ${rate} DKK брутто/час с ожиданием быстрой адаптации и надлежащего качества работ.`
+      : `ВАРИАНТ Б (БЕЗ ОПЫТА НА СТРОЙКЕ): сотрудник принимается без опыта на стройке для вводного обучения и выполнения базовых поручений под контролем; устанавливается минимальная ставка на испытательный срок ${rate} DKK брутто/час.`;
+    main = `1. ИСПЫТАТЕЛЬНЫЙ СРОК (3 МЕСЯЦА) И МИНИМАЛЬНАЯ ОПЛАТА\n- Устанавливается испытательный срок продолжительностью 3 месяца с даты начала (${start}).\n- ${expLine}\n- Ориентировочная нагрузка: ${hrs} ч/нед. Оплата начисляется исключительно за фактически отработанные и подтверждённые часы.\n- В течение испытательного срока оцениваются качество работы, дисциплина, соблюдение сроков и правил безопасности.`;
+  } else if (t === "hourly") {
+    main = `1. ПОЧАСОВАЯ ОПЛАТА (TIMELØNNET / HJÆLPEARBEJDER)\n- Ориентировочная нагрузка: ${hrs} ч/нед. Ставка: ${rate} DKK брутто/час за подтверждённые часы с выплатой на банковский счёт / NemKonto.\n- Работы выполняются по заданиям руководства с точным табелированием и бережным расходом материалов.`;
+  } else if (t === "oncall") {
+    main = `1. ВЫЗОВНОЙ РЕЖИМ БЕЗ ФИКСИРОВАННЫХ ЧАСОВ (TILKALDELSESVIKAR)\n- Гарантированная недельная норма часов отсутствует (0 гарантированных часов, если письменно не согласовано иное); вызовы направляются при наличии работ в зоне ${site}.\n- Ставка: ${rate} DKK брутто/час за фактически отработанные и принятые часы с учётом Ansættelsesbevisloven.`;
+  } else if (t === "fixed") {
+    main = `1. СРОЧНЫЙ КОНТРАКТ ПОД ОБЪЕКТ / ЗАДАЧУ\n- Действует с ${start} по ${end} либо до завершения согласованного объёма работ на объекте (${site}). Нагрузка: ${hrs} ч/нед, ставка: ${rate} DKK брутто/час.`;
+  } else {
+    main = `1. БЕССРОЧНЫЙ КОНТРАКТ НА ПОЛНУЮ СТАВКУ\n- Дата начала: ${start}. Норма: ${hrs} ч/нед (стандартная полная занятость 37 ч/нед). Ставка: ${rate} DKK брутто/час, отпускные права — по датскому законодательству.`;
+  }
+  const sec = [main];
+  if (safety) sec.push(safety);
+  if (photo) sec.push(`УЧЁТ ВРЕМЕНИ, ФОТООТЧЁТ И ГЕОЛОКАЦИЯ\n- Сотрудник фиксирует время начала/окончания работы и предоставляет фотоотчёт и данные геолокации по регламенту компании.`);
+  if (tool) sec.push(`ИНСТРУМЕНТ, СПЕЦОДЕЖДА И МАТЕРИАЛЬНАЯ ОТВЕТСТВЕННОСТЬ\n- Инструмент, оборудование и спецодежда, переданные сотруднику, остаются собственностью Luxe Renovation. За утрату, повреждение или перерасход материалов по вине/небрежности сотрудник несёт ответственность в рамках закона.`);
+  if (note) sec.push(`ДОПОЛНИТЕЛЬНЫЕ УСЛОВИЯ\n- ${note}`);
+  sec.push(`КОНФИДЕНЦИАЛЬНОСТЬ И ПОДПИСИ\n- Информация о клиентах, ценах, объектах и внутренних процессах компании является конфиденциальной.\n\nLuxe Renovation (CVR 46769074): ___________________   Сотрудник (${name}): ___________________`);
+  return `${hdr}\n${sec.join("\n\n")}`;
+}
+
+function updateEmpContractUI() {
+  const t = $("#ec-type").value;
+  $("#ec-hint").innerHTML = EC_HINTS[t] || "";
+  $("#ec-out").textContent = buildEmpContractText();
+}
+
+$("#btn-emp-contracts").onclick = () => {
+  ecSyncDefaults();
+  updateEmpContractUI();
+  $("#ov-emp-contract").classList.add("on");
+};
+$("#ec-close").onclick = () => $("#ov-emp-contract").classList.remove("on");
+$("#ec-type").onchange = () => { ecSyncDefaults(); updateEmpContractUI(); };
+$("#ec-exp").onchange = () => { if ($("#ec-type").value === "zero") ecSyncDefaults(); updateEmpContractUI(); };
+document.querySelectorAll("#ov-emp-contract input, #ov-emp-contract select, #ov-emp-contract textarea").forEach(el => {
+  if (el.id !== "ec-type" && el.id !== "ec-exp") {
+    el.addEventListener("input", updateEmpContractUI);
+    el.addEventListener("change", updateEmpContractUI);
+  }
+});
+$("#ec-copy").onclick = () => {
+  navigator.clipboard?.writeText($("#ec-out").textContent);
+};
+$("#ec-dl").onclick = () => {
+  const blob = new Blob([$("#ec-out").textContent], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `contract-${$("#ec-type").value}-${$("#ec-lang").value}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$("#ec-pdf").onclick = () => {
+  const txt = $("#ec-out").textContent;
+  const w = window.open("", "_blank");
+  if (!w) { alert("Разрешите всплывающие окна в браузере."); return; }
+  w.document.open();
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Contract</title><style>body{font-family:Arial,sans-serif;padding:28px;line-height:1.55;white-space:pre-wrap;font-size:13px}@media print{.noprint{display:none}}</style></head><body><div class="noprint" style="margin-bottom:16px"><button onclick="window.print()">🖨️ Печать / Сохранить PDF</button></div>${esc(txt)}</body></html>`);
+  w.document.close();
+};
 
 // ================= TELEGRAM УВЕДОМЛЕНИЯ (ПУНКТ 6) =================
 function getNotifiedSet() {
