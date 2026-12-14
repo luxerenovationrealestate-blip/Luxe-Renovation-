@@ -162,7 +162,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
       <div><label>Норма часов в неделю</label><input id="e-hours" type="number" step="any" value="20" placeholder="37 для полной"></div>
     </div>
     <div class="two">
-      <div><label>Почасовая ставка Brutto (DKK/час) *</label><input id="e-rate" type="number" step="any" required value="165" placeholder="165"></div>
+      <div><label>Почасовая ставка Brutto (DKK/час) *</label><input id="e-rate" type="number" step="any" required value="155" placeholder="155"></div>
       <div><label>Язык официального контракта</label>
         <select id="e-lang">
           <option value="da">Dansk (Официальный датский — для SKAT)</option>
@@ -173,11 +173,11 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.empty{text
   </div>
 
   <div class="sec-box">
-    <div class="sec-title">3. Техника безопасности (APV) и защита компании</div>
-    <label class="chk-inline"><input type="checkbox" id="e-safety-apv" checked> Техника безопасности и охрана труда (APV, СИЗ, запрет опьянения, остановка опасных работ)</label>
-    <label class="chk-inline"><input type="checkbox" id="e-guard-time" checked> Учёт времени, фотоотчёт и отметка геолокации на объекте</label>
-    <label class="chk-inline"><input type="checkbox" id="e-guard-prop" checked> Ответственность за инструмент, спецодежду, материалы и конфиденциальность</label>
-    <div><label>Дополнительные условия по объекту / безопасности</label><textarea id="e-terms" rows="2" placeholder="Особые требования к допуску, графику или инвентарю..."></textarea></div>
+    <div class="sec-title">3. Автоматические разделы контракта (ТБ / APV и защита компании)</div>
+    <div class="sub">Текст условий труда, обязанностей под выбранный контракт и техники безопасности (APV) формируется автоматически при генерации контракта.</div>
+    <label class="chk-inline"><input type="checkbox" id="e-safety-apv" checked> Включить развёрнутый блок техники безопасности и охраны труда (APV, СИЗ, запрет опьянения, остановка опасных работ)</label>
+    <label class="chk-inline"><input type="checkbox" id="e-guard-time" checked> Включить регламент учёта времени, фотоотчёта и геолокации</label>
+    <label class="chk-inline"><input type="checkbox" id="e-guard-prop" checked> Включить ответственность за инструмент, спецодежду, материалы и конфиденциальность</label>
   </div>
 
   <div class="sec-box">
@@ -531,7 +531,6 @@ function openEmpModal(emp = null) {
     $("#e-safety-apv").checked = emp.safetyApv !== false;
     $("#e-guard-time").checked = emp.guardTime !== false;
     $("#e-guard-prop").checked = emp.guardProp !== false;
-    $("#e-terms").value = emp.extraTerms || "";
     $("#e-taxcard").value = emp.taxCard || "hovedkort";
     $("#e-taxpct").value = emp.taxPct ?? 38;
     $("#e-fradrag").value = emp.fradrag ?? 4800;
@@ -570,7 +569,6 @@ function buildEmpPayload() {
     safetyApv: $("#e-safety-apv").checked,
     guardTime: $("#e-guard-time").checked,
     guardProp: $("#e-guard-prop").checked,
-    extraTerms: $("#e-terms").value.trim(),
     taxCard: $("#e-taxcard").value,
     taxPct: Number($("#e-taxpct").value) || 38,
     fradrag: $("#e-taxcard").value === "bikort" ? 0 : (Number($("#e-fradrag").value) || 0),
@@ -745,6 +743,106 @@ async function savePayslip(openPdfAfter = false) {
 $("#fm-pay").onsubmit = e => { e.preventDefault(); savePayslip(false); };
 $("#pay-save-print").onclick = () => savePayslip(true);
 
+// ================= АВТО-ГЕНЕРАЦИЯ РАЗДЕЛОВ ПО ТИПУ КОНТРАКТА И ДОЛЖНОСТИ =================
+function buildAutoContractSections(e, isDa) {
+  const roleStr = String(e.role || "").toLowerCase();
+  const hasExp = e.expLevel !== "no_exp";
+
+  let roleDuties = "";
+  if (isDa) {
+    if (roleStr.includes("maler")) {
+      roleDuties = "Klargøring, afdækning, fuldspartling, slibning med støvudsugning, grunding og maling af vægge, lofter og træværk med pæn finish.";
+    } else if (roleStr.includes("gips") || roleStr.includes("tømrer")) {
+      roleDuties = "Opsætning af skelet og gipsplader, lyd-/brandisolering, spartling af samlinger, tilpasning af lister/karme og opmåling på pladsen.";
+    } else if (roleStr.includes("flise")) {
+      roleDuties = "Forberedelse og vådrumssikring af underlag, opmåling, skæring og opsætning af væg- og gulvfliser samt fugning og slutrengøring.";
+    } else if (roleStr.includes("facade")) {
+      roleDuties = "Facaderens, puds-/reparationsarbejde, armering, overfladebehandling og arbejde fra godkendte arbejdsplatforme/stilladser efter sikkerhedsregler.";
+    } else if (roleStr.includes("formand")) {
+      roleDuties = "Koordinering af daglige opgaver på pladsen, opfølgning på tidsplan, kvalitetssikring, materialebehov, tidsregistrering og sikkerhedstjek.";
+    } else {
+      roleDuties = hasExp
+        ? "Selvstændig udførelse af hjælpe- og byggeopgaver, klargøring, materialehåndtering, blanding/klargøring til faglærte, oprydning og affaldssortering."
+        : "Grundlæggende hjælpeopgaver under oplæring og vejledning: afdækning, bæring/klargøring af materialer, oprydning, affaldshåndtering og støtte på pladsen.";
+    }
+  } else {
+    if (roleStr.includes("maler")) {
+      roleDuties = "Surface preparation, masking/protection, full skimming/filling, dust-extracted sanding, priming and painting walls, ceilings and woodwork.";
+    } else if (roleStr.includes("gips") || roleStr.includes("tømrer")) {
+      roleDuties = "Framing and drywall installation, insulation fitting, joint taping/filling, trim/casing work and accurate site measurements.";
+    } else if (roleStr.includes("flise")) {
+      roleDuties = "Substrate preparation and waterproofing, layout, cutting and laying wall/floor tiles, grouting and final site cleanup.";
+    } else if (roleStr.includes("facade")) {
+      roleDuties = "Facade cleaning, render/repair work, mesh reinforcement, surface finishing and safe work on approved scaffolds/platforms.";
+    } else if (roleStr.includes("formand")) {
+      roleDuties = "Daily site coordination, schedule tracking, quality control, material planning, time reporting and safety compliance checks.";
+    } else {
+      roleDuties = hasExp
+        ? "Construction assistant duties with prior trade familiarity: site prep, material handling, prep for skilled trades, cleanup and waste sorting."
+        : "Entry-level assistant tasks under training and supervision: surface protection, carrying/organizing materials, site cleanup, waste sorting and daily support.";
+    }
+  }
+
+  let contractConditions = "";
+  let contractObligations = "";
+
+  if (isDa) {
+    if (e.ctype === "zero_probation") {
+      contractConditions = `Ansættelsen indledes med en <strong>3 måneders prøve- og startperiode</strong> fra tiltrædelsesdatoen (${esc(e.startDate)}) med aftalt minimumsløn på <strong>${fmt(e.hourlyRate)} DKK brutto/time</strong> (${hasExp ? "niveau for medarbejder med byggeerfaring" : "startniveau for medarbejder uden forudgående byggeerfaring med oplæring"}). Vejledende ugentlig arbejdstid: ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong>. Der udbetales udelukkende løn for dokumenterede og godkendte arbejdstimer.`;
+      contractObligations = `Medarbejderen skal møde til tiden, følge arbejdslederens anvisninger, tilegne sig arbejdsrutiner i prøveperioden, holde arbejdsområdet ryddeligt og sikre, at ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    } else if (e.ctype === "oncall") {
+      contractConditions = `Ansættelsen er en <strong>tilkaldeaftale uden garanteret fast ugentligt timetal</strong>. Indkald sker efter arbejdsgivers aktuelle behov på byggepladserne (${esc(e.hoursPerWeek)} vejledende timer/uge ved fuld belastning). Medarbejderen bekræfter eller afslår tilbudte vagter rettidigt og aflønnes med <strong>${fmt(e.hourlyRate)} DKK brutto/time</strong> for godkendte timer.`;
+      contractObligations = `Ved accepteret vagt er medarbejderen forpligtet til at møde frem som aftalt eller give hurtig besked ved sygdom/forfald. Opgaverne omfatter ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    } else if (e.ctype === "fixed_term") {
+      contractConditions = `Ansættelsen er <strong>tidsbegrænset</strong> og gælder fra <strong>${esc(e.startDate)}</strong> til <strong>${esc(e.endDate || "projektets/opgavens afslutning")}</strong> med aftalt ugentlig arbejdstid på ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong> og timeløn på <strong>${fmt(e.hourlyRate)} DKK brutto/time</strong>.`;
+      contractObligations = `Medarbejderen skal levere den aftalte arbejdsindsats inden for tidsplanen på det tildelte projekt, overholde kvalitetskrav ved aflevering samt udføre ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    } else if (e.ctype === "fulltime") {
+      contractConditions = `Ansættelsen er <strong>tidsubegrænset på fuldtid</strong> med start den <strong>${esc(e.startDate)}</strong>, normal arbejdstid på <strong>${esc(e.hoursPerWeek || 37)} timer/uge</strong> (typisk man–fre kl. 07:00–16:00 ekskl. pause) og løn på <strong>${fmt(e.hourlyRate)} DKK brutto/time</strong> med feriepenge (12,5%) og ATP.`;
+      contractObligations = `Medarbejderen skal yde en stabil og fuldtidsindsats på virksomhedens projekter, passe aftalte mødetider, deltage i planlagte opgaver og udføre ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    } else {
+      contractConditions = `Ansættelsen er <strong>timelønnet</strong> med start den <strong>${esc(e.startDate)}</strong>, aftalt ugentlig arbejdstid på ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong> og timeløn på <strong>${fmt(e.hourlyRate)} DKK brutto/time</strong> for dokumenterede og godkendte timer.`;
+      contractObligations = `Medarbejderen skal møde punktligt til aftalte vagter, følge arbejdsledelsens instruktioner på pladsen og udføre ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    }
+  } else {
+    if (e.ctype === "zero_probation") {
+      contractConditions = `Employment starts with a <strong>3-month probationary/starter period</strong> from <strong>${esc(e.startDate)}</strong> at the agreed minimum rate of <strong>${fmt(e.hourlyRate)} DKK gross/hour</strong> (${hasExp ? "rate for candidate with construction experience" : "entry rate for candidate without prior construction experience under training"}). Planned weekly hours: approx. <strong>${esc(e.hoursPerWeek)} hrs/week</strong>. Pay applies strictly to verified, approved hours.`;
+      contractObligations = `Employee must arrive on time, follow supervisor instructions, build competency during probation, keep the work area clean and perform ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    } else if (e.ctype === "oncall") {
+      contractConditions = `This is an <strong>on-call contract without guaranteed fixed weekly hours</strong> (approx. <strong>${esc(e.hoursPerWeek)} hrs/week</strong> indicative when shifts are available). Shifts are offered as needed; accepted shifts are paid at <strong>${fmt(e.hourlyRate)} DKK gross/hour</strong> for approved hours.`;
+      contractObligations = `Once a shift is accepted, Employee must attend reliably or report illness/absence promptly, and perform ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    } else if (e.ctype === "fixed_term") {
+      contractConditions = `This is a <strong>fixed-term contract</strong> from <strong>${esc(e.startDate)}</strong> until <strong>${esc(e.endDate || "completion of the agreed project/scope")}</strong> with approx. <strong>${esc(e.hoursPerWeek)} hrs/week</strong> at <strong>${fmt(e.hourlyRate)} DKK gross/hour</strong>.`;
+      contractObligations = `Employee must meet project milestones and quality standards within the agreed timeframe and perform ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    } else if (e.ctype === "fulltime") {
+      contractConditions = `This is a <strong>permanent full-time contract</strong> starting <strong>${esc(e.startDate)}</strong> with normal hours of <strong>${esc(e.hoursPerWeek || 37)} hrs/week</strong> (typically Mon–Fri 07:00–16:00 excl. break) at <strong>${fmt(e.hourlyRate)} DKK gross/hour</strong> plus 12.5% holiday pay and ATP.`;
+      contractObligations = `Employee must provide consistent full-time work, adhere to scheduled hours and site standards, and perform ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    } else {
+      contractConditions = `This is an <strong>hourly contract</strong> starting <strong>${esc(e.startDate)}</strong> with approx. <strong>${esc(e.hoursPerWeek)} hrs/week</strong> at <strong>${fmt(e.hourlyRate)} DKK gross/hour</strong> for verified and approved working hours.`;
+      contractObligations = `Employee must report on time for scheduled work, follow site instructions and perform ${roleDuties.charAt(0).toLowerCase() + roleDuties.slice(1)}`;
+    }
+  }
+
+  const safetyBlock = e.safetyApv !== false
+    ? (isDa
+        ? `Ansættelsesforholdet er <strong>ikke</strong> omfattet af nogen kollektiv overenskomst. Arbejdsgiver har tegnet lovpligtig arbejdsskadeforsikring. <strong>Arbejdsmiljø og APV:</strong> Medarbejderen skal til enhver tid overholde gældende arbejdsmiljøregler, byggepladsens APV og sikkerhedsinstrukser, anvende påbudte personlige værnemidler (sikkerhedssko, øjen-/høreværn, handsker, støvmaske/åndedrætsværn efter opgave), overholde nultolerance over for alkohol og euforiserende stoffer før og under arbejde samt straks standse farligt arbejde og indberette utrygge forhold eller ulykker/nærved-hændelser.`
+        : `This employment is <strong>not</strong> covered by any collective bargaining agreement. The Employer maintains statutory workers' compensation insurance. <strong>Health, Safety & APV:</strong> Employee must follow Danish safety rules, site APV and safety instructions at all times, wear mandatory PPE (safety footwear, eye/hearing protection, gloves, dust/respiratory protection as required), observe zero tolerance for alcohol or intoxicants before and during work, and immediately stop hazardous work and report unsafe conditions or incidents.`)
+    : "";
+
+  const guardParts = [];
+  if (e.guardTime !== false) {
+    guardParts.push(isDa
+      ? "<strong>Tidsregistrering & dokumentation:</strong> Medarbejderen skal registrere arbejdstid korrekt samt aflevere fotodokumentation og lokationsbekræftelse efter gældende instruks."
+      : "<strong>Time tracking & proof:</strong> Employee must record working hours accurately and submit photo documentation and location confirmation as instructed.");
+  }
+  if (e.guardProp !== false) {
+    guardParts.push(isDa
+      ? "<strong>Materiel, erstatningsansvar & fortrolighed:</strong> Udleveret værktøj, maskiner, materiel og arbejdstøj forbliver Luxe Renovations ejendom; bortkomst, beskadigelse eller unødigt spild ved uagtsomhed kan medføre erstatningsansvar. Medarbejderen har fuld tavshedspligt om virksomhedens kunder, priser, tilbud og forretningsforhold — også efter ansættelsens ophør."
+      : "<strong>Equipment, liability & confidentiality:</strong> Tools, machinery, materials and workwear provided remain Luxe Renovation property; loss, damage or waste due to negligence may result in liability. Strict confidentiality regarding clients, pricing, quotes and business affairs applies during and after employment.");
+  }
+
+  return { contractConditions, contractObligations, safetyBlock, guardText: guardParts.join(" ") };
+}
+
 // ================= ПЕЧАТНЫЙ PDF ТРУДОВОГО ДОГОВОРА (ANSÆTTELSESKONTRAKT) =================
 function openEmploymentContractPDF(e) {
   const isDa = e.lang !== "en";
@@ -768,50 +866,12 @@ function openEmploymentContractPDF(e) {
     fulltime: "Permanent Full-Time Employment Contract (37 hrs/week)"
   })[e.ctype] + expSuffix;
 
-  const workHoursClause = {
-    zero_probation: isDa
-      ? `Den første <strong>3 måneders</strong> periode regnes som prøvetid og startperiode med aftalt minimumsløn på <strong>${fmt(e.hourlyRate)} DKK brutto/time</strong> (${e.expLevel === "with_exp" ? "med erfaring fra byggeri" : "uden erfaring fra byggeri — oplæring og grundlæggende opgaver"}). Vejledende arbejdstid: ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong>.`
-      : `The first <strong>3 months</strong> serve as probationary/starter period at the agreed minimum rate of <strong>${fmt(e.hourlyRate)} DKK gross/hour</strong> (${e.expLevel === "with_exp" ? "with construction experience" : "without construction experience — training & basic tasks"}). Planned hours: approx. <strong>${esc(e.hoursPerWeek)} hours/week</strong>.`,
-    hourly: isDa
-      ? `Den gennemsnitlige ugentlige arbejdstid er aftalt til ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong> efter konkret arbejdsplan på byggepladserne. Arbejdstiden placeres normalt mandag–fredag kl. 07:00–16:00. Overarbejde udføres kun efter forudgående godkendelse af arbejdsgiver.`
-      : `Average weekly working hours are agreed at approx. <strong>${esc(e.hoursPerWeek)} hours/week</strong> according to site schedules, normally Monday–Friday 07:00–16:00. Overtime requires prior employer approval.`,
-    oncall: isDa
-      ? `Medarbejderen ansættes som tilkaldelsesvikar uden et fast garanteret timetal. Arbejdsgiver tilbyder vagter efter behov, og medarbejderen har ret til at takke ja eller nej til hver enkelt vagt. Ved arbejdstid over 3 timer pr. uge i gennemsnit over 4 uger gælder reglerne i <em>Ansættelsesbevisloven</em> fuldt ud.`
-      : `The Employee is engaged on an on-call basis without guaranteed minimum hours. Shifts are offered as needed and the Employee may accept or decline each shift. Where hours exceed 3 hours/week on average over 4 weeks, the Danish Employment Statements Act applies in full.`,
-    fixed_term: isDa
-      ? `Ansættelsen er tidsbegrænset og ophører automatisk uden yderligere varsel den <strong>${esc(e.endDate || "[Indsæt slutdato]")}</strong> (eller ved afslutning af det aftalte byggeprojekt). Den ugentlige arbejdstid udgør ca. <strong>${esc(e.hoursPerWeek)} timer/uge</strong>.`
-      : `Employment is fixed-term and terminates automatically without further notice on <strong>${esc(e.endDate || "[Insert end date]")}</strong> (or upon project completion). Weekly working hours are approx. <strong>${esc(e.hoursPerWeek)} hours/week</strong>.`,
-    fulltime: isDa
-      ? `Den normale ugentlige arbejdstid udgør <strong>37 timer</strong> ekskl. 30 minutters daglig selvbetalt frokostpause, placeret mandag–fredag mellem kl. 07:00 og 16:00.`
-      : `Normal weekly working time is <strong>37 hours</strong> excluding a 30-minute daily unpaid lunch break, scheduled Monday–Friday between 07:00 and 16:00.`
-  }[e.ctype] || "";
-
-  const safetySection = e.safetyApv !== false
-    ? `<h2>${isDa ? "§ 7. Sikkerhed, APV, Tidsregistrering & Virksomhedsbeskyttelse" : "§ 7. Safety, APV, Time Logging & Company Protection"}</h2>
-<p>${isDa
-  ? "Ansættelsesforholdet er <strong>ikke</strong> omfattet af nogen kollektiv overenskomst. Arbejdsgiver har tegnet lovpligtig arbejdsskadeforsikring. Medarbejderen skal følge gældende arbejdsmiljøregler og byggepladsens APV, bære påbudte værnemidler (sikkerhedssko, øjen-/høreværn, handsker, støvmaske ved behov), overholde nultolerance over for alkohol/rusmidler og straks standse farligt arbejde ved utrygge forhold."
-  : "This employment is <strong>not</strong> covered by any collective bargaining agreement. The Employer maintains statutory workers' compensation insurance. The Employee must follow site APV and safety rules, wear required PPE, observe zero tolerance for alcohol/intoxicants and pause hazardous work immediately if unsafe."}</p>`
-    : "";
-
-  const guardLines = [];
-  if (e.guardTime !== false) {
-    guardLines.push(isDa
-      ? "Medarbejderen skal registrere arbejdstid korrekt samt aflevere fotodokumentation og lokationsbekræftelse efter anvisning."
-      : "Employee must log working hours accurately and submit photo proof and location confirmation as instructed.");
-  }
-  if (e.guardProp !== false) {
-    guardLines.push(isDa
-      ? "Udleveret værktøj, materiel og arbejdstøj forbliver Luxe Renovations ejendom; uagtsom bortkomst/skade kan medføre erstatningsansvar. Fuld tavshedspligt om kunder, priser og forretningsforhold gælder."
-      : "Supplied tools, equipment and workwear remain Luxe Renovation property; negligent loss/damage may carry liability. Strict confidentiality regarding clients, pricing and business operations applies.");
-  }
-  if (e.extraTerms) {
-    guardLines.push(e.extraTerms);
-  }
+  const auto = buildAutoContractSections(e, isDa);
 
   const html = `<!DOCTYPE html><html lang="${isDa ? "da" : "en"}" translate="no"><head><meta charset="utf-8">
 <title>Ansættelseskontrakt - ${esc(e.name)}</title>
 <style>
-  body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:30px 42px;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Georgia,"Times New Roman",serif;color:#111;margin:0;padding:30px 42px;font-size:13px;line-height:1.52;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12302a;padding-bottom:12px;margin-bottom:16px}
   .brand-wrap{display:flex;align-items:center;gap:12px}
   .brand{font-size:20px;font-weight:700;letter-spacing:2px;color:#12302a}
@@ -879,16 +939,16 @@ function openEmploymentContractPDF(e) {
 
 <h2>${isDa ? "§ 1. Stillingsbetegnelse og Arbejdsopgaver" : "§ 1. Job Title and Duties"}</h2>
 <p>${isDa
-  ? `Medarbejderen ansættes som <strong>${esc(e.role)}</strong>. Arbejdsopgaverne omfatter udførelse af renoverings-, bygge- og hjælpearbejde, klargøring og oprydning på byggepladser, materialehåndtering samt øvrige opgaver efter arbejdsgivers anvisning.`
-  : `The Employee is employed as <strong>${esc(e.role)}</strong>. Duties include renovation, construction and assistant tasks, site preparation and cleanup, material handling and related tasks instructed by the Employer.`}</p>
+  ? `Medarbejderen ansættes som <strong>${esc(e.role)}</strong>. ${auto.contractObligations}`
+  : `Employee is appointed as <strong>${esc(e.role)}</strong>. ${auto.contractObligations}`}</p>
 
 <h2>${isDa ? "§ 2. Arbejdssted" : "§ 2. Place of Work"}</h2>
 <p>${isDa
   ? "Arbejdet udføres på virksomhedens skiftende byggepladser og kundeprojekter i Region Hovedstaden / Sjælland efter arbejdsgivers anvisning."
   : "Work is performed at the Company's varying construction sites and client locations in the Capital Region / Zealand as directed by the Employer."}</p>
 
-<h2>${isDa ? "§ 3. Tiltrædelse og Arbejdstid" : "§ 3. Commencement and Working Hours"}</h2>
-<p>${isDa ? `Ansættelsesforholdet træder i kraft den <strong>${esc(e.startDate)}</strong>.` : `Employment commences on <strong>${esc(e.startDate)}</strong>.`} ${workHoursClause}</p>
+<h2>${isDa ? "§ 3. Ansættelsesform og Arbejdsvilkår" : "§ 3. Contract Terms and Working Conditions"}</h2>
+<p>${auto.contractConditions}</p>
 
 <h2>${isDa ? "§ 4. Løn, SKAT (A-indkomst) og Udbetaling" : "§ 4. Salary, Tax (SKAT) and Payment"}</h2>
 <p>${isDa
@@ -905,8 +965,8 @@ function openEmploymentContractPDF(e) {
   ? "De første <strong>3 måneder</strong> af ansættelsen er prøvetid. I prøvetiden kan ansættelsesforholdet opsiges skriftligt af begge parter med <strong>14 dages varsel</strong> til fratræden. Efter prøvetidens udløb kan arbejdsgiver opsige medarbejderen med 1 måneds varsel (inden 6 mdr.) / 3 måneders varsel (efter 6 mdr.), og medarbejderen kan opsige sin stilling med 1 måneds varsel til udgangen af en kalendermåned. Ved grov misligholdelse kan ophævelse ske uden varsel."
   : "The first <strong>3 months</strong> constitute a probationary period during which either party may terminate the contract in writing with <strong>14 days' notice</strong>. Thereafter, the Employer may terminate with 1 month's notice (within 6 months) / 3 months' notice (after 6 months), and the Employee may resign with 1 month's notice to the end of a calendar month."}</p>
 
-${safetySection}
-${guardLines.length ? `<p>${guardLines.map(esc).join(" ")}</p>` : ""}
+${auto.safetyBlock ? `<h2>${isDa ? "§ 7. Sikkerhed, APV & Virksomhedsbeskyttelse" : "§ 7. Health, Safety, APV & Company Protection"}</h2><p>${auto.safetyBlock}</p>` : ""}
+${auto.guardText ? `<p>${auto.guardText}</p>` : ""}
 
 <h2>${isDa ? "§ 8. Gyldig Arbejds- og Opholdstilladelse" : "§ 8. Valid Work and Residence Permit"}</h2>
 <p>${isDa
