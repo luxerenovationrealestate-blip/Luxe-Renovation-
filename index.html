@@ -49,91 +49,179 @@
   }
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f8f5ef;--card:#fff;--line:#e7e0d3;--tx:#1c2622;--mu:#757468;--gold:#a8844a;--g:#12302a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--tx);font:300 17px/1.7 Inter,system-ui,sans-serif}
+:root{
+  color-scheme:light;
+  --bg:#fbf8f2;
+  --bg-soft:#f1ece1;
+  --card:#ffffff;
+  --line:#e4dccb;
+  --line-gold:#dec28d;
+  --tx:#18231f;
+  --mu:#656b65;
+  --gold:#b48638;
+  --gold-bright:#d9ad5b;
+  --gold-glow:rgba(180,134,56,.24);
+  --g:#102d27;
+  --g-2:#1d453c;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  margin:0;
+  background:radial-gradient(circle at 12% 8%,rgba(217,173,91,.09),transparent 36%),
+             radial-gradient(circle at 90% 24%,rgba(29,69,60,.06),transparent 42%),
+             var(--bg);
+  color:var(--tx);
+  font:300 17px/1.7 Inter,system-ui,sans-serif
+}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.1}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#f8f5ef;display:flex;align-items:center;gap:18px;padding:10px 24px;border-bottom:1px solid var(--line)}
+
+/* Шапка с акцентом на заявку */
+header{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:9;
+  background:rgba(251,248,242,.92);backdrop-filter:blur(10px);
+  display:flex;align-items:center;gap:18px;padding:10px 24px;
+  border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(16,45,39,.04)
+}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px 'Cormorant Garamond',Georgia,serif;letter-spacing:3px;color:var(--g);text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);text-decoration:none;opacity:.7}nav a:hover{opacity:1;color:var(--gold)}
-.call{background:var(--g);color:#f4ecd9;padding:8px 18px;border-radius:99px;text-decoration:none;font-size:14px;white-space:nowrap}
-.lang button{background:none;border:0;color:var(--mu);padding:6px;cursor:pointer;font:400 13px Inter}.lang .on{color:var(--gold);font-weight:500}
-.in{max-width:960px;margin:auto}section{padding:96px 24px}
-.hero{background:radial-gradient(ellipse at 80% 0,#2a5246,transparent 60%),var(--g);color:#f4ecd9;padding:110px 24px 120px}
-.hero h1{font-size:clamp(46px,9vw,92px);margin:14px 0 22px;font-weight:500}.hero .gold{color:#d9b877}.hero p{font-size:20px;max-width:540px;color:#c9d4cc;margin:0 0 34px}
-.ey{letter-spacing:4px;font-size:12px;text-transform:uppercase;color:#d9b877}
-.btn{display:inline-block;background:var(--gold);color:#fff;padding:15px 32px;border-radius:99px;text-decoration:none;border:0;font:400 15px Inter,sans-serif;cursor:pointer;margin:0 10px 10px 0}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.btn.o{background:none;border:1px solid #d9b877;color:#d9b877}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}.chips span{border:1px solid #ffffff30;border-radius:99px;padding:5px 14px;font-size:13px;color:#c9d4cc}
-.gold{color:var(--gold)}h2{font-size:clamp(34px,5vw,50px);text-align:center;margin-bottom:10px}.sub{color:var(--mu);text-align:center;max-width:520px;margin:0 auto 44px}
+nav{display:flex;gap:24px;font-size:14px;margin-left:auto}
+nav a{color:var(--tx);text-decoration:none;opacity:.76;transition:color .2s,opacity .2s}
+nav a:hover{opacity:1;color:var(--gold)}
+.call{
+  background:linear-gradient(135deg,var(--gold),#9c6f25);color:#fff;
+  padding:8px 18px;border-radius:99px;text-decoration:none;font-size:14px;font-weight:500;
+  white-space:nowrap;box-shadow:0 6px 18px var(--gold-glow);transition:transform .2s,box-shadow .2s
+}
+.call:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(180,134,56,.35)}
+.lang button{background:none;border:0;color:var(--mu);padding:6px;cursor:pointer;font:400 13px Inter}
+.lang .on{color:var(--gold);font-weight:600}
+
+.in{max-width:960px;margin:auto}
+section{padding:92px 24px}
+
+/* Герой — тёплый изумруд и призыв к действию */
+.hero{
+  background:
+    radial-gradient(circle at 82% 14%,rgba(217,173,91,.22),transparent 42%),
+    radial-gradient(ellipse at 18% 92%,rgba(42,92,78,.55),transparent 58%),
+    linear-gradient(145deg,#0d2520 0%,#12342c 55%,#194238 100%);
+  color:#f7f1e3;padding:110px 24px 118px;position:relative;overflow:hidden
+}
+.hero h1{font-size:clamp(46px,9vw,90px);margin:14px 0 22px;font-weight:500}
+.hero .gold{color:#e6c27a}
+.hero p{font-size:20px;max-width:560px;color:#d2ded7;margin:0 0 34px}
+.ey{letter-spacing:4px;font-size:12px;text-transform:uppercase;color:#e6c27a;font-weight:500}
+
+.btn{
+  display:inline-block;
+  background:linear-gradient(135deg,#c79844,#9e7126);
+  color:#fff;padding:15px 32px;border-radius:99px;text-decoration:none;border:0;
+  font:500 15px Inter,sans-serif;cursor:pointer;margin:0 10px 10px 0;
+  box-shadow:0 10px 24px rgba(158,113,38,.32);transition:transform .2s,box-shadow .2s,filter .2s
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(158,113,38,.42);filter:brightness(1.04)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.o{
+  background:rgba(230,194,122,.08);border:1px solid rgba(230,194,122,.65);
+  color:#f3d697;box-shadow:none
+}
+.btn.o:hover{background:rgba(230,194,122,.16);border-color:#e6c27a}
+
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:38px}
+.chips span{
+  border:1px solid rgba(230,194,122,.32);background:rgba(255,255,255,.04);
+  border-radius:99px;padding:5px 14px;font-size:13px;color:#d6e0da
+}
+
+.gold{color:var(--gold)}
+h2{font-size:clamp(34px,5vw,50px);text-align:center;margin-bottom:10px;color:var(--g)}
+.sub{color:var(--mu);text-align:center;max-width:540px;margin:0 auto 44px}
+
 .sg,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.sc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;text-decoration:none;color:inherit;transition:.25s}.sc:hover{transform:translateY(-4px);box-shadow:0 18px 40px #12302a1a;border-color:var(--gold)}
-.sc span{color:var(--gold);font:600 15px 'Cormorant Garamond',serif;letter-spacing:2px}.sc h3{font-size:28px;margin:8px 0}.sc p{margin:0;color:var(--mu);font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px}.st b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--g);color:#d9b877;font:600 20px 'Cormorant Garamond',serif;margin-bottom:12px}.st h3{font-size:23px}.st p{color:var(--mu);font-size:15px;margin:4px 0 0}
+.sc{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+  text-decoration:none;color:inherit;transition:.25s;box-shadow:0 6px 20px rgba(16,45,39,.04)
+}
+.sc:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(16,45,39,.11);border-color:var(--line-gold)}
+.sc span{color:var(--gold);font:600 15px 'Cormorant Garamond',serif;letter-spacing:2px}
+.sc h3{font-size:28px;margin:8px 0;color:var(--g)}
+.sc p{margin:0;color:var(--mu);font-size:15px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px}
+.st b{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--g),var(--g-2));color:#e6c27a;
+  font:600 20px 'Cormorant Garamond',serif;margin-bottom:12px;
+  box-shadow:0 6px 16px rgba(16,45,39,.16)
+}
+.st h3{font-size:23px;color:var(--g)}
+.st p{color:var(--mu);font-size:15px;margin:4px 0 0}
 
 /* Рентген стены */
 .xray-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
-.xray-stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 34px #12302a0d}
+.xray-stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 34px rgba(16,45,39,.06)}
 .wall-vp{position:relative;height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:ew-resize;user-select:none}
 .w-layer{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:clip-path .06s linear}
 .w-base{background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 36px),repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 72px),linear-gradient(160deg,#68635b,#47433d);color:#f8f5ef}
 .w-primer{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 6px,transparent 6px 12px),linear-gradient(155deg,#2a5246,#18362e);color:#f4ecd9}
-.w-putty{background:linear-gradient(150deg,#e6e0d4,#c8c0b1);color:#1c2622}
-.w-finish{background:linear-gradient(145deg,#193d35,#12302a);color:#f4ecd9}
-.w-chip{align-self:flex-start;background:rgba(18,48,42,.86);color:#e3c585;border:1px solid rgba(227,197,133,.35);padding:4px 12px;border-radius:99px;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase}
+.w-putty{background:linear-gradient(150deg,#ece6da,#cfc6b6);color:#18231f}
+.w-finish{background:linear-gradient(145deg,#183b33,#102d27);color:#f4ecd9}
+.w-chip{align-self:flex-start;background:rgba(16,45,39,.88);color:#e6c27a;border:1px solid rgba(230,194,122,.4);padding:4px 12px;border-radius:99px;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase}
 .w-cap b{display:block;font:600 22px 'Cormorant Garamond',Georgia,serif;margin-bottom:3px}
 .w-cap span{font-size:14px;opacity:.92}
 .xray-ctrl{margin-top:14px}
 .xray-ctrl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mu);margin-bottom:8px}
 .xray-ctrl input[type="range"]{width:100%;accent-color:var(--gold);cursor:pointer;padding:0;border:0;background:transparent}
 .xray-modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.xm-btn{background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:6px 14px;border-radius:99px;font:400 13px Inter,sans-serif;cursor:pointer}
+.xm-btn{background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:6px 14px;border-radius:99px;font:400 13px Inter,sans-serif;cursor:pointer;transition:.2s}
 .xm-btn.on{background:var(--g);border-color:var(--g);color:#f4ecd9}
-.xray-list{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px}
+.xray-list{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px;box-shadow:0 10px 26px rgba(16,45,39,.04)}
 .xl-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:.2s}
-.xl-item.on{border-color:var(--gold);background:#fff}
+.xl-item.on{border-color:var(--gold);background:#fff;box-shadow:0 6px 16px var(--gold-glow)}
 .xl-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
 .xl-top b{font-size:14.5px;font-weight:500;color:var(--tx)}
-.xl-top span{font-size:12px;color:var(--gold);font-weight:500}
+.xl-top span{font-size:12px;color:var(--gold);font-weight:600}
 .xl-item p{margin:0;font-size:13px;color:var(--mu)}
 
-/* Исправленный симулятор освещения */
-.light-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 34px #12302a0d}
+/* Симулятор освещения */
+.light-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(16,45,39,.06)}
 .light-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
 .l-btn{background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:8px 16px;border-radius:99px;font:400 13.5px Inter,sans-serif;cursor:pointer;transition:.2s}
 .l-btn:hover{border-color:var(--gold)}
 .l-btn.on{background:var(--g);border-color:var(--g);color:#f4ecd9}
 .wall-sim{position:relative;border-radius:16px;padding:26px;min-height:210px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end;transition:background .35s ease,box-shadow .35s ease,color .35s ease}
 .wall-sim::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.85;transition:opacity .35s ease,background .35s ease}
-.wall-sim::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(rgba(28,38,34,.06) 1px,transparent 0);background-size:14px 14px;opacity:.45;transition:opacity .35s ease}
-.wall-sim.sim-day{background:linear-gradient(155deg,#f8f5ef 0%,#ece6da 65%,#e2dacb 100%);color:#1c2622;box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
-.wall-sim.sim-day::before{background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.78),rgba(255,255,255,0) 60%)}
-.wall-sim.sim-warm{background:linear-gradient(145deg,#f3dfc0 0%,#dfb882 62%,#c89b5d 100%);color:#231b10;box-shadow:inset 0 0 46px rgba(255,188,88,.36)}
-.wall-sim.sim-warm::before{background:radial-gradient(ellipse at 76% 22%,rgba(255,222,158,.72),rgba(196,136,54,.18) 65%)}
-.wall-sim.sim-rake{background:linear-gradient(102deg,#0f1d19 0%,#1d332c 28%,#5a6f66 56%,#efe9dc 84%,#ffffff 100%);color:#13211c;box-shadow:inset 32px 0 44px rgba(0,0,0,.48)}
-.wall-sim.sim-rake::before{background:linear-gradient(102deg,rgba(255,250,235,.04) 0%,rgba(255,248,225,.22) 55%,rgba(255,255,255,.85) 100%)}
+.wall-sim::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(rgba(24,35,31,.06) 1px,transparent 0);background-size:14px 14px;opacity:.45;transition:opacity .35s ease}
+.wall-sim.sim-day{background:linear-gradient(155deg,#fcfaf5 0%,#efe8da 65%,#e4dccb 100%);color:#18231f;box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.wall-sim.sim-day::before{background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.82),rgba(255,255,255,0) 60%)}
+.wall-sim.sim-warm{background:linear-gradient(145deg,#f6e2c2 0%,#e2ba84 62%,#cb9c5c 100%);color:#231b10;box-shadow:inset 0 0 46px rgba(255,188,88,.36)}
+.wall-sim.sim-warm::before{background:radial-gradient(ellipse at 76% 22%,rgba(255,222,158,.75),rgba(196,136,54,.18) 65%)}
+.wall-sim.sim-rake{background:linear-gradient(102deg,#0e1c18 0%,#1c332c 28%,#596e65 56%,#f1ece1 84%,#ffffff 100%);color:#13211c;box-shadow:inset 32px 0 44px rgba(0,0,0,.48)}
+.wall-sim.sim-rake::before{background:linear-gradient(102deg,rgba(255,250,235,.04) 0%,rgba(255,248,225,.24) 55%,rgba(255,255,255,.86) 100%)}
 .wall-sim.sim-rake::after{opacity:.85;background-image:linear-gradient(102deg,rgba(0,0,0,.35) 1px,transparent 1px),radial-gradient(rgba(0,0,0,.18) 1px,transparent 0);background-size:9px 9px,13px 13px}
-.flaw-dot{position:absolute;width:16px;height:16px;border-radius:50%;border:1px solid rgba(168,132,74,.55);background:rgba(255,255,255,.22);opacity:0;transform:scale(.85);pointer-events:none;z-index:2;transition:opacity .3s ease,transform .3s ease,background .3s ease,box-shadow .3s ease}
+.flaw-dot{position:absolute;width:16px;height:16px;border-radius:50%;border:1px solid rgba(180,134,56,.55);background:rgba(255,255,255,.22);opacity:0;transform:scale(.85);pointer-events:none;z-index:2;transition:opacity .3s ease,transform .3s ease,background .3s ease,box-shadow .3s ease}
 .wall-sim.sim-warm .flaw-dot{opacity:.38;transform:scale(1);background:rgba(255,232,185,.35)}
-.wall-sim.sim-rake .flaw-dot{opacity:1;transform:scale(1.22);background:radial-gradient(circle at 28% 28%,#ffffff 0%,rgba(168,132,74,.65) 55%,rgba(15,29,25,.85) 100%);box-shadow:3px 2px 8px rgba(0,0,0,.5)}
-.sim-content{position:relative;z-index:3;max-width:58ch;background:rgba(255,255,255,.62);backdrop-filter:blur(4px);padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.45)}
-.wall-sim.sim-warm .sim-content{background:rgba(255,248,234,.58)}
-.wall-sim.sim-rake .sim-content{background:rgba(248,245,239,.84)}
+.wall-sim.sim-rake .flaw-dot{opacity:1;transform:scale(1.22);background:radial-gradient(circle at 28% 28%,#ffffff 0%,rgba(180,134,56,.65) 55%,rgba(14,28,24,.85) 100%);box-shadow:3px 2px 8px rgba(0,0,0,.5)}
+.sim-content{position:relative;z-index:3;max-width:58ch;background:rgba(255,255,255,.68);backdrop-filter:blur(5px);padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.55)}
+.wall-sim.sim-warm .sim-content{background:rgba(255,249,236,.64)}
+.wall-sim.sim-rake .sim-content{background:rgba(251,248,242,.86)}
 .sim-content b{display:block;font:600 24px 'Cormorant Garamond',Georgia,serif;margin-bottom:4px}
 .sim-content p{margin:0;font-size:14.5px;opacity:.95}
 
-/* Компас выбора и живой чек-лист */
-.compass-wrap{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 34px #12302a0d}
+/* Компас выбора и чек-лист */
+.compass-wrap{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 34px rgba(16,45,39,.06)}
 .compass-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
 .cmp-pill{background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:9px 16px;border-radius:99px;font:400 13.5px Inter,sans-serif;cursor:pointer;transition:.2s}
 .cmp-pill:hover{border-color:var(--gold)}
 .cmp-pill.on{background:var(--g);border-color:var(--g);color:#f4ecd9;font-weight:500}
 .compass-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
 .cmp-panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
-.cmp-tag{display:inline-block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:6px}
+.cmp-tag{display:inline-block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
 .cmp-panel h3{font-size:28px;color:var(--g);margin-bottom:8px}
 .cmp-panel p{margin:0 0 14px;color:var(--mu);font-size:14.5px}
 .cmp-meta{display:grid;gap:8px;margin-bottom:16px}
@@ -143,7 +231,7 @@ nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);
 .chk-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
 .chk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .chk-top b{font-size:15px;font-weight:500;color:var(--tx)}
-.chk-badge{background:var(--g);color:#e3c585;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:500}
+.chk-badge{background:var(--g);color:#e6c27a;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:500}
 .chk-bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
 .chk-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--g));transition:width .25s ease}
 .chk-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13.5px;color:var(--tx)}
@@ -151,66 +239,145 @@ nav{display:flex;gap:26px;font-size:14px;margin-left:auto}nav a{color:var(--tx);
 .chk-item input{width:auto;margin:3px 0 0;accent-color:var(--gold);cursor:pointer}
 .chk-item.done span{text-decoration:line-through;color:var(--mu)}
 .chk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chk-send{background:var(--g);color:#f4ecd9;border:0;border-radius:99px;padding:7px 14px;font:400 13px Inter,sans-serif;cursor:pointer}
-.chk-send:hover{opacity:.92}
+.chk-send{background:linear-gradient(135deg,#c79844,#9e7126);color:#fff;border:0;border-radius:99px;padding:8px 15px;font:500 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 16px var(--gold-glow)}
+.chk-send:hover{filter:brightness(1.04)}
 
 /* Конструктор задачи и шпаргалка по правилам */
-.builder-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px #12302a0d}
+.builder-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px rgba(16,45,39,.06)}
 .builder-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .builder-grid label{display:block;font-size:13px;color:var(--mu);margin-bottom:5px}
-.builder-out{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--tx)}
+.builder-out{margin-top:16px;background:var(--bg);border:1px solid var(--line-gold);border-radius:14px;padding:16px;font-size:14px;color:var(--tx)}
 .builder-out pre{margin:8px 0 0;white-space:pre-wrap;font:400 13.5px/1.55 Inter,sans-serif;color:var(--mu)}
 .rules-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
-.r-tab{background:var(--card);border:1px solid var(--line);color:var(--mu);padding:8px 18px;border-radius:99px;font:400 14px Inter,sans-serif;cursor:pointer}
+.r-tab{background:var(--card);border:1px solid var(--line);color:var(--mu);padding:8px 18px;border-radius:99px;font:400 14px Inter,sans-serif;cursor:pointer;transition:.2s}
 .r-tab.on{background:var(--g);border-color:var(--g);color:#f4ecd9}
-.rules-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px #12302a0d}
+.rules-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px rgba(16,45,39,.06)}
 .rules-box h3{font-size:28px;color:var(--gold);margin-bottom:8px}
 .rules-box p{margin:0 0 12px;color:var(--mu);font-size:15px}
 .rules-box ul{margin:0;padding-left:20px;color:var(--tx);font-size:14.5px}
 .rules-box li{margin-bottom:6px}
 
-/* Пресеты и честный расчёт вслух */
+/* Пресеты и расчёт вслух */
 .presets-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
 .pre-btn{background:var(--card);border:1px solid var(--line);color:var(--tx);padding:8px 15px;border-radius:99px;font:400 13.5px Inter,sans-serif;cursor:pointer;transition:.2s}
-.pre-btn:hover,.pre-btn.on{border-color:var(--gold);background:#fff;color:var(--g);font-weight:500}
+.pre-btn:hover,.pre-btn.on{border-color:var(--gold);background:#fff;color:var(--g);font-weight:500;box-shadow:0 4px 14px var(--gold-glow)}
 .pre-btn.clr{color:var(--mu)}
-.honest-box{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;font-size:14.5px;color:var(--tx);box-shadow:0 8px 24px #12302a0a}
-.honest-head{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:6px}
+.honest-box{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;font-size:14.5px;color:var(--tx);box-shadow:0 8px 24px rgba(16,45,39,.05)}
+.honest-head{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
 .honest-box p{margin:0 0 8px;color:var(--mu)}
 .honest-box p:last-child{margin:0;font-size:13px;color:var(--mu);opacity:.9}
 .honest-box strong{color:var(--tx);font-weight:500}
 
-.alt{background:#fff;border-block:1px solid var(--line)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}.tabs button{background:none;border:1px solid var(--line);border-radius:99px;color:var(--mu);padding:8px 18px;cursor:pointer;font:400 14px Inter}.tabs .on{background:var(--g);border-color:var(--g);color:#f4ecd9}
+.alt{background:linear-gradient(180deg,#ffffff 0%,#fbf8f2 100%);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.tabs button{background:var(--card);border:1px solid var(--line);border-radius:99px;color:var(--mu);padding:8px 18px;cursor:pointer;font:400 14px Inter;transition:.2s}
+.tabs button:hover{border-color:var(--line-gold);color:var(--tx)}
+.tabs .on{background:var(--g);border-color:var(--g);color:#f4ecd9;box-shadow:0 6px 16px rgba(16,45,39,.15)}
 
-/* Позиция прайса + наглядная иллюстрация */
-.pr-item{padding:17px 6px;border-bottom:1px solid var(--line)}
-.pr{display:flex;justify-content:space-between;align-items:center;gap:18px}.pr small{display:block;color:var(--mu);font-size:13px}.pr .pbox{text-align:right}.pr b{display:block;font-weight:500;white-space:nowrap;color:var(--gold)}.pr .moms-sub{display:block;color:var(--mu);font-size:12px;white-space:nowrap}
+/* Позиция прайса + иллюстрация */
+.pr-item{padding:17px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+.pr-item:hover{background:rgba(217,173,91,.05);border-radius:12px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.pr small{display:block;color:var(--mu);font-size:13px}
+.pr .pbox{text-align:right}
+.pr b{display:block;font-weight:600;white-space:nowrap;color:var(--gold)}
+.pr .moms-sub{display:block;color:var(--mu);font-size:12px;white-space:nowrap}
 .pr-illus{margin-top:11px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:12px}
-.pr-art{flex:0 0 82px;height:48px;border-radius:10px;background:linear-gradient(135deg,#12302a,#244d43);border:1px solid rgba(168,132,74,.4);display:grid;place-items:center;overflow:hidden;position:relative}
+.pr-art{flex:0 0 82px;height:48px;border-radius:10px;background:linear-gradient(135deg,#102d27,#244f44);border:1px solid rgba(217,173,91,.45);display:grid;place-items:center;overflow:hidden;position:relative}
 .pr-art svg{width:74px;height:42px;display:block}
 .pr-cap{font-size:13px;color:var(--mu);line-height:1.45;flex:1}
 .pr-cap strong{color:var(--tx);font-weight:500}
-.pr-badge{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold);background:#fff;border:1px solid var(--line);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pr-badge{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold);background:#fff;border:1px solid var(--line-gold);padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:500}
 
 .note{font-size:14px;color:var(--mu);margin-top:18px;text-align:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}.card h3{font-size:26px;color:var(--gold);margin-bottom:6px}ul.l{color:var(--mu);padding-left:20px;margin:10px 0 0}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:4px 20px}summary{cursor:pointer;padding:14px 0;font:600 22px 'Cormorant Garamond',serif}
-.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.row small{display:block;color:var(--mu);font-size:13px}
-input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:13px 14px;font:300 16px Inter,sans-serif}.row input{width:96px;text-align:right}input:focus,select:focus,textarea:focus{outline:2px solid #a8844a55}
-.res{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--g);color:#f4ecd9;border-radius:20px;padding:18px 24px;margin-top:20px;box-shadow:0 12px 36px #12302a55;text-align:center}.res .big{font:600 40px 'Cormorant Garamond',serif;color:#e3c585;line-height:1.2}.res small{color:#b9c8bf;font-size:13px}
-.band{background:var(--g);color:#f4ecd9}.band h2{color:#f4ecd9}.band .sub{color:#b9c8bf}.band .card{background:#1a3d35;border-color:#2c5248}.band .card p{color:#c9d4cc}.band .card h3{color:#e3c585}
-.cw{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}.ci p{margin:6px 0;color:var(--mu)}.ci a{color:var(--g);text-decoration:none;font-weight:500}
-form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}form .btn{width:100%;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 8px 24px rgba(16,45,39,.04)}
+.card h3{font-size:26px;color:var(--gold);margin-bottom:6px}
+ul.l{color:var(--mu);padding-left:20px;margin:10px 0 0}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:4px 20px;box-shadow:0 4px 14px rgba(16,45,39,.03)}
+details[open]{border-color:var(--line-gold)}
+summary{cursor:pointer;padding:14px 0;font:600 22px 'Cormorant Garamond',serif;color:var(--g)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.row small{display:block;color:var(--mu);font-size:13px}
+
+input,select,textarea{
+  width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;
+  color:var(--tx);padding:13px 14px;font:400 16px Inter,sans-serif;transition:border-color .2s,box-shadow .2s
+}
+.row input{width:96px;text-align:right;font-weight:500}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow)
+}
+
+.res{
+  position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(135deg,#0f2a24,#194037);color:#f7f1e3;
+  border:1px solid rgba(230,194,122,.4);border-radius:20px;padding:18px 24px;
+  margin-top:20px;box-shadow:0 14px 36px rgba(16,45,39,.34);text-align:center
+}
+.res .big{font:600 40px 'Cormorant Garamond',serif;color:#e6c27a;line-height:1.2}
+.res small{color:#c4d1c9;font-size:13px}
+
+.band{
+  background:radial-gradient(circle at 85% 15%,rgba(217,173,91,.16),transparent 45%),
+             linear-gradient(150deg,#0f2a24 0%,#163830 100%);
+  color:#f7f1e3
+}
+.band h2{color:#f7f1e3}
+.band .sub{color:#c4d1c9}
+.band .card{background:rgba(255,255,255,.05);border-color:rgba(230,194,122,.22)}
+.band .card p{color:#d2ded7}
+.band .card h3{color:#e6c27a}
+
+/* Блок заявки с тёплым акцентом конверсии */
+.cw{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}
+.ci{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;
+  box-shadow:0 10px 26px rgba(16,45,39,.05)
+}
+.ci p{margin:8px 0;color:var(--mu)}
+.ci a{color:var(--g);text-decoration:none;font-weight:500}
+.ci a:hover{color:var(--gold)}
+
+form{
+  background:var(--card);border:1.5px solid var(--line-gold);border-radius:22px;
+  padding:24px;display:grid;gap:14px;
+  box-shadow:0 16px 38px rgba(180,134,56,.12)
+}
+.form-badge{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  background:rgba(217,173,91,.14);border:1px solid rgba(180,134,56,.35);
+  color:#7e591b;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:500;letter-spacing:.4px
+}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .btn{width:100%;margin:4px 0 0;padding:16px 32px;font-size:15.5px}
 .hp-field{position:absolute;left:-9999px;opacity:0;pointer-events:none}
-@media(max-width:800px){nav{display:none}.call{margin-left:auto}.cw,.xray-grid,.builder-grid,.compass-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:68px 20px}.logo span{display:none}.pr-illus{flex-wrap:wrap}.pr-badge{align-self:flex-start}}
-footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font-size:14px}footer a{color:#e3c585;text-decoration:none}
-.le{display:block;width:46px;height:40px;background:url(LOGO.jpg) -85.4px -27.7px/216.6px auto no-repeat;mix-blend-mode:multiply}.lf{display:block;width:220px;height:122px;background:url(LOGO.jpg) -103.9px -52px/430.2px auto no-repeat;mix-blend-mode:multiply}
+
+@media(max-width:800px){
+  nav{display:none}.call{margin-left:auto}
+  .cw,.xray-grid,.builder-grid,.compass-grid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}section{padding:68px 20px}
+  .logo span{display:none}.pr-illus{flex-wrap:wrap}.pr-badge{align-self:flex-start}
+}
+
+footer{background:#0b1d19;color:#a8b8af;text-align:center;padding:36px 20px;font-size:14px}
+footer a{color:#e6c27a;text-decoration:none}
+.le{display:block;width:46px;height:40px;background:url(LOGO.jpg) -85.4px -27.7px/216.6px auto no-repeat;mix-blend-mode:multiply}
+.lf{display:block;width:220px;height:122px;background:url(LOGO.jpg) -103.9px -52px/430.2px auto no-repeat;mix-blend-mode:multiply}
 
 /* Стрелочка быстрого возврата наверх */
-.to-top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid rgba(217,184,119,.45);background:var(--g);color:#e3c585;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(18,48,42,.28);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,background .2s ease}
+.to-top{
+  position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(230,194,122,.55);
+  background:linear-gradient(135deg,#102d27,#1c4239);color:#e6c27a;
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 10px 26px rgba(16,45,39,.3);
+  opacity:0;transform:translateY(14px);pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease,background .2s ease
+}
 .to-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
-.to-top:hover{background:var(--gold);color:#fff}
+.to-top:hover{background:linear-gradient(135deg,#c79844,#9e7126);color:#fff}
 .to-top svg{width:20px;height:20px;display:block}
 </style></head><body>
 <header><a class="logo" href="#home"><i class="le"></i><span>LUXE RENOVATION</span></a><nav id="nav"></nav><a class="call" href="tel:+4531809770">+45 31 80 97 70</a><div class="lang"><button id="bda">DA</button><button id="ben">EN</button></div></header>
@@ -343,7 +510,7 @@ footer{background:#0d201c;color:#9fb0a7;text-align:center;padding:36px 20px;font
 <section class="alt"><div class="in"><h2 data-t="wt"></h2><p class="sub"></p><div class="sg" id="why"></div></div></section>
 <div class="band"><section id="sub"><div class="in"><h2 data-t="st"></h2><p class="sub" data-t="ss"></p><div class="grid"><div class="card"><h3 data-t="s1h"></h3><p data-t="s1p"></p></div><div class="card"><h3 data-t="s2h"></h3><p data-t="s2p"></p></div><div class="card"><h3 data-t="s3h"></h3><p data-t="s3p"></p></div></div><p style="text-align:center;margin-top:30px"><a class="btn" href="#kontakt" data-t="sb"></a></p></div></section></div>
 <section id="kontakt"><div class="in"><h2 data-t="kt"></h2><p class="sub" data-t="ks"></p><div class="cw"><div class="ci"><i class="lf" role="img" aria-label="Luxe Renovation"></i><p>Lyngbyvej 83A<br>2100 København Ø</p><p><a href="tel:+4531809770">+45 31 80 97 70</a><br><a href="mailto:luxerenovationrealestate@gmail.com">luxerenovationrealestate@gmail.com</a></p><p>CVR 46769074</p></div>
-<form id="f"><input class="hp-field" id="website" tabindex="-1" autocomplete="off"><div class="two"><input id="n" required data-p="fn"><input id="p" type="tel" required data-p="fp"></div><div class="two"><input id="e" type="email" required data-p="fe"><input id="a" data-p="fa"></div><select id="ty"></select><textarea id="m" rows="5" data-p="fm"></textarea><button class="btn" type="submit" data-t="fs"></button><p class="note" id="fnote" data-t="fnote"></p></form></div></div></section>
+<form id="f"><span class="form-badge" id="fbadge"></span><input class="hp-field" id="website" tabindex="-1" autocomplete="off"><div class="two"><input id="n" required data-p="fn"><input id="p" type="tel" required data-p="fp"></div><div class="two"><input id="e" type="email" required data-p="fe"><input id="a" data-p="fa"></div><select id="ty"></select><textarea id="m" rows="5" data-p="fm"></textarea><button class="btn" type="submit" data-t="fs"></button><p class="note" id="fnote" data-t="fnote"></p></form></div></div></section>
 <footer>© Luxe Renovation · CVR 46769074 · Lyngbyvej 83A, 2100 København Ø<br><a href="tel:+4531809770">+45 31 80 97 70</a> · <a href="mailto:luxerenovationrealestate@gmail.com">luxerenovationrealestate@gmail.com</a><br><a href="admin.html" style="opacity:.45;font-size:12px">Admin</a></footer>
 
 <button type="button" class="to-top" id="to-top" aria-label="Til toppen" title="Til toppen">
@@ -407,7 +574,7 @@ const ST=[["Besigtigelse","Site visit","Vi ser opgaven og måler op.","We view t
 const W=[["Én samlet pris","One clear price","Priser vises inkl. +25% moms.","Prices shown incl. +25% VAT."],["Én kontakt","One contact","Du taler direkte med håndværkeren.","You speak directly with the craftsman."],["Fra start til slut","Start to finish","Fra nedrivning til sidste malerstrøg.","From demolition to the final coat of paint."],["Registreret virksomhed","Registered company","CVR 46769074, København.","CVR 46769074, Copenhagen."]];
 
 function drawPriceSvg(kind){
-  const g="#e3c585",w="#f4ecd9",m="#8fb3a7";
+  const g="#e6c27a",w="#f4ecd9",m="#8fb3a7";
   switch(kind){
     case "demol":return `<svg viewBox="0 0 74 42" fill="none"><rect x="8" y="10" width="26" height="22" rx="3" stroke="${w}" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M40 28L58 12" stroke="${g}" stroke-width="2" stroke-linecap="round"/><circle cx="58" cy="12" r="3" fill="${g}"/></svg>`;
     case "skim":return `<svg viewBox="0 0 74 42" fill="none"><rect x="10" y="11" width="54" height="20" rx="3" fill="${w}" fill-opacity=".14" stroke="${w}" stroke-width="1.4"/><path d="M16 25C26 19 46 27 58 18" stroke="${g}" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -428,7 +595,7 @@ function drawPriceSvg(kind){
   }
 }
 
-const L={da:{eb:"København · Danmark",ey:"Renovering i København",h1:"Din bolig,<br><span class='gold'>smukt renoveret.</span>",hp:"Indvendig renovering, facader og gasbeton – fra start til slut.",b1:"Beregn din pris",b2:"Bestil tilbud",svt:"Vores ydelser",svs:"Alt inden for indvendig renovering – samlet hos én håndværker.",pst:"Sådan arbejder vi",pss:"Fra første samtale til færdig bolig.",wt:"Hvorfor Luxe Renovation",pt:"Prisliste",ps:"Alle priser er inkl. +25% moms – med tydelig opdeling før moms og moms (+25%).",pn:"Priserne er opdateret efter københavnsk markedsniveau (ultimo 2026) inkl. +25% moms og er vejledende. Endelig pris aftales efter en gratis besigtigelse.",ct:"Prisberegner",cs:"Vælg ydelser eller start med en hurtig skabelon – du ser prisen inkl. +25% moms med det samme.",cb:"Send beregning som forespørgsel",st:"B2B & Underentreprise",ss:"Luxe Renovation leverer pålidelig arbejdskraft og skriftlige underentreprisekontrakter (AB Forenklet / AB 18) til entreprenører og byggefirmaer.",s1h:"Hold & kapacitet",s1p:"Erfarne håndværkere til både små og store byggepladser i Storkøbenhavn.",s2h:"Alle indvendige fag",s2p:"Maling, fuldspartling, gips, fliser, gulve, facade og gasbeton.",s3h:"Skriftlig B2B-kontrakt & SKAT-klar",s3p:"Fast pris eller timepris, CVR 46769074, fakturering med 25% moms eller omvendt betalingspligt (Momsloven § 46).",sb:"Kontakt os om B2B-samarbejde",kt:"Bestil tilbud",ks:"Udfyld formularen – vi vender tilbage hurtigst muligt.",fs:"Send forespørgsel",fnote:"Vi svarer hurtigst muligt.",fn:"Navn / Firma (CVR)",fp:"Telefon",fe:"E-mail",fa:"Adresse på projektet",fm:"Beskriv opgaven",tabs:{int:"Indvendig",pk:"Totalrenovering",fa:"Facade",gb:"Gasbeton",hr:"Mester pr. time"},nav:["Priser","Beregner","B2B / Underentreprise","Kontakt"],sel:"Vælg type…",sub:"B2B / Underentreprise",tot:["Samlet pris inkl. +25% moms","moms (+25%)"],hl:"Mester pr. time – opgaver",cat:{int:"Indvendig renovering",pk:"Totalrenoveringer",fa:"Facade",gb:"Gasbeton",hr:"Mester pr. time"},kr:"kr",per:"pr.",excl:"ekskl. moms",plusMoms:"+25% moms",clrBtn:"Nulstil",exLbl:"Eksempel",
+const L={da:{eb:"København · Danmark",ey:"Renovering i København",h1:"Din bolig,<br><span class='gold'>smukt renoveret.</span>",hp:"Indvendig renovering, facader og gasbeton – fra start til slut.",b1:"Beregn din pris",b2:"Bestil tilbud",svt:"Vores ydelser",svs:"Alt inden for indvendig renovering – samlet hos én håndværker.",pst:"Sådan arbejder vi",pss:"Fra første samtale til færdig bolig.",wt:"Hvorfor Luxe Renovation",pt:"Prisliste",ps:"Alle priser er inkl. +25% moms – med tydelig opdeling før moms og moms (+25%).",pn:"Priserne er opdateret efter københavnsk markedsniveau (ultimo 2026) inkl. +25% moms og er vejledende. Endelig pris aftales efter en gratis besigtigelse.",ct:"Prisberegner",cs:"Vælg ydelser eller start med en hurtig skabelon – du ser prisen inkl. +25% moms med det samme.",cb:"Send beregning som forespørgsel",st:"B2B & Underentreprise",ss:"Luxe Renovation leverer pålidelig arbejdskraft og skriftlige underentreprisekontrakter (AB Forenklet / AB 18) til entreprenører og byggefirmaer.",s1h:"Hold & kapacitet",s1p:"Erfarne håndværkere til både små og store byggepladser i Storkøbenhavn.",s2h:"Alle indvendige fag",s2p:"Maling, fuldspartling, gips, fliser, gulve, facade og gasbeton.",s3h:"Skriftlig B2B-kontrakt & SKAT-klar",s3p:"Fast pris eller timepris, CVR 46769074, fakturering med 25% moms eller omvendt betalingspligt (Momsloven § 46).",sb:"Kontakt os om B2B-samarbejde",kt:"Bestil tilbud",ks:"Udfyld formularen – vi vender tilbage hurtigst muligt.",fbadge:"Hurtigt tilbud · Uforpligtende besigtigelse",fs:"Send forespørgsel",fnote:"Vi svarer hurtigst muligt.",fn:"Navn / Firma (CVR)",fp:"Telefon",fe:"E-mail",fa:"Adresse på projektet",fm:"Beskriv opgaven",tabs:{int:"Indvendig",pk:"Totalrenovering",fa:"Facade",gb:"Gasbeton",hr:"Mester pr. time"},nav:["Priser","Beregner","B2B / Underentreprise","Kontakt"],sel:"Vælg type…",sub:"B2B / Underentreprise",tot:["Samlet pris inkl. +25% moms","moms (+25%)"],hl:"Mester pr. time – opgaver",cat:{int:"Indvendig renovering",pk:"Totalrenoveringer",fa:"Facade",gb:"Gasbeton",hr:"Mester pr. time"},kr:"kr",per:"pr.",excl:"ekskl. moms",plusMoms:"+25% moms",clrBtn:"Nulstil",exLbl:"Eksempel",
 honestTitle:"Ærlig beregning højt",honestEmpty:"Indtast mængde eller vælg en skabelon ovenfor – så viser vi, hvordan budgettet fordeler sig på løn/materialer, kalkulationstillæg og +25% moms.",
 honestNote:"Vejledende overslag. Endelig pris fastlægges efter besigtigelse, underlagets stand og konkret aftale (inklusiv evt. omvendt betalingspligt på B2B).",
 xt:"Vægrøntgen – lag for lag",xs:"Træk i skyderen eller klik på et lag for at se opbygningen bag overfladen.",xlLeft:"Slutlag",xlRight:"Bund / konstruktion",xmPeel:"Fjern lag →",xmBuild:"Opbyg lag ←",
@@ -480,7 +647,7 @@ chkItems:[
   "Notér ønsket startuge og særlige krav (adgang, parkering)",
   "Overvej om opgaven er privat eller B2B / underentreprise"
 ]},
-en:{eb:"Copenhagen · Denmark",ey:"Renovation in Copenhagen",h1:"Your home,<br><span class='gold'>beautifully renovated.</span>",hp:"Interior renovation, facades and aerated blocks – from start to finish.",b1:"Calculate your price",b2:"Request a quote",svt:"Our services",svs:"Everything in interior renovation – with one craftsman.",pst:"How we work",pss:"From first conversation to finished home.",wt:"Why Luxe Renovation",pt:"Price list",ps:"All prices include +25% VAT (moms) – with a clear breakdown before VAT and +25% VAT.",pn:"Prices are updated to Copenhagen market rates (end of 2026) incl. +25% VAT (moms) and are indicative. Final price is agreed after a free site visit.",ct:"Price calculator",cs:"Choose services or pick a quick preset – see your price incl. +25% VAT instantly.",cb:"Send estimate as request",st:"B2B & Subcontracting",ss:"Luxe Renovation provides reliable skilled labour and formal subcontracts (AB Forenklet / AB 18) to contractors and construction companies.",s1h:"Team & capacity",s1p:"Experienced craftsmen for small and large construction sites in Greater Copenhagen.",s2h:"All interior trades",s2p:"Painting, skim coating, drywall, tiles, floors, facades and aerated blocks.",s3h:"Written B2B contract & SKAT-compliant",s3p:"Fixed price or hourly rate, CVR 46769074, invoicing with 25% VAT or reverse charge (Momsloven § 46).",sb:"Contact us about B2B cooperation",kt:"Request a quote",ks:"Fill in the form – we will get back to you as soon as possible.",fs:"Send request",fnote:"We will reply as soon as possible.",fn:"Name / Company (CVR)",fp:"Phone",fe:"Email",fa:"Project address",fm:"Describe the job",tabs:{int:"Interior",pk:"Full renovation",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},nav:["Prices","Calculator","B2B / Subcontract","Contact"],sel:"Select type…",sub:"B2B / Subcontract",tot:["Total incl. +25% VAT","VAT (+25%)"],hl:"Handyman – services",cat:{int:"Interior renovation",pk:"Full renovations",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},kr:"DKK",per:"per",excl:"excl. VAT",plusMoms:"+25% VAT",clrBtn:"Clear",exLbl:"Example",
+en:{eb:"Copenhagen · Denmark",ey:"Renovation in Copenhagen",h1:"Your home,<br><span class='gold'>beautifully renovated.</span>",hp:"Interior renovation, facades and aerated blocks – from start to finish.",b1:"Calculate your price",b2:"Request a quote",svt:"Our services",svs:"Everything in interior renovation – with one craftsman.",pst:"How we work",pss:"From first conversation to finished home.",wt:"Why Luxe Renovation",pt:"Price list",ps:"All prices include +25% VAT (moms) – with a clear breakdown before VAT and +25% VAT.",pn:"Prices are updated to Copenhagen market rates (end of 2026) incl. +25% VAT (moms) and are indicative. Final price is agreed after a free site visit.",ct:"Price calculator",cs:"Choose services or pick a quick preset – see your price incl. +25% VAT instantly.",cb:"Send estimate as request",st:"B2B & Subcontracting",ss:"Luxe Renovation provides reliable skilled labour and formal subcontracts (AB Forenklet / AB 18) to contractors and construction companies.",s1h:"Team & capacity",s1p:"Experienced craftsmen for small and large construction sites in Greater Copenhagen.",s2h:"All interior trades",s2p:"Painting, skim coating, drywall, tiles, floors, facades and aerated blocks.",s3h:"Written B2B contract & SKAT-compliant",s3p:"Fixed price or hourly rate, CVR 46769074, invoicing with 25% VAT or reverse charge (Momsloven § 46).",sb:"Contact us about B2B cooperation",kt:"Request a quote",ks:"Fill in the form – we will get back to you as soon as possible.",fbadge:"Fast quote · Non-binding site visit",fs:"Send request",fnote:"We will reply as soon as possible.",fn:"Name / Company (CVR)",fp:"Phone",fe:"Email",fa:"Project address",fm:"Describe the job",tabs:{int:"Interior",pk:"Full renovation",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},nav:["Prices","Calculator","B2B / Subcontract","Contact"],sel:"Select type…",sub:"B2B / Subcontract",tot:["Total incl. +25% VAT","VAT (+25%)"],hl:"Handyman – services",cat:{int:"Interior renovation",pk:"Full renovations",fa:"Facade",gb:"Aerated blocks",hr:"Handyman / hour"},kr:"DKK",per:"per",excl:"excl. VAT",plusMoms:"+25% VAT",clrBtn:"Clear",exLbl:"Example",
 honestTitle:"Honest estimate breakdown",honestEmpty:"Enter quantities or pick a preset above – we will show how the budget breaks down into labour/materials, calculation allowance and +25% VAT.",
 honestNote:"Indicative estimate. Final price is confirmed after site inspection, substrate condition and written agreement (including reverse charge where applicable).",
 xt:"Wall X-ray – layer by layer",xs:"Drag the slider or click a layer to inspect what sits beneath the finish.",xlLeft:"Finish coat",xlRight:"Base / structure",xmPeel:"Peel layers →",xmBuild:"Build layers ←",
@@ -654,7 +821,7 @@ function renderCompass(){
   $("#compass-pills").innerHTML=list.map(x=>`<button type="button" class="cmp-pill ${x.id===cur.id?"on":""}" data-cid="${x.id}">${x.pill}</button>`).join("");
   const fitLbl=lang==="da"?"Passer til":"Best for";
   const tipLbl=lang==="da"?"Godt at vide":"Worth noting";
-  $("#cmp-panel").innerHTML=`<div class="cmp-tag">${cur.tag}</div><h3>${cur.title}</h3><p>${cur.desc}</p><div class="cmp-meta"><div class="cmp-row"><b>${fitLbl}:</b> <span>${cur.fit}</span></div><div class="cmp-row"><b>${tipLbl}:</b> <span>${cur.tip}</span></div></div><a class="btn" id="cmp-go" href="${cur.target}">${t.cmpCtaPrice}</a><a class="btn o" style="color:var(--g);border-color:var(--line)" href="#kontakt">${t.cmpCtaForm}</a>`;
+  $("#cmp-panel").innerHTML=`<div class="cmp-tag">${cur.tag}</div><h3>${cur.title}</h3><p>${cur.desc}</p><div class="cmp-meta"><div class="cmp-row"><b>${fitLbl}:</b> <span>${cur.fit}</span></div><div class="cmp-row"><b>${tipLbl}:</b> <span>${cur.tip}</span></div></div><a class="btn" id="cmp-go" href="${cur.target}">${t.cmpCtaPrice}</a><a class="btn o" style="color:var(--g);border-color:var(--line-gold)" href="#kontakt">${t.cmpCtaForm}</a>`;
   document.querySelectorAll("#compass-pills [data-cid]").forEach(b=>b.onclick=()=>{activeCmp=b.dataset.cid;renderCompass()});
   $("#cmp-go").onclick=()=>{if(D[cur.tabKey]){tab=cur.tabKey;render()}};
 
@@ -691,6 +858,7 @@ function render(){
   document.documentElement.lang=lang;
   $("#to-top").title=lang=="da"?"Til toppen":"Back to top";
   $("#to-top").setAttribute("aria-label",lang=="da"?"Til toppen":"Back to top");
+  $("#fbadge").textContent=t.fbadge;
   $("#bda").className=lang=="da"?"on":"";$("#ben").className=lang=="en"?"on":"";
   document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
   document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t[e.dataset.p]);
